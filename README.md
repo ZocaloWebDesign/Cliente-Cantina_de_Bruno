@@ -1,20 +1,33 @@
-# Propuesta para La Cantina de Bruno
+# La Cantina de Bruno — Zócalo
 
-Muestra de cómo podría ser su web, armada por Zócalo.
-Publicada en https://propuesta-cantina-bruno.vercel.app
+Dos cosas distintas en este repo:
+
+- **`sitio/`** — la web del restaurante (HTML, CSS y JS, sin instalación). **Todavía no está publicada.**
+- **`propuesta/`** — la presentación de venta para el cliente (no es la web: son 17 hojas
+  que muestran cómo sería). Publicada en https://propuesta-cantina-bruno.vercel.app
 
 ## Qué hay
-- `propuesta/` — la página (HTML, CSS y JS, sin instalación)
+- `sitio/` — la web del restaurante
+- `propuesta/` — la presentación (de ahí salen los PDF)
 - `relevamiento.md` — todo lo que juntamos del local (interno, no mandar al cliente)
 - Los dos PDF: vertical (celular) y horizontal (computadora)
 
 ## Verla en tu compu
 ```
-python3 -m http.server 5230 --directory propuesta
+python3 -m http.server 5230 --directory sitio        # la web
+python3 -m http.server 5231 --directory propuesta    # la presentación
 ```
-Abrir http://localhost:5230
+Abrir http://localhost:5230 (web) o http://localhost:5231 (presentación)
 
-## Modificarla
+## Sitio (la web)
+- Textos y estructura en `sitio/index.html`, estilos en `sitio/estilo.css`, menú y movimiento en `sitio/app.js`.
+- Fotos en `sitio/fotos/` en `.webp`, con versión chica `-640` para celular; platos en `sitio/fotos/platos/`.
+- El scroll suave usa Lenis (`sitio/lenis/`, ya incluido, no hay que instalar nada).
+- Tiene `<meta name="robots" content="noindex,nofollow">`: **sacarlo antes de publicarla
+  en el dominio final**, si no Google no la va a mostrar.
+- Para publicarla: subir el contenido de `sitio/` a un hosting que permita uso comercial.
+
+## Modificar la propuesta
 1. `git pull` antes de empezar.
 2. Textos en `propuesta/index.html`, estilos en `estilo.css`, carta y movimiento en `app.js`.
    Al cambiar CSS o JS, subir el número `?v=` en `index.html`.
@@ -38,4 +51,5 @@ encabezados `?vertical` (celular) y `?pdf` (computadora).
 - Precios y carta de vinos vigentes (los actuales salen de una carta publicada meses atrás).
 - Fotos de Ciro, Emilia Mernes y Graciela Borges, y permiso para la de Messi.
 - Historia del local y logo en buena calidad.
-- Pasar a un hosting que permita uso comercial y bajar el enlace cuando se cierre la propuesta.
+- Publicar `sitio/` en un hosting que permita uso comercial (y sacarle el `noindex`).
+- Bajar el enlace de la propuesta en Vercel cuando se cierre.
