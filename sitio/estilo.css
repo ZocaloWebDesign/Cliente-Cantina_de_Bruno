@@ -1,0 +1,217 @@
+/* Primero celular. Colores del cliente: cielorraso bordó, verde del logo, damero de la vereda. */
+:root{--bordo:#8B1302;--bordo-osc:#5f0d01;--verde:#027526;--verde-osc:#013d15;--rojo:#FD0200;--negro:#140806;--gris:#f3eeee;--linea:#d9cccc;
+--script:"Pinyon Script",cursive;--serif:"Cormorant Garamond",Georgia,serif;--texto:"Libre Franklin",Arial,sans-serif;--barra:60px;--dock:62px}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis{scroll-behavior:auto!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--barra)}
+body{font:17px/1.55 var(--texto);color:var(--negro);background:#fff;padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom));overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--negro)}
+h1,h2,h3{font-family:var(--serif);line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(46px,12.5vw,84px)}
+h2{font-size:clamp(38px,9.5vw,60px);margin-bottom:16px}
+h3{font-size:28px}
+.script{font-family:var(--script);font-size:40px;line-height:1.1;color:var(--bordo);margin-bottom:4px}
+.ancho{width:100%;max-width:1160px;margin:0 auto;padding:68px 20px}
+.cuerpo{display:grid;gap:14px;align-content:center}
+.cuerpo>.script,.cuerpo>h2{margin:0}
+.dos{display:grid;gap:36px}
+.dos>*{min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid transparent;border-radius:4px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.blanco{background:#fff;color:var(--bordo)}
+.btn.linea{border-color:#fff;color:#fff}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.bordo,.hacemos,.verde-f{color:#fff}
+.bordo{background:var(--bordo)}
+.verde-f{background:var(--verde-osc)}
+.gris{background:var(--gris)}
+.bordo .script,.hacemos .script,.verde-f .script{color:#fff}
+.saltar{position:fixed;left:8px;top:-80px;background:#fff;padding:10px;z-index:30}
+.saltar:focus{top:8px}
+
+/* barra y menú */
+.barra{position:sticky;top:0;z-index:20;height:var(--barra);display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--bordo);color:#fff}
+.barra::after{content:"";position:absolute;inset:auto 0 -4px;height:4px;background:linear-gradient(90deg,var(--verde) 33.3%,#fff 33.3% 66.6%,var(--rojo) 66.6%)}
+.marca{display:flex;align-items:center;gap:10px;font:700 22px var(--serif);text-decoration:none}
+.marca img{width:46px;height:46px}
+.menu-btn{background:none;border:0;min-height:48px;padding:0 10px;font-weight:600;cursor:pointer}
+#menu{display:none;position:absolute;inset:64px 0 auto;padding:8px 20px 20px;background:var(--bordo-osc);max-height:calc(100dvh - 64px - var(--dock));overflow:auto}
+#menu.abierto{display:grid}
+#menu a:not(.btn){padding:10px 0;font:700 25px var(--serif);text-decoration:none;border-bottom:1px solid #ffffff33}
+#menu .btn{margin-top:16px}
+
+/* portada */
+.portada{background:var(--bordo);color:#fff}
+.portada .foto img{width:100%;height:34svh;min-height:200px;object-fit:cover;object-position:50% 78%}
+.portada .texto{position:relative;padding:58px 20px 36px;display:grid;gap:6px;justify-items:start}
+.medalla{position:absolute;top:-58px;left:20px;width:112px;height:112px}
+.portada .script{color:#fff;font-size:50px;margin:0}
+.portada .botones{margin-top:12px;width:100%}
+.portada .btn{flex:1 1 135px;padding-inline:8px}
+.estado{font-weight:600}
+.estado::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#ffffff80}
+.estado.si::before{background:#4cdd7b}
+
+/* cuadros y fotos */
+.marco,.cuadro{position:relative;background:var(--negro);color:#fff;padding:8px;align-self:start}
+.marco img{width:100%;border:1px solid #ffffff59}
+.marco figcaption{padding:10px 4px 4px;font:700 22px var(--serif)}
+.hacemos{background:var(--negro)}
+.hacemos .fondo img{width:100%;height:300px;object-fit:cover}
+.hacemos .ancho{padding-block:36px 60px;display:grid;gap:14px;justify-items:start;align-content:center}
+.hacemos h2{margin:0}
+.messi{background:var(--bordo-osc);padding:10px;align-self:center}
+.messi figcaption{padding-top:10px;font:500 20px var(--serif)}
+.nombres li{font:500 44px/1.2 var(--script);padding:8px 0;border-bottom:1px solid #ffffff40}
+.nombres small{font:16px var(--texto);white-space:nowrap}
+.damero{height:48px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/48px 48px}
+
+/* pastas */
+.cuadros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cuadro{padding:6px;align-self:stretch}
+.cuadro img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid #ffffff59}
+.cuadro figcaption{padding:10px 4px 6px}
+.cuadro b{display:block;font:700 25px/1.1 var(--serif)}
+.cuadro span{display:block;margin-top:4px;font-size:15px;line-height:1.35}
+.tambien{margin:20px 0 28px;font:700 25px/1.2 var(--serif)}
+.salsas{display:grid;gap:28px}
+.bruno{background:var(--bordo);color:#fff;padding:28px 24px}
+.bruno .script{color:#fff;font-size:50px}
+.salsas ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0;font:700 23px/1.4 var(--serif)}
+
+/* carta y vinos */
+.carta{background:var(--gris)}
+.carta-titulo img{display:none}
+.tabs{position:sticky;top:64px;z-index:5;display:flex;gap:8px;overflow-x:auto;background:var(--gris);padding:12px 20px;margin:8px -20px 12px;scrollbar-width:none}
+.tabs button{flex:none;min-height:46px;padding:0 18px;border:1px solid var(--bordo);border-radius:4px;background:#fff;color:var(--bordo);font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bordo);color:#fff}
+.hoja{background:#fff;border:1px solid var(--bordo);outline:1px solid var(--bordo);outline-offset:-7px;padding:30px 22px}
+.hoja h3{color:var(--bordo);font-size:36px;text-align:center;margin-bottom:10px}
+.platos li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dotted #8b130266}
+.platos b{font-weight:600;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.aclara{font-size:15px;margin-top:14px}
+.verde-f .platos li{border-color:#ffffff59}
+.cava{display:grid;gap:32px}
+.cava h3{margin-bottom:6px}
+.mas{font:500 25px/1.2 var(--serif);align-self:center}
+
+.galeria{display:grid;gap:14px}
+.galeria .marco img{aspect-ratio:1;object-fit:cover}
+.citas{display:grid;gap:26px;margin:30px 0}
+.citas blockquote{font:500 30px/1.2 var(--serif);border-top:1px solid #ffffff80;padding-top:18px}
+
+/* reservas */
+form{display:grid;gap:6px}
+label{display:block;font-weight:600;margin-top:8px}
+input,select{width:100%;min-width:0;height:52px;padding:0 12px;border:1px solid #7d6a68;border-radius:4px;background:#fff}
+input{-webkit-appearance:none;appearance:none}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par>div{min-width:0}
+.error{color:var(--bordo);font-weight:600}
+.listo{margin-top:24px;padding:22px;border:2px solid var(--verde);scroll-margin:80px}
+.listo p{margin:8px 0 14px}
+.take{background:var(--negro);color:#fff;padding:32px 24px;display:grid;gap:10px;align-content:start}
+.take .script{color:#fff;font-size:54px;margin:0}
+.take a{font:700 34px/1 var(--serif);padding:14px 0;border-top:1px solid #ffffff59;text-decoration:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+dt{font-weight:600}
+.gris .dos p{margin-bottom:14px}
+footer{background:var(--bordo);color:#fff;padding:44px 20px;text-align:center;display:grid;gap:12px}
+footer .script{color:#fff;font-size:54px}
+.firma a{display:inline-flex;gap:6px;align-items:center;vertical-align:bottom}
+
+/* botones fijos del celular */
+.dock{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.4fr 1fr 1fr;background:#fff;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{height:var(--dock);display:grid;place-items:center;font-weight:600;color:var(--bordo);text-decoration:none;border-left:1px solid var(--linea)}
+.dock .fuerte{background:var(--verde);color:#fff}
+
+@media(min-width:700px){
+.cuadros{grid-template-columns:repeat(4,1fr)}
+.cava{grid-template-columns:1fr 1fr;gap:40px 60px}
+.galeria{grid-template-columns:1fr 1fr}
+.citas{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1000px){
+:root{--barra:72px;--dock:0px}
+.dock,.menu-btn{display:none}
+.ancho{padding-block:104px}
+.script{font-size:52px}
+.dos{grid-template-columns:1fr 1fr;gap:72px}
+.dos.arriba{align-items:start}
+.barra{padding:0 28px}
+.marca span{display:none}
+.marca img{width:56px;height:56px}
+#menu{display:flex;position:static;padding:0;background:none;gap:22px;align-items:center;overflow:visible}
+#menu a:not(.btn){font:600 15px var(--texto);border:0}
+#menu .btn{margin:0;min-height:44px}
+.portada{display:grid;grid-template-columns:1fr 1fr}
+.portada .foto{order:2;position:relative;min-height:min(760px,calc(100svh - 72px))}
+.portada .foto img{position:absolute;inset:0;height:100%}
+.portada .texto{padding:48px clamp(28px,6vw,96px);align-content:center}
+.medalla{position:static;width:150px;height:150px}
+.portada .script{font-size:68px}
+.portada .btn{flex:0 0 auto;padding-inline:26px}
+.hacemos{display:grid;grid-template-columns:1fr 1fr}
+.hacemos .fondo{position:relative}
+.hacemos .fondo img{position:absolute;inset:0;height:100%}
+.hacemos .ancho{padding:110px 72px}
+.salsas{grid-template-columns:1fr 1.5fr;gap:56px;align-items:center}
+.carta-titulo{display:flex;justify-content:space-between;gap:40px;align-items:end}
+.carta-titulo img{display:block;width:300px;height:240px;object-fit:cover;object-position:50% 75%;border:8px solid var(--negro)}
+.tabs{top:76px;margin-inline:0;padding-inline:0;flex-wrap:wrap}
+.hoja{padding:48px 72px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+.portada .foto img{animation:luz 1.4s ease-out}
+.cat:not([hidden]){animation:pasa .3s ease-out}
+}
+@keyframes luz{from{filter:brightness(.45)}}
+@keyframes pasa{from{transform:translateY(8px)}}
+
+/* números parejos: va al final porque "font" los reinicia */
+body,h2,.take a,.salsas ul{font-variant-numeric:lining-nums}
+
+/* carta con foto por plato, basada en Image Reveal List de Vengeance UI */
+.plato{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:11px 0;border:0;background:none;text-align:left;cursor:pointer;transition:min-height .3s ease,padding .3s ease,transform .2s ease,background-color .2s ease}
+.hoja .platos li{display:block;padding:0}
+.nombre{min-width:0}
+.pop{position:absolute;left:-12px;top:50%;width:80px;height:110px;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px #0006;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.9);transition:opacity .3s,left .3s,transform .3s;transition-timing-function:cubic-bezier(.34,1.56,.64,1);z-index:4}
+.vacia{display:grid;place-items:end center;padding:8px 4px;text-align:center;font-size:12px;line-height:1.2;color:#fff;background:var(--bordo) url(fotos/logo.png) 50% 30%/62% auto no-repeat}
+.plato:focus-visible{outline-color:var(--bordo);box-shadow:none}
+/* celular: al tocar, la fila se abre y la foto entra por la izquierda */
+.plato[aria-expanded=true]{min-height:132px;padding-left:96px}
+.plato[aria-expanded=true] .pop{opacity:1;left:0;transform:translateY(-50%)}
+@media(hover:hover) and (min-width:1000px){
+.hoja{padding-left:210px}
+.pop{width:130px;height:174px;left:-170px}
+.plato,.plato[aria-expanded=true]{min-height:50px;padding:11px 8px}
+.plato[aria-expanded=true] .pop{opacity:0;left:-170px;transform:translateY(-50%) scale(.9)}
+.plato:hover,.plato:focus-visible{transform:translateX(4px);background:var(--gris)}
+.plato:hover .pop,.plato:focus-visible .pop{opacity:1;left:-156px;transform:translateY(-50%)}
+/* con el mouse en la lista se ve una sola foto */
+.platos:hover .plato:not(:hover) .pop{opacity:0;left:-170px;transform:translateY(-50%) scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){.plato,.pop{transition:none}}
+
+/* menú del header: la letra pasa a cursiva de izquierda a derecha y vuelve de derecha a izquierda */
+.cursiva{display:none}
+@media(hover:hover) and (min-width:1000px){
+#menu{gap:2px}
+#menu a:not(.btn){padding:0}
+#menu .btn{padding:0 10px;margin-left:8px}
+.cambia{display:inline-grid;align-items:center;justify-items:stretch}
+/* las dos letras comparten caja, así los bordes del fundido coinciden */
+.cambia>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;height:44px;padding:0 8px;white-space:nowrap;
+-webkit-mask:linear-gradient(90deg,transparent 40%,#000 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,transparent 40%,#000 60%) 100% 0/300% 100% no-repeat;
+transition:-webkit-mask-position .55s ease-in-out,mask-position .55s ease-in-out}
+.cambia>.cursiva{font:400 27px/1 var(--script);
+-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%)}
+#menu a:hover .cambia>span,#menu a:focus-visible .cambia>span{-webkit-mask-position:0 0;mask-position:0 0}
+}
+@media(prefers-reduced-motion:reduce){.cambia>span{transition:none}}
