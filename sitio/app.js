@@ -6,19 +6,40 @@ const $ = s => document.querySelector(s);
 // scroll suave (Lenis). En celular el dedo sigue con el scroll propio del teléfono.
 // Si el archivo no carga, la página funciona con el scroll normal.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
 const lenis = window.Lenis && !calm ? new Lenis({ autoRaf: true, lerp: 0.1, anchors: true, stopInertiaOnNavigate: true }) : null;
 
-// menú del celular
-const menuBtn = $('.menu-btn'), menu = $('#menu');
+// menú a pantalla completa
+const menuBtn = $('.menu-btn'), menu = $('#menu'), barra = $('.barra');
 const toggle = open => {
   menu.classList.toggle('abierto', open);
+  document.body.classList.toggle('menu-abierto', open);
   menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+  menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  if (lenis) open ? lenis.stop() : lenis.start();
 };
 menuBtn.onclick = () => toggle(!menu.classList.contains('abierto'));
 menu.onclick = e => { if (e.target.closest('a')) toggle(false); };
 $('.dock').onclick = () => toggle(false);
 addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+
+// barra transparente sobre la portada, crema al bajar; el plato del centro gira con el scroll
+const plato = $('.plato-centro');
+function onScroll() {
+  barra.classList.toggle('solida', scrollY > innerHeight * 0.75);
+  if (plato && !calm) {
+    const r = plato.getBoundingClientRect();
+    plato.style.setProperty('--giro', ((r.top - innerHeight / 2) / innerHeight * -40).toFixed(2) + 'deg');
+  }
+}
+lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// los bloques aparecen al entrar en pantalla
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.sube').forEach(el => io.observe(el));
 
 // carta por categorías (sin JavaScript se ven todas)
 const tabs = [...document.querySelectorAll('.tabs button')];
@@ -102,7 +123,7 @@ $('#form').onsubmit = e => {
   if (!Number.isInteger(people) || people < 1 || people > 40) { err.textContent = 'Indicá entre 1 y 40 personas.'; $('#personas').focus(); return; }
   const when = new Date(day.value + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   const text = `Mesa para ${people} a nombre de ${name}, el ${when} a las ${hour.value}.`;
-  const link = (label, href) => Object.assign(document.createElement('a'), { className: 'btn verde', textContent: label, href });
+  const link = (label, href) => Object.assign(document.createElement('a'), { className: 'pill', textContent: label, href });
   $('#resumen').textContent = text + (WHATSAPP ? ' Envianos el mensaje para confirmarla.' : ' Llamanos para confirmarla.');
   $('#acciones').replaceChildren(...(WHATSAPP
     ? [link('Enviar por WhatsApp', `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero reservar. ' + text)}`)]
