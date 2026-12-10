@@ -1,554 +1,333 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-AR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Quitar la línea siguiente cuando el cliente apruebe y se publique en su dominio -->
 <meta name="robots" content="noindex,nofollow">
 <title>Muestra · La Cantina de Bruno</title>
+<meta name="description" content="Cantina italiana en Rosario. Pastas caseras, carnes, pescados y vinos en Montevideo 2798, esquina Ovidio Lagos. Carta, horarios y reservas.">
+<meta name="theme-color" content="#1A1915">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Cantina de Bruno">
+<meta property="og:description" content="Pastas caseras en Rosario. Montevideo 2798, esquina Ovidio Lagos.">
+<!-- Al publicar, poner la dirección completa de esta imagen -->
+<meta property="og:image" content="fotos/compartir.jpg">
+<link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bordo:#8B1302; --verde:#027526; --rojo:#FD0200;
-    --crema:#f7f1e6; --oro:#e8c37a; --noche:#16100c;
-    --borde:#e3d8c4; --linea:#e8dfd0; --pared:#e9dcc4; --madera:#5a3a1c; --error:#b3261e; --error-fondo:#fbeaea; --estrella:#c98f00; --bordo-claro:#f1d3cc; --accion:var(--verde); --gris-claro:#c9bdb0; --papel:#fbf8f2; --tinta:#1b1512; --gris:#6b625c;
-    --script:"Pinyon Script",cursive;
-    --serif:"Cormorant Garamond",Georgia,serif;
-    --sans:"Libre Franklin",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
-  ::selection{background:var(--bordo);color:#fff}
-  body{font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.55;font-size:17px}
-  img{display:block;max-width:100%;height:auto}
-  a{color:inherit}
-  .wrap{width:min(1160px,92vw);margin-inline:auto}
-  .script{font-family:var(--script);font-weight:400;line-height:1}
-  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05}
-  h2{font-size:clamp(2.4rem,5vw,3.6rem)}
-  .kicker{font-family:var(--script);font-size:2.2rem;line-height:1.2;padding-bottom:.1em;color:var(--rojo);display:block;margin-bottom:.2rem}
-  section{padding:clamp(4.5rem,9vw,7.5rem) 0}
-  .lead{font-size:1.15rem;color:var(--gris);max-width:36rem;margin-top:1rem}
-
-  .filete{height:6px;background:linear-gradient(90deg,var(--verde) 0 33.3%,#fff 0 66.6%,var(--rojo) 0)}
-  .muestra{position:fixed;right:1rem;bottom:1rem;z-index:40;background:#fff;color:var(--tinta);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .8rem;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .2s ease,background .2s ease,color .2s ease;border:2px solid transparent;cursor:pointer;font-family:var(--sans)}
-  .btn:active{transform:scale(.97)}
-  .btn-verde{background:var(--verde);color:#fff}
-  .btn-verde:hover{background:#015c1e}
-  .btn-linea{border-color:#fff;color:#fff}
-  .btn-linea:hover{background:#fff;color:var(--tinta)}
-
-  .top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .35s ease,color .35s ease,box-shadow .35s ease}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.4rem 0}
-  .top .logo img{width:60px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35);transform-origin:left center;transition:transform .35s ease,box-shadow .35s ease}
-  .top nav{margin-left:auto}
-  .top nav ul{display:flex;gap:2.2rem;list-style:none}
-  .top nav a{position:relative;text-decoration:none;font-size:1rem;font-weight:600;padding:.3rem 0}
-  .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-  .top nav a:hover::after,.top nav a.activo::after{transform:scaleX(1)}
-  .top .filete{opacity:0;transition:opacity .35s ease}
-  .top.solido{background:rgba(251,248,242,.96);backdrop-filter:blur(8px);color:var(--tinta);box-shadow:0 1px 0 var(--linea)}
-    .top.solido .logo img{transform:scale(.8);box-shadow:none}
-  .top.solido .filete{opacity:1}
-
-  .hero{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:100svh;min-height:100dvh;color:#fff;padding:0;overflow:hidden;background:#0d0907;text-align:center}
-  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.9)}
-  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:
-      radial-gradient(ellipse 60% 85% at 50% 45%,rgba(0,0,0,0) 45%,rgba(8,5,3,.7) 100%),
-      linear-gradient(0deg,rgba(8,5,3,.88) 0%,rgba(8,5,3,.55) 28%,rgba(8,5,3,0) 55%),
-      linear-gradient(180deg,rgba(8,5,3,.45) 0%,rgba(8,5,3,0) 14%)}
-  .hero .texto{position:relative;z-index:2;width:min(1000px,92vw);padding:0 0 clamp(4rem,10vh,7rem)}
-  .hero .script{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--oro)}
-  .hero h1{font-weight:500;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.12;letter-spacing:.005em;margin:.4rem 0 1rem;text-shadow:0 2px 30px rgba(0,0,0,.55)}
-  .hero h1 span{display:block}
-  :focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
-  .hero :focus-visible,.top:not(.solido) :focus-visible,.vinos :focus-visible,.salon :focus-visible,.reservas .info :focus-visible,.pie :focus-visible,.dock :focus-visible{outline-color:var(--oro)}
-  .hero .meta{color:#d8cfc5;font-size:.95rem;letter-spacing:.04em;margin-bottom:2.2rem}
-  .hero h1 span{text-wrap:balance}
-  .hero .script::after{content:"";display:block;width:72px;height:4px;margin:.9rem auto .2rem;background:linear-gradient(90deg,var(--verde) 0 33.3%,#fff 0 66.6%,var(--rojo) 0);border-radius:2px}
-  .ico{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.12em;margin-right:.35em}
-  .hero .meta .ico{color:var(--oro)}
-  @media (prefers-reduced-motion:no-preference){
-    @keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-    .hero .texto>*{animation:subir .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 110ms + 150ms)}
-    .hero>img{animation:acercar 1.6s cubic-bezier(.16,1,.3,1) both}
-    @keyframes acercar{from{transform:scale(1.06)}to{transform:none}}
-  }
-  .hero .acciones{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-  .hero .btn{padding:1rem 1.9rem;font-size:1rem}
-  .hero .btn-verde{box-shadow:0 8px 24px rgba(0,0,0,.35)}
-
-
-  .pastas .cab{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
-  .dato{font-family:var(--serif);color:var(--bordo);text-align:right;font-size:1.2rem}
-  .dato b{font-size:4.5rem;display:block;line-height:.9}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;list-style:none;align-items:start}
-  .cards li:nth-child(2){margin-top:2.5rem}
-  .cards li:nth-child(4){grid-column:1/-1}
-  .cards li:nth-child(4) article{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
-  .cards li:nth-child(4) img{aspect-ratio:16/9}
-  .cards li:nth-child(4) .txt{padding:2rem clamp(1.5rem,4vw,3rem)}
-  .cards li:nth-child(4) h3{font-size:2.2rem}
-  .cards li:nth-child(4) p{font-size:1.05rem}
-  .cards article{background:#fff;border-radius:6px;overflow:hidden;height:100%;box-shadow:0 1px 0 var(--linea)}
-  .cards .img{overflow:hidden}
-  .cards img,.carta .foto img,.salon .grid img{background:var(--pared)}
-  .cards img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s ease}
-  .cards article:hover img{transform:scale(1.04)}
-  .cards .txt{padding:1.1rem 1.2rem 1.4rem}
-  .cards h3{font-size:1.7rem;color:var(--bordo)}
-  .cards p{font-size:.92rem;color:var(--gris);margin-top:.25rem}
-  .banda{margin-top:2rem;background:var(--bordo);color:#fff;padding:1.3rem 1.6rem;border-radius:6px;font-size:1.05rem}
-  .banda strong{font-family:var(--serif);font-size:1.4rem}
-
-  .carta{background:var(--crema)}
-  .carta .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4rem);align-items:start}
-  .carta .foto{margin-top:2rem;border-radius:6px;overflow:hidden}
-  .carta .foto img{aspect-ratio:4/5;object-fit:cover;width:100%}
-  .hoja{background:#fff;padding:clamp(2rem,4vw,3.2rem);border:1px solid var(--borde);outline:1px solid var(--borde);outline-offset:-10px}
-  .hoja .cab{text-align:center;margin-bottom:2rem}
-  .hoja .script{font-size:3rem;color:var(--bordo)}
-  .hoja .sub{text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;color:var(--gris);margin-top:.4rem}
-  .cats{columns:2;column-gap:2.5rem}
-  .cat{break-inside:avoid;margin-bottom:1.8rem}
-  .cat h3{font-size:1.5rem;color:var(--bordo);border-bottom:1px solid var(--borde);padding-bottom:.3rem;margin-bottom:.6rem}
-  .item{display:flex;align-items:baseline;gap:.5rem;font-size:.95rem;padding:.18rem 0}
-  .cat summary{list-style:none;cursor:default}
-  .cat summary::-webkit-details-marker{display:none}
-  .nota{font-size:.8rem;color:var(--gris);text-align:center;margin-top:1rem}
-
-  .vinos{background:radial-gradient(ellipse 70% 60% at 15% 0%,rgba(139,19,2,.35),transparent 70%),var(--noche);color:#f3ece3}
-  .vinos .kicker{color:var(--oro)}
-  .vinos .lead{color:var(--gris-claro)}
-  .bodegas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(232,195,122,.28);margin-top:3rem;border:1px solid rgba(232,195,122,.28)}
-  .bodega{background:var(--noche);padding:1.6rem 1.8rem}
-  .bodega h3{font-size:1.7rem;margin-bottom:.6rem;color:var(--oro)}
-  .bodega.mas{display:grid;place-items:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gris-claro)}
-
-  .visitas{--zocalo:clamp(120px,15vw,230px);background:
-      url(fotos/pared-moldura.webp) top center/auto clamp(24px,2.8vw,42px) repeat-x,
-      url(fotos/pared-boiserie.webp) bottom center/auto var(--zocalo) repeat-x,
-      linear-gradient(to bottom,rgba(40,24,10,.18),transparent 18%,transparent 82%,rgba(40,24,10,.22)),
-      url(fotos/pared-revoque.webp) center/cover no-repeat,
-      #d9c4a0;color:var(--tinta);padding-top:calc(clamp(4.5rem,9vw,7.5rem) + 20px);padding-bottom:calc(var(--zocalo) + 3rem)}
-  .visitas .wrap>h2,.visitas .wrap>.lead{text-align:center;margin-inline:auto}
-  .visitas .lead{text-wrap:pretty;max-width:34rem}
-  /* letras pintadas a mano sobre el revoque */
-  .visitas .wrap>h2{color:#1d3a27;mix-blend-mode:multiply;letter-spacing:.01em;text-shadow:.04em .05em 0 rgba(150,110,40,.45);opacity:.94}
-  .visitas .wrap>.lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.4rem);color:#5a2a14;mix-blend-mode:multiply;opacity:.9}
-  .visitas .kicker{color:var(--bordo)}
-  .pared{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:center;margin-top:5rem}
-  .cuadro{position:relative;margin:0;--borde:clamp(20px,3.4vw,50px)}
-  /* el cuadro cuelga recto y se balancea desde el clavo */
-  .marco{transform-origin:50% -40px}
-  .cuadro.mece .marco{animation:mecer 2.6s cubic-bezier(.37,0,.63,1) var(--demora,0s) both}
-  @keyframes mecer{0%{transform:rotate(0)}14%{transform:rotate(2.6deg)}30%{transform:rotate(-1.9deg)}46%{transform:rotate(1.2deg)}62%{transform:rotate(-.7deg)}78%{transform:rotate(.3deg)}100%{transform:rotate(0)}}
-  /* clavo e hilo */
-  .cuadro::before{content:"";position:absolute;left:50%;top:-47px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;z-index:2;
-      background:radial-gradient(circle at 34% 30%,#fff7d6 0 7%,#ecd08a 18%,#b8913f 42%,#7a5a20 70%,#4a3410 100%);
-      box-shadow:0 0 0 1px rgba(70,48,14,.55),1px 4px 4px rgba(40,22,6,.45),0 1px 1px rgba(40,22,6,.5)}
-  .marco::before{content:"";position:absolute;left:calc(18% - var(--borde));right:calc(18% - var(--borde));top:calc(-41px - var(--borde));height:44px;filter:drop-shadow(1px 4px 2px rgba(40,22,6,.35));background:
-      linear-gradient(to bottom right,transparent calc(50% - 1px),#8d7a55 calc(50% - .3px),#4d3e28 calc(50% + .5px),transparent calc(50% + 1px)) left/50% 100% no-repeat,
-      linear-gradient(to bottom left,transparent calc(50% - 1px),#8d7a55 calc(50% - .3px),#4d3e28 calc(50% + .5px),transparent calc(50% + 1px)) right/50% 100% no-repeat}
-  .marco{position:relative;border:var(--borde) solid #a47b2c;border-image:url(fotos/marco.webp) 187 stretch;
-      box-shadow:0 22px 30px -12px rgba(40,22,6,.6),0 5px 10px rgba(40,22,6,.3)}
-  .paspartu{position:relative;line-height:0}
-  .paspartu::after{content:"";position:absolute;inset:0;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);pointer-events:none}
-  .paspartu img{width:100%;height:auto;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-  /* placa de bronce atornillada a la pared, con el nombre grabado */
-  .cuadro figcaption{width:max-content;max-width:100%;margin:1.3rem auto 0;padding:.2em .15em;font-family:var(--serif);font-weight:700;font-size:clamp(.78rem,1vw,.95rem);text-transform:uppercase;letter-spacing:.09em;line-height:1.25;text-wrap:balance;text-align:center;
-      color:#3a2a0d;text-shadow:0 1px 0 rgba(255,236,180,.55),0 -1px 0 rgba(40,25,5,.35);
-      border-style:solid;border-color:#b08d4e;border-width:.22em 1em;border-image:url(fotos/placa.webp) 22 100 fill/.22em 1em stretch;
-      filter:drop-shadow(0 3px 3px rgba(40,22,6,.4))}
-
-  .salon{background:radial-gradient(ellipse 80% 70% at 85% 0%,rgba(232,195,122,.16),transparent 65%),var(--bordo);color:#fff}
-  .salon .kicker{color:var(--oro)}
-  .salon .lead{color:var(--bordo-claro)}
-  .salon .grid{display:grid;grid-template-columns:1.1fr .9fr 1fr;grid-auto-rows:minmax(260px,auto);gap:1.25rem;margin-top:3rem}
-  .salon .grid>*,.cuadro{min-width:0}
-  .salon .grid img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-  .salon .grid .alto{grid-row:span 2}
-  .historia{background:var(--papel);color:var(--tinta);border-radius:6px;padding:1.5rem 1.6rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
-  .historia .script{font-size:2.1rem;line-height:1.1;color:var(--bordo)}
-  .historia p:last-child{font-family:var(--serif);font-size:1.15rem;line-height:1.35}
-  .historia .pend{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bordo);border:1px dashed var(--bordo);padding:.3rem .6rem;border-radius:3px}
-
-  .resenas{background:var(--crema);text-align:center}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .puntaje{font-weight:500;font-family:var(--serif);font-size:clamp(5rem,12vw,8rem);color:var(--bordo);line-height:1;margin-top:1rem}
-  .estrellas{display:inline-block;font-size:1.6rem;letter-spacing:.2em;padding-left:.2em;background:linear-gradient(90deg,var(--estrella) 0 calc(.2em + (100% - .2em) * .885),#d8ccb6 0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:3rem;text-align:left;max-width:58rem;margin-inline:auto}
-  .quotes blockquote:first-child{grid-column:1/-1;background:none;border:0;text-align:center;padding:0 0 1.5rem}
-  .quotes blockquote:first-child p{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.2;color:var(--bordo)}
-  .quotes blockquote{background:#fff;padding:2rem;border-radius:6px;border-top:4px solid var(--bordo)}
-  .quotes p{font-family:var(--serif);font-size:1.45rem;line-height:1.35}
-  .quotes cite{display:block;margin-top:1rem;font-style:normal;font-size:.85rem;color:var(--gris)}
-
-  .reservas{background:var(--tinta);color:#fff}
-  .reservas .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
-  form{background:var(--papel);color:var(--tinta);padding:clamp(1.8rem,4vw,2.6rem);border-radius:6px;display:grid;gap:1rem}
-  form h3{font-size:2.2rem;color:var(--bordo)}
-  form label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600}
-  form input{font:inherit;font-weight:400;font-size:16px;padding:.8rem 1rem;border:1px solid #d6cbb9;border-radius:6px;background:#fff;width:100%;min-width:0}
-  form input:focus{outline:2px solid var(--verde);outline-offset:1px}
-  .aviso{background:var(--error-fondo);color:#7a1001;border-radius:6px;padding:.7rem 1rem;font-size:.9rem}
-  form input[aria-invalid="true"]{border-color:var(--error);outline-color:var(--error)}
-  .o{text-align:center;font-size:.85rem;color:var(--gris)}
-  .btn-wa{background:#fff;border-color:var(--verde);color:var(--verde)}
-  .btn-wa:hover{background:var(--verde);color:#fff}
-  .dos{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.8rem}
-  .dos label:first-child{grid-column:1/-1}
-  .info h3{font-size:1.6rem;margin:2rem 0 .5rem}
-  .info h3:first-child{margin-top:0}
-  .info p,.info dd{color:#cfc5bb}
-  .info dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.5rem}
-  .info dt{font-weight:600}
-  .info a.tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:1.2rem;color:#fff}
-
-  .pie{background:#120d0a;color:#a69b91;padding:3rem 0 4.5rem;font-size:.9rem}
-  .pie .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-  .pie img{width:70px}
-  .pie a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
-
-  .dock{display:none}
-
-  @media (max-width:900px){
-    body{font-size:16px}
-    .top nav,.top .btn{display:none}
-    .hero>img{object-position:50% 50%}
-    .hero .texto{padding-bottom:7rem}
-    .top .logo img{width:56px}
-    .cat summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .cat summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--bordo);border-bottom:2px solid var(--bordo);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease;margin-right:.3rem}
-    .cat[open] summary::after{transform:rotate(-135deg)}
-    .cat{margin-bottom:.4rem}
-    .cat h3{border:0;margin:0;padding:.55rem 0}
-    .cat summary{border-bottom:1px solid var(--borde)}
-    .cat[open] summary{margin-bottom:.5rem}
-    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cards li:nth-child(2){margin-top:0}
-    .cards li:first-child{grid-column:1/-1}
-    .cards li:first-child img{aspect-ratio:16/10}
-    .cards li:nth-child(4) article{grid-template-columns:1fr}
-    .carta .grid,.reservas .grid{grid-template-columns:1fr}
-    .pared{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:4.5rem}
-    .cuadro:first-child{grid-column:1/-1;width:min(100%,24rem);justify-self:center}
-    .cuadro:last-child{grid-column:1/-1;width:calc(50% - .75rem);justify-self:center}
-    .cuadro figcaption{font-size:.72rem;letter-spacing:.06em}
-    .marco{padding:9px}
-    .carta .foto img{aspect-ratio:16/10}
-    .bodegas,.quotes{grid-template-columns:1fr}
-    .salon .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
-    .historia{grid-column:1/-1}
-    .dato{text-align:left}
-    .pie{padding-bottom:6rem}
-    .muestra{bottom:auto;top:1.4rem;right:.75rem;font-size:.7rem}
-    .dock{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:.4rem;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:30;background:rgba(27,21,18,.92);backdrop-filter:blur(8px);padding:.4rem;border-radius:999px}
-    .dock a{display:flex;align-items:center;justify-content:center;min-height:44px;overflow-wrap:anywhere;text-align:center;padding:.6rem .3rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
-    .dock a:first-child{background:var(--verde)}
-  }
-  @media (max-width:560px){
-    .cats{columns:1}
-    .cards{gap:.8rem}
-    .cards .txt{padding:.8rem .9rem 1rem}
-    .cards h3{font-size:1.35rem}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .cards img,.top .logo img,.cat summary::after{transition:none}
-    .cuadro.mece .marco{animation:none}
-    .cards article:hover img{transform:none}
-    .btn:active{transform:none}
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..600&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="lenis/lenis.css">
+<link rel="stylesheet" href="estilo.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
+"address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
+"telephone":["+54 341 421-2396","+54 341 447-6547"],"acceptsReservations":true,"sameAs":["https://www.instagram.com/lacantinadebruno/"],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"20:00","closes":"00:30"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"15:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"20:00","closes":"00:00"}]}
+</script>
 </head>
 <body>
-
 <div class="muestra">Muestra · Zócalo</div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#inicio"><img src="fotos/logo-180.png" alt="La Cantina de Bruno" width="180" height="180"></a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#pastas">Pastas</a></li>
-        <li><a href="#carta">La carta</a></li>
-        <li><a href="#vinos">Vinos</a></li>
-        <li><a href="#visitas">Visitas</a></li>
-        <li><a href="#salon">El salón</a></li>
-        <li><a href="#resenas">Reseñas</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-verde" href="#reservas">Reservar mesa</a>
-  </div>
-  <div class="filete"></div>
+<header class="barra">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
+  <a class="pill crema reservar-top" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a>
+  <nav id="menu" data-lenis-prevent aria-label="Principal">
+    <a href="#nosotros">Nosotros</a><a href="#famosos">Pasaron por Bruno</a><a href="#pastas">Pastas</a><a href="#carta">Carta</a><a href="#salon">El salón</a><a href="#llegar">Horarios</a><a class="pill" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a>
+  </nav>
 </header>
 
-<main>
+<main id="contenido">
 
-  <section class="hero" id="inicio">
+<!-- PORTADA: la de la muestra -->
+<section class="hero" id="inicio">
     <img src="fotos/portada.jpg" srcset="fotos/portada-1200.jpg 1200w, fotos/portada.jpg 2400w" sizes="100vw" alt="Vista desde arriba de un tenedor con tallarines a la bolognesa sobre un plato con el logo de la Cantina de Bruno, en una mesa con mantel verde" width="2400" height="1350" fetchpriority="high">
     <div class="texto">
       <p class="script" lang="it" style="--i:0">Benvenuti</p>
       <h1 style="--i:1"><span>Pastas caseras,</span><span>la mesa italiana de siempre</span></h1>
       <p class="meta" style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4,5 en Google · Montevideo 2798, Rosario</p>
       <div class="acciones" style="--i:3">
-        <a class="btn btn-verde" href="#reservas">Reservar mesa</a>
+        <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
         <a class="btn btn-linea" href="#carta">Ver la carta</a>
       </div>
     </div>
   </section>
 
-  <section class="pastas" id="pastas">
-    <div class="wrap">
-      <div class="cab">
-        <div>
-          <h2>Las pastas de la casa</h2>
-          <p class="lead">Son las que nos hicieron conocidos. Amasadas acá, todos los días.</p>
-        </div>
-        <p class="dato"><b>22</b>salsas para elegir</p>
-      </div>
-      <ul class="cards">
-        <li><article><div class="img"><img src="fotos/02-lasana.jpg" alt="Porción de lasaña" width="1000" height="1333" loading="lazy"></div><div class="txt"><h3>Lasaña</h3><p>Jamón, queso, huevo, carne y verdura.</p></div></article></li>
-        <li><article><div class="img"><img src="fotos/03-noquis.jpg" alt="Plato de ñoquis" width="1000" height="1333" loading="lazy"></div><div class="txt"><h3>Ñoquis</h3><p>De papa o de verdura. Y el 29, fiesta.</p></div></article></li>
-        <li><article><div class="img"><img src="fotos/05-sorrentinos-cocina.jpg" alt="Sorrentinos en la cocina" width="1000" height="1332" loading="lazy"></div><div class="txt"><h3>Sorrentinos</h3><p>Rellenos de jamón y queso.</p></div></article></li>
-        <li><article><div class="img"><img src="fotos/10-amasado.jpg" alt="Manos amasando pasta" width="903" height="691" loading="lazy"></div><div class="txt"><h3>Hechas en casa</h3><p>Tallarines, ravioles, capeletis, canelones y crepes.</p></div></article></li>
-      </ul>
-      <p class="banda"><strong>Salsa “Bruno”</strong> · champignones, funghetto y parisién, para compartir entre dos.</p>
-    </div>
-  </section>
+<!-- NOSOTROS: franjas de la carta y un plato al centro -->
+<section class="nosotros" id="nosotros">
+  <div class="franjas" aria-hidden="true">
+    <div class="franja" data-v="-1"><span>Pastas · <em>Entradas</em> · Carnes · <em>Aves</em> · Pescados · <em>Cerdo y varios</em> · Ensaladas · <em>Postres</em> · Vinos · </span><span>Pastas · <em>Entradas</em> · Carnes · <em>Aves</em> · Pescados · <em>Cerdo y varios</em> · Ensaladas · <em>Postres</em> · Vinos · </span></div>
+    <div class="franja hueca" data-v="1"><span>Lasaña · Ñoquis · Sorrentinos · Tallarines · Ravioles · Capeletis · Canelones · Crepes · </span><span>Lasaña · Ñoquis · Sorrentinos · Tallarines · Ravioles · Capeletis · Canelones · Crepes · </span></div>
+    <div class="franja" data-v="-1"><span>Tuco · <em>Bolognesa</em> · Filetto · <em>Pesto</em> · Arrabiata · <em>4 formaggi</em> · Putanesca · <em>Funghetto</em> · </span><span>Tuco · <em>Bolognesa</em> · Filetto · <em>Pesto</em> · Arrabiata · <em>4 formaggi</em> · Putanesca · <em>Funghetto</em> · </span></div>
+    <img class="plato-centro" src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="centro sube">
+    <p class="ojo">La nostra casa</p>
+    <h2 class="titulo">Una cantina italiana<br>de las de siempre</h2>
+    <p class="lead">Manteles blancos, arañas, botellas a la vista y un piano. <b>En la esquina de Montevideo y Ovidio Lagos se come como en familia, con platos caseros y abundantes.</b></p>
+    <p>Detrás de cada plato está nuestra gente, en la cocina y en el salón.</p>
+    <span class="ola" aria-hidden="true"></span>
+  </div>
+</section>
 
-  <section class="carta" id="carta">
-    <div class="wrap grid">
-      <div>
-        <h2>Bruno no es solo pasta</h2>
-        <p class="lead">Carnes, aves, pescados y postres caseros. La carta, como en la mesa.</p>
-        <div class="foto"><img src="fotos/04-carne.jpg" alt="Lomo con salsa y papas" width="1000" height="1333" loading="lazy"></div>
-      </div>
-      <div class="hoja">
-        <div class="cab"><p class="script">La Cantina de Bruno</p><p class="sub">Carta · Rosario</p></div>
-        <div class="cats">
-          <details class="cat" open><summary><h3>Pastas</h3></summary>
-            <p class="item">Tallarines con tuco</p>
-            <p class="item">Tallarines bolognesa</p>
-            <p class="item">Ñoquis 4 formaggi</p>
-            <p class="item">Lasaña con tuco</p>
-            <p class="item">Canelones con tuco</p>
-            <p class="item">Salsa “Bruno” (para 2)</p>
-          </details>
-          <details class="cat" open><summary><h3>Entradas</h3></summary>
-            <p class="item">Sopresata “Bruno”</p>
-            <p class="item">Antipasto “Bruno”</p>
-            <p class="item">Vitel toné</p>
-            <p class="item">Berenjenas en escabeche</p>
-          </details>
-          <details class="cat" open><summary><h3>Carnes</h3></summary>
-            <p class="item">Bife de lomo</p>
-            <p class="item">Lomo al champignon</p>
-            <p class="item">Entrecot</p>
-            <p class="item">Milanesa napolitana</p>
-            <p class="item">Escalope al Marsala</p>
-          </details>
-          <details class="cat" open><summary><h3>Aves</h3></summary>
-            <p class="item">½ pollo a la plancha</p>
-            <p class="item">½ pollo al Marsala</p>
-            <p class="item">Suprema napolitana</p>
-            <p class="item">Suprema Maryland</p>
-          </details>
-          <details class="cat" open><summary><h3>Pescados</h3></summary>
-            <p class="item">Rabas fritas</p>
-            <p class="item">Filete de merluza</p>
-            <p class="item">Filete de abadejo</p>
-          </details>
-          <details class="cat" open><summary><h3>Cerdo y varios</h3></summary>
-            <p class="item">Costeleta a la riojana</p>
-            <p class="item">Arroz con mariscos</p>
-            <p class="item">Polenta con albóndigas</p>
-          </details>
-          <details class="cat" open><summary><h3>Ensaladas</h3></summary>
-            <p class="item">Mixta</p>
-            <p class="item">Waldorf</p>
-            <p class="item">Capresse</p>
-          </details>
-          <details class="cat" open><summary><h3>Postres</h3></summary>
-            <p class="item">Flan casero</p>
-            <p class="item">Tiramisú</p>
-            <p class="item">Don Pedro</p>
-            <p class="item">Copa “Bruno”</p>
-          </details>
-        </div>
-        <p class="nota">Selección de ejemplo de la carta publicada en Instagram.</p>
-      </div>
-    </div>
-  </section>
+<!-- HACEMOS: foto al borde, título escalonado, foto chica con sello -->
+<section class="hacemos" id="hacemos">
+  <figure class="borde"><img src="fotos/amasado.webp" srcset="fotos/amasado-640.webp 640w, fotos/amasado.webp 903w" sizes="(min-width:1000px) 32vw, 100vw" width="903" height="691" alt="Manos amasando sobre la mesada con harina" decoding="async" loading="lazy"></figure>
+  <div class="hacemos-texto sube">
+    <p class="ojo">Fatto in casa</p>
+    <h2 class="titulo escalon"><span>Amasamos acá.</span> <span class="sangria">Cocinamos acá.</span></h2>
+    <span class="ola" aria-hidden="true"></span>
+    <p>Pastas hechas en casa y unas 22 salsas para elegir. También carnes, aves, pescados, arroces, postres y una carta de vinos extensa. Para comer en el salón, pasar a buscar o recibir en tu casa.</p>
+    <a class="pill" href="#pastas">Conocer las pastas <i aria-hidden="true">⟶</i></a>
+  </div>
+  <figure class="chica sube">
+    <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#circ">Fatto in casa · Pastas caseras en Rosario · </textPath></text></svg>
+    <img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:1000px) 22vw, 70vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" decoding="async" loading="lazy">
+    <figcaption>El equipo de la cocina</figcaption>
+  </figure>
+</section>
 
-  <section class="vinos" id="vinos">
-    <div class="wrap">
-      <h2>Un vino para cada plato</h2>
-      <p class="lead">Una carta extensa, ordenada por bodega.</p>
-      <div class="bodegas">
-        <div class="bodega"><h3>Salentein</h3><p class="item">Portillo Malbec</p><p class="item">Reserve Malbec</p></div>
-        <div class="bodega"><h3>Séptima</h3><p class="item">Séptima Malbec</p><p class="item">Obra Malbec</p></div>
-        <div class="bodega"><h3>Trapiche</h3><p class="item">Fond de Cave Malbec</p><p class="item">Fond de Cave Sauvignon</p></div>
-        <div class="bodega"><h3>Trumpeter</h3><p class="item">Malbec</p><p class="item">Chardonnay</p></div>
-        <div class="bodega"><h3>Las Perdices</h3><p class="item">Malbec</p><p class="item">Sauvignon</p></div>
-        <div class="bodega mas">Y muchas etiquetas más.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="visitas" id="visitas">
+<!-- PASARON POR BRUNO: cuadros colgados en la pared (de la muestra anterior) -->
+<section class="visitas" id="famosos">
     <div class="wrap">
       <h2>Pasaron por Bruno</h2>
       <p class="lead">Cuando alguien muy querido elige nuestra mesa, lo contamos con orgullo.</p>
-      <div class="pared">
-        <figure class="cuadro">
-          <div class="marco"><div class="paspartu"><img src="fotos/visita-1-foto.webp" alt="Lionel Messi en la cantina" width="510" height="332" loading="lazy"></div></div>
+      <div class="pared-cuadros">
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-1-foto.webp" alt="Lionel Messi en la cantina" width="510" height="332" loading="lazy"></div></div>
           <figcaption>Lionel Messi</figcaption>
         </figure>
-        <figure class="cuadro">
-          <div class="marco"><div class="paspartu"><img src="fotos/visita-2.webp" alt="Emilia Mernes en el salón, frente a la pared verde" width="821" height="748" loading="lazy"></div></div>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-2.webp" alt="Emilia Mernes en el salón, frente a la pared verde" width="821" height="748" loading="lazy"></div></div>
           <figcaption>Emilia Mernes</figcaption>
         </figure>
-        <figure class="cuadro">
-          <div class="marco"><div class="paspartu"><img src="fotos/visita-3.webp" alt="Graciela Borges compartiendo la mesa" width="581" height="501" loading="lazy"></div></div>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-3.webp" alt="Graciela Borges compartiendo la mesa" width="581" height="501" loading="lazy"></div></div>
           <figcaption>Graciela Borges</figcaption>
         </figure>
-        <figure class="cuadro">
-          <div class="marco"><div class="paspartu"><img src="fotos/visita-4.webp" alt="Andrés Ciro Martínez en la entrada del salón" width="893" height="857" loading="lazy"></div></div>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-4.webp" alt="Andrés Ciro Martínez en la entrada del salón" width="893" height="857" loading="lazy"></div></div>
           <figcaption>Andrés Ciro Martínez</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="salon" id="salon">
-    <div class="wrap">
-      <h2>La esquina de siempre</h2>
-      <p class="lead">Montevideo y Ovidio Lagos. El salón bordó, los manteles blancos y la gente de la casa.</p>
-      <div class="grid">
-        <img class="alto" src="fotos/07-fachada.jpg" alt="Fachada de la esquina" width="418" height="743" loading="lazy">
-        <img src="fotos/08-salon.jpg" alt="Salón con cielorraso bordó" width="439" height="439" loading="lazy">
-        <img class="alto" src="fotos/06-equipo.jpg" alt="El equipo de cocina" width="1000" height="1333" loading="lazy">
-        <div class="historia"><p class="script">Nuestra historia</p><p class="pend">Texto a completar con la cantina</p><p>Desde cuándo están en la esquina, quién fue Bruno y quiénes siguen la tradición, contado por ellos.</p></div>
+<!-- PASTAS -->
+<section class="pastas" id="pastas">
+  <div class="ancho">
+    <div class="pastas-cab sube">
+      <p class="ojo">Le paste</p>
+      <h2 class="titulo escalon"><span>Las pastas</span> <span class="sangria">de la casa</span></h2>
+    </div>
+    <div class="cuadros">
+      <figure class="cuadro sube"><span class="foto"><img src="fotos/lasana.webp" srcset="fotos/lasana-640.webp 640w, fotos/lasana.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1333" alt="Porción de lasaña con bolognesa" decoding="async" loading="lazy"></span><figcaption><b>Lasaña</b><span>Jamón, queso, huevo, carne y verdura</span></figcaption></figure>
+      <figure class="cuadro sube"><span class="foto"><img src="fotos/noquis.webp" srcset="fotos/noquis-640.webp 640w, fotos/noquis.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1333" alt="Ñoquis con salsa y queso rallado" decoding="async" loading="lazy"></span><figcaption><b>Ñoquis</b><span>De papa o de verdura. Y el 29, fiesta</span></figcaption></figure>
+      <figure class="cuadro sube"><span class="foto"><img src="fotos/sorrentinos.webp" srcset="fotos/sorrentinos-640.webp 640w, fotos/sorrentinos.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1332" alt="Fuentes de sorrentinos en la cocina" decoding="async" loading="lazy"></span><figcaption><b>Sorrentinos</b><span>Rellenos de jamón y queso</span></figcaption></figure>
+      <figure class="cuadro sube"><span class="foto"><img src="fotos/tallarines.webp" srcset="fotos/tallarines-640.webp 640w, fotos/tallarines.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1000" alt="Tenedor con tallarines en el salón" decoding="async" loading="lazy"></span><figcaption><b>Tallarines</b><span>Al huevo, hechos en casa</span></figcaption></figure>
+    </div>
+    <p class="tambien sube">También ravioles, capeletis, canelones y crepes.</p>
+    <div class="salsas">
+      <div class="bruno sube">
+        <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><text><textPath href="#circ">Salsa “Bruno” · Salsa “Bruno” · Salsa “Bruno” · </textPath></text></svg>
+        <p class="ojo">Salsa “Bruno”</p><p>Champignones, funghetto y parisién, para compartir entre dos.</p>
       </div>
+      <div class="sube"><h3>Elegí tu salsa</h3><ul><li>Tuco</li><li>Crema</li><li>Bolognesa</li><li>Filetto</li><li>Champignon</li><li>Pesto</li><li>Calígula</li><li>Arrabiata</li><li>Putanesca</li><li>4 formaggi</li><li>Parisién</li><li>Mediterráneo</li><li>Profumo di mare</li><li>Funghetto</li><li>Genovesa</li></ul><p>Y otras más en el salón.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATOS DE LA CASA: fotos vistas desde arriba, con ficha de cada plato -->
+<section class="platos-casa" id="platos" aria-labelledby="platos-titulo">
+    <div class="wrap">
+      <p class="chip">22 salsas para elegir</p>
+    </div>
+    <h2 class="sr" id="platos-titulo">Platos de la casa</h2>
+    <div class="corre" aria-hidden="true"><span>Fatto in casa <i>•</i> Pastas caseras <i>•</i> Fatto in casa <i>•</i> Pastas caseras <i>•</i></span><span>Fatto in casa <i>•</i> Pastas caseras <i>•</i> Fatto in casa <i>•</i> Pastas caseras <i>•</i></span></div>
+    <div class="fila">
+      <ul>
+        <li><button class="plato-png" type="button" data-plato="lasana" aria-haspopup="dialog" aria-label="Ver detalles: Lasaña con tuco"><img src="fotos/platos/lasana.webp" alt="Lasaña con salsa bolognesa vista desde arriba, en fuente blanca" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lasaña con tuco</h3><p class="desc">Jamón, queso, huevo, carne y verdura.</p><p class="tipo">Pastas</p></li>
+        <li><button class="plato-png" type="button" data-plato="tallarines-bolognesa" aria-haspopup="dialog" aria-label="Ver detalles: Tallarines bolognesa"><img src="fotos/platos/tallarines-bolognesa.webp" alt="Tallarines con salsa bolognesa, albóndiga, queso rallado y albahaca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Tallarines bolognesa</h3><p class="desc">Al huevo, hechos en casa.</p><p class="tipo">Pastas</p></li>
+        <li><button class="plato-png" type="button" data-plato="sorrentinos" aria-haspopup="dialog" aria-label="Ver detalles: Sorrentinos"><img src="fotos/platos/sorrentinos.webp" alt="Sorrentinos con salsa bolognesa y crema en fuente blanca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Sorrentinos</h3><p class="desc">Rellenos de jamón y queso.</p><p class="tipo">Pastas</p></li>
+        <li><button class="plato-png" type="button" data-plato="lomo-champignon" aria-haspopup="dialog" aria-label="Ver detalles: Lomo al champignon"><img src="fotos/platos/lomo-champignon.webp" alt="Lomo con salsa y papas en plato blanco, visto desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lomo al champignon</h3><p class="desc">Lomo con salsa y papas.</p><p class="tipo">Carnes</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="resenas" id="resenas">
-    <div class="wrap">
-      <span class="kicker">Lo que dice la gente</span>
-      <h2 class="puntaje"><span class="sr">Calificación en Google: </span>4,5</h2>
-      <p><span class="estrellas" role="img" aria-label="4,5 de 5 estrellas">★★★★★</span></p>
-      <p>3.575 reseñas en Google · 4,2 en Tripadvisor</p>
-      <div class="quotes">
-        <blockquote><p>“Los fideos al huevo con salsa bolognesa son exquisitos.”</p><cite>Reseña en Google</cite></blockquote>
-        <blockquote><p>“Excelente lugar, buen ambiente, pastas caseras y salsas de primera.”</p><cite>Reseña en Google</cite></blockquote>
-        <blockquote><p>“Un lugar al que siempre da gusto volver.”</p><cite>Reseña en Google</cite></blockquote>
-      </div>
+<dialog class="ficha" id="ficha" data-lenis-prevent aria-labelledby="ficha-nombre">
+    <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="lado-foto"><img id="ficha-img" src="" alt="" width="1200" height="1200"></div>
+    <div class="lado-txt">
+      <p><span class="cat-chip" id="ficha-cat"></span></p>
+      <h3 id="ficha-nombre"></h3>
+      <p class="bajada" id="ficha-bajada"></p>
+      <dl id="ficha-datos"></dl>
+      <div class="acciones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-linea btn-linea-osc" href="#carta">Ver la carta</a></div>
     </div>
-  </section>
+  </dialog>
 
-  <section class="reservas" id="reservas">
-    <div class="wrap grid">
-      <form id="reserva" novalidate>
-        <h3>Reservá tu mesa</h3>
-        <label>Nombre<input name="nombre" placeholder="Tu nombre" autocomplete="name" required></label>
-        <div class="dos">
-          <label>Día<input name="dia" type="date" required></label>
-          <label>Hora<input name="hora" type="time" value="21:00" step="900" required></label>
-          <label>Personas<input name="personas" type="number" inputmode="numeric" value="2" min="1" max="30" required></label>
-        </div>
-        <p class="aviso" id="aviso" role="alert" hidden></p>
-        <button class="btn btn-verde" type="submit">Pedir reserva</button>
-        <p class="o">o</p>
-        <button class="btn btn-wa" type="button" aria-disabled="true" aria-describedby="wa-nota">Reservar por WhatsApp</button>
-        <p class="sr" id="wa-nota">El enlace de WhatsApp todavía no está activo.</p>
+<!-- CARTA -->
+<section class="carta" id="carta">
+  <div class="ancho">
+    <div class="carta-titulo"><div class="sube"><p class="ojo">Il menù</p><h2 class="titulo grande">La carta</h2><p>Bruno no es solo pasta. Elegí una categoría y mirá cada plato.</p></div><img src="fotos/carne.webp" srcset="fotos/carne-640.webp 640w, fotos/carne.webp 1000w" sizes="300px" width="1000" height="1333" alt="Medallones de carne con salsa y papas" decoding="async" loading="lazy"></div>
+    <div class="tabs" role="group" aria-label="Categorías de la carta"><button type="button" data-cat="0" aria-pressed="false">Pastas</button><button type="button" data-cat="1" aria-pressed="false">Entradas</button><button type="button" data-cat="2" aria-pressed="false">Carnes</button><button type="button" data-cat="3" aria-pressed="false">Aves</button><button type="button" data-cat="4" aria-pressed="false">Pescados</button><button type="button" data-cat="5" aria-pressed="false">Cerdo y varios</button><button type="button" data-cat="6" aria-pressed="false">Ensaladas</button><button type="button" data-cat="7" aria-pressed="false">Postres</button></div>
+    <div class="hoja">
+  <section class="cat" id="cat-0">
+    <h3>Pastas</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/tallarines-tuco.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Tallarines con tuco</span><b>$17.500</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/tallarines-bolognesa.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Tallarines bolognesa</span><b>$20.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/noquis.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Ñoquis 4 formaggi</span><b>$19.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/lasana.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Lasaña con tuco</span><b>$22.500</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Canelones con tuco</span><b>$22.500</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Salsa “Bruno” (2 personas)</span><b>$44.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-1">
+    <h3>Entradas</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Sopresata “Bruno”</span><b>$35.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Antipasto “Bruno”</span><b>$72.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Vitel toné</span><b>$28.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Rabas</span><b>$24.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Berenjenas en escabeche</span><b>$10.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-2">
+    <h3>Carnes</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Bife de lomo</span><b>$23.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/lomo.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Lomo al champignon</span><b>$29.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Entrecot</span><b>$26.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Milanesa napolitana</span><b>$28.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Escalope al Marsala</span><b>$27.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-3">
+    <h3>Aves</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">½ pollo a la plancha</span><b>$19.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">½ pollo al Marsala</span><b>$23.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Suprema napolitana</span><b>$25.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Suprema Maryland</span><b>$33.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-4">
+    <h3>Pescados</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Rabas fritas</span><b>$24.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Filete de merluza</span><b>$26.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Filete de abadejo</span><b>$42.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-5">
+    <h3>Cerdo y varios</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Costeleta a la riojana</span><b>$29.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Arroz con mariscos</span><b>$34.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Polenta con albóndigas</span><b>$29.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-6">
+    <h3>Ensaladas</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Mixta</span><b>$8.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Waldorf</span><b>$19.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Capresse</span><b>$20.000</b></button></li>
+    </ul>
+  </section>
+  <section class="cat" id="cat-7">
+    <h3>Postres</h3>
+    <ul class="platos">
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Flan casero</span><b>$7.500</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Tiramisú</span><b>$14.500</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Don Pedro</span><b>$15.000</b></button></li>
+      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Copa “Bruno”</span><b>$15.000</b></button></li>
+    </ul>
+  </section>
+    </div>
+    <p class="aclara">Selección de platos con precios de referencia y fotos ilustrativas. Consultá los valores vigentes al reservar.</p>
+  </div>
+</section>
+
+<!-- SALÓN -->
+<section class="salon" id="salon">
+  <div class="centro sube">
+    <p class="ojo">Il salone</p>
+    <h2 class="titulo grande">La esquina<br>y el salón</h2>
+  </div>
+  <div class="galeria">
+    <figure class="sube"><img src="fotos/salon.webp" width="439" height="439" alt="Salón con cielorraso bordó y molduras verdes" decoding="async" loading="lazy"><figcaption>El salón</figcaption></figure>
+    <figure class="sube"><img src="fotos/fachada.webp" width="418" height="743" alt="Fachada de la esquina de noche" decoding="async" loading="lazy"><figcaption>Montevideo y Ovidio Lagos</figcaption></figure>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="resenas" id="resenas">
+  <div class="ancho centro">
+    <p class="ojo">Dice la gente</p>
+    <h2 class="titulo grande sube">4,5 ★ en Google</h2>
+    <p class="sube">3.575 reseñas. En Tripadvisor, puesto 11 de 597 en Rosario, con 4,2 y 855 opiniones. Datos del 30/11/2026.</p>
+    <span class="ola" aria-hidden="true"></span>
+    <div class="citas">
+      <blockquote class="sube">“Excelente lugar, buen ambiente, pastas caseras y salsas de primera.”</blockquote>
+      <blockquote class="sube">“Los fideos al huevo con salsa bolognesa son exquisitos.”</blockquote>
+      <blockquote class="sube">“Un lugar al que siempre da gusto volver.”</blockquote>
+    </div>
+    <p class="chico">Reseñas de clientes en Google.</p>
+  </div>
+</section>
+
+<!-- RESERVAR -->
+<section class="bloque bordo reservar" id="reservar">
+  <div class="ancho dos">
+    <div class="sube">
+      <p class="ojo">Vi aspettiamo</p>
+      <h2 class="titulo escalon"><span>Reservá</span> <span class="sangria">tu mesa</span></h2>
+      <form id="form" novalidate>
+        <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required>
+        <div class="par"><div><label for="dia">Día</label><input id="dia" type="date" required></div><div><label for="hora">Hora</label><select id="hora" required></select></div></div>
+        <label for="personas">Personas</label><input id="personas" type="number" inputmode="numeric" min="1" max="40" value="2" required>
+        <p id="error" class="error" role="alert"></p>
+        <button class="pill crema" type="submit">Preparar mi reserva <i aria-hidden="true">⟶</i></button>
       </form>
-      <div class="info">
-        <h3>Horarios</h3>
-        <dl>
-          <dt>Martes a sábado</dt><dd>20:00 a 00:30</dd>
-          <dt>Domingo</dt><dd>12:00 a 15:30 · 20:00 a 00:00</dd>
-          <dt>Lunes</dt><dd>Cerrado</dd>
-        </dl>
-        <h3>Dónde</h3>
-        <p>Montevideo 2798, esquina Ovidio Lagos, Rosario</p>
-        <p style="margin-top:1rem"><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Montevideo+2798+Rosario" target="_blank" rel="noopener">Cómo llegar</a></p>
-        <h3>Teléfonos</h3>
-        <p><a class="tel" href="tel:+543414212396">(0341) 421-2396</a><br><a class="tel" href="tel:+543414476547">(0341) 447-6547</a></p>
-        <p>Take away y delivery.</p>
-      </div>
+      <div id="listo" class="listo" tabindex="-1" hidden><h3>Falta un paso</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
     </div>
-  </section>
+    <aside class="take sube">
+      <p class="ojo">Take away</p>
+      <h3>Y delivery</h3>
+      <p>Llamanos y llevate Bruno a tu casa. Los domingos al mediodía, pedidos desde las 11.</p>
+      <a href="tel:+543414212396">0341 421-2396</a>
+      <a href="tel:+543414476547">0341 447-6547</a>
+    </aside>
+  </div>
+</section>
 
+<!-- HORARIOS -->
+<section class="llegar" id="llegar">
+  <div class="ancho dos">
+    <div class="sube"><h2 class="titulo">Horarios</h2><dl><dt>Lunes</dt><dd>Cerrado</dd><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd><dt>Domingo</dt><dd>12:00 a 15:30<br>20:00 a 00:00</dd></dl></div>
+    <div class="sube"><h2 class="titulo">Cómo llegar</h2><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Accesible en silla de ruedas. Se aceptan tarjetas.</p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Abrir en Google Maps <i aria-hidden="true">⟶</i></a></div>
+  </div>
+</section>
 </main>
 
-<div class="filete"></div>
-<footer class="pie">
-  <div class="wrap">
-    <img src="fotos/logo-180.png" alt="La Cantina de Bruno" width="180" height="180" loading="lazy">
-    <p>Montevideo 2798, Rosario · <a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p>
-    <p>Muestra visual hecha por Zócalo</p>
+<div class="damero" aria-hidden="true"></div>
+<footer>
+  <div class="pie">
+    <a class="marca" href="#inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
+    <div><h3>Cómo llegar</h3><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a></p></div>
+    <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p></div>
+    <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a></div>
   </div>
+  <p class="firma">Web por <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
 </footer>
-
-<nav class="dock" aria-label="Accesos rápidos">
-  <a href="#reservas">Reservar mesa</a>
-  <a href="#carta">La carta</a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Montevideo+2798+Rosario" target="_blank" rel="noopener">Llegar</a>
-</nav>
-
-<script>
-  // el menú es transparente sobre la portada y se vuelve sólido al bajar
-  const top_ = document.querySelector('.top');
-  const portada = document.getElementById('inicio');
-  const cambiar = () => top_.classList.toggle('solido', scrollY > portada.offsetHeight - 90);
-  addEventListener('scroll', cambiar, { passive: true }); cambiar();
-
-  // el menú marca la sección que se está viendo
-  const enlaces = [...document.querySelectorAll('.top nav a')];
-  const vista = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('activo', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => vista.observe(s));
-
-  // en celular la carta se abre de a una categoría
-  const celu = matchMedia('(max-width:900px)');
-  const cats = document.querySelectorAll('.cat');
-  const armarCarta = () => cats.forEach((d, i) => { d.open = !celu.matches || i === 0; });
-  celu.addEventListener('change', armarCarta); armarCarta();
-  document.querySelectorAll('.cat summary').forEach(su => su.addEventListener('click', e => { if (!celu.matches) e.preventDefault(); }));
-
-  // reserva de muestra: valida antes de "enviar"
-  const f = document.getElementById('reserva'), aviso = document.getElementById('aviso');
-  const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
-  f.dia.min = hoy.toISOString().slice(0, 10);
-  const error = (campo, msj) => { aviso.textContent = msj; aviso.hidden = false; campo.setAttribute('aria-invalid', 'true'); campo.focus(); };
-  f.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); aviso.hidden = true; });
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!f.nombre.value.trim()) return error(f.nombre, 'Falta tu nombre para la reserva.');
-    if (!f.dia.value) return error(f.dia, 'Elegí el día que querés venir.');
-    if (f.dia.value < f.dia.min) return error(f.dia, 'Esa fecha ya pasó. Elegí hoy o un día próximo.');
-    if (new Date(f.dia.value + 'T12:00').getDay() === 1) return error(f.dia, 'Los lunes la cantina está cerrada. Elegí de martes a domingo.');
-    if (!(f.personas.value >= 1)) return error(f.personas, 'Indicá para cuántas personas es la mesa.');
-    f.querySelector('button[type=submit]').textContent = 'Así se enviaría la reserva ✓';
-  });
-
-  // los cuadros se balancean al aparecer y al pasar el mouse
-  const cuadros = [...document.querySelectorAll('.cuadro')];
-  const mecer = c => { c.classList.remove('mece'); void c.offsetWidth; c.classList.add('mece'); };
-  const ojo = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.style.setProperty('--demora', cuadros.indexOf(e.target) * .18 + 's'); mecer(e.target); ojo.unobserve(e.target); }
-  }), { threshold: .5 });
-  cuadros.forEach(c => {
-    ojo.observe(c);
-    c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { c.style.setProperty('--demora', '0s'); mecer(c); } });
-  });
-</script>
+<nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
+<script src="lenis/lenis.min.js"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
