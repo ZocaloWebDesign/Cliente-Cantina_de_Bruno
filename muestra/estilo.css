@@ -316,8 +316,6 @@ body,h2,.salsas ul,.platos{font-variant-numeric:lining-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{width:min(1160px,92vw);margin-inline:auto}
 .script{font-family:var(--script);font-weight:400;line-height:1}
-  .muestra{position:fixed;right:1rem;bottom:1rem;z-index:40;background:var(--blanco);color:var(--tinta);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .8rem;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media(max-width:999px){.muestra{top:auto;bottom:calc(var(--dock) + 10px);right:.75rem;font-size:.66rem}}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.55rem 1.15rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s ease,background .2s ease,color .2s ease;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
   .btn:active{transform:scale(.97)}
   .btn-verde{background:var(--verde);color:var(--blanco)}

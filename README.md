@@ -2,30 +2,30 @@
 
 Dos cosas distintas en este repo:
 
-- **`sitio/`** — la web del restaurante (HTML, CSS y JS, sin instalación). **Todavía no está publicada.**
+- **`muestra/`** — la web del restaurante (HTML, CSS y JS, sin instalación). **Todavía no está publicada.**
 - **`propuesta/`** — la presentación de venta para el cliente (no es la web: son 17 hojas
   que muestran cómo sería). Publicada en https://propuesta-cantina-bruno.vercel.app
 
 ## Qué hay
-- `sitio/` — la web del restaurante
+- `muestra/` — la web del restaurante
 - `propuesta/` — la presentación (de ahí salen los PDF)
 - `relevamiento.md` — todo lo que juntamos del local (interno, no mandar al cliente)
 - Los dos PDF: vertical (celular) y horizontal (computadora)
 
 ## Verla en tu compu
 ```
-python3 -m http.server 5230 --directory sitio        # la web
+python3 -m http.server 5230 --directory muestra      # la web
 python3 -m http.server 5231 --directory propuesta    # la presentación
 ```
 Abrir http://localhost:5230 (web) o http://localhost:5231 (presentación)
 
-## Sitio (la web)
-- Textos y estructura en `sitio/index.html`, estilos en `sitio/estilo.css`, menú y movimiento en `sitio/app.js`.
-- Fotos en `sitio/fotos/` en `.webp`, con versión chica `-640` para celular; platos en `sitio/fotos/platos/`.
-- El scroll suave usa Lenis (`sitio/lenis/`, ya incluido, no hay que instalar nada).
+## La web (`muestra/`)
+- Textos y estructura en `muestra/index.html`, estilos en `muestra/estilo.css`, menú y movimiento en `muestra/app.js`.
+- Fotos en `muestra/fotos/` en `.webp`; platos destacados (PNG sin fondo) en `muestra/fotos/platos/`, fotos de la carta en `muestra/fotos/carta/`.
+- El scroll suave usa Lenis (`muestra/lenis/`, ya incluido, no hay que instalar nada).
 - Tiene `<meta name="robots" content="noindex,nofollow">`: **sacarlo antes de publicarla
   en el dominio final**, si no Google no la va a mostrar.
-- Para publicarla: subir el contenido de `sitio/` a un hosting que permita uso comercial.
+- Para publicarla: subir el contenido de `muestra/` a un hosting que permita uso comercial.
 
 ## Modificar la propuesta
 1. `git pull` antes de empezar.
@@ -44,12 +44,12 @@ No se regeneran solos. Con el servidor local andando, imprimir desde Chrome sin
 encabezados `?vertical` (celular) y `?pdf` (computadora).
 
 ## Reglas acordadas
-- Colores del cliente: bordó, verde, rojo, blanco y negro.
+- Colores: los del logo — verde #027526, rojo #FD0200, negro #1A1915 y blanco — con una sola variante de cada uno.
 - Logo de Zócalo en blanco o negro según el fondo; "Zócalo" en Inter junto al logo.
 
 ## Pendiente
 - Precios y carta de vinos vigentes (los actuales salen de una carta publicada meses atrás).
 - Fotos de Ciro, Emilia Mernes y Graciela Borges, y permiso para la de Messi.
 - Historia del local y logo en buena calidad.
-- Publicar `sitio/` en un hosting que permita uso comercial (y sacarle el `noindex`).
+- Publicar `muestra/` en un hosting que permita uso comercial (y sacarle el `noindex`).
 - Bajar el enlace de la propuesta en Vercel cuando se cierre.
