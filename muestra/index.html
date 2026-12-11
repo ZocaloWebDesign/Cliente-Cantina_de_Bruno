@@ -32,12 +32,8 @@
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
   <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
   <a class="pill crema reservar-top" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a>
-  <nav id="menu" data-lenis-prevent aria-label="Principal">
-    <a href="#nosotros">Nosotros</a><a href="#famosos">Pasaron por Bruno</a><a href="#pastas">Pastas</a><a href="#carta">Carta</a><a href="#salon">El salón</a><a href="#llegar">Horarios</a><a class="pill" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a>
-  </nav>
 </header>
 
 <main id="contenido">
@@ -81,7 +77,7 @@
     <h2 class="titulo escalon"><span>Amasamos acá.</span> <span class="sangria">Cocinamos acá.</span></h2>
     <span class="ola" aria-hidden="true"></span>
     <p>Pastas hechas en casa y unas 22 salsas para elegir. También carnes, aves, pescados, arroces, postres y una carta de vinos extensa. Para comer en el salón, pasar a buscar o recibir en tu casa.</p>
-    <a class="pill" href="#pastas">Conocer las pastas <i aria-hidden="true">⟶</i></a>
+    <a class="pill" href="#pastas">Conocer las pastas</a>
   </div>
   <figure class="chica sube">
     <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#circ">Fatto in casa · Pastas caseras en Rosario · </textPath></text></svg>
@@ -89,32 +85,6 @@
     <figcaption>El equipo de la cocina</figcaption>
   </figure>
 </section>
-
-<!-- PASARON POR BRUNO: cuadros colgados en la pared (de la muestra anterior) -->
-<section class="visitas" id="famosos">
-    <div class="wrap">
-      <h2>Pasaron por Bruno</h2>
-      <p class="lead">Cuando alguien muy querido elige nuestra mesa, lo contamos con orgullo.</p>
-      <div class="pared-cuadros">
-        <figure class="cuadro-pared">
-          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-1-foto.webp" alt="Lionel Messi en la cantina" width="510" height="332" loading="lazy"></div></div>
-          <figcaption>Lionel Messi</figcaption>
-        </figure>
-        <figure class="cuadro-pared">
-          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-2.webp" alt="Emilia Mernes en el salón, frente a la pared verde" width="821" height="748" loading="lazy"></div></div>
-          <figcaption>Emilia Mernes</figcaption>
-        </figure>
-        <figure class="cuadro-pared">
-          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-3.webp" alt="Graciela Borges compartiendo la mesa" width="581" height="501" loading="lazy"></div></div>
-          <figcaption>Graciela Borges</figcaption>
-        </figure>
-        <figure class="cuadro-pared">
-          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-4.webp" alt="Andrés Ciro Martínez en la entrada del salón" width="893" height="857" loading="lazy"></div></div>
-          <figcaption>Andrés Ciro Martínez</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
 <!-- PASTAS -->
 <section class="pastas" id="pastas">
@@ -265,6 +235,32 @@
   </div>
 </section>
 
+<!-- PASARON POR BRUNO: cuadros colgados en la pared (de la muestra anterior) -->
+<section class="visitas" id="famosos">
+    <div class="wrap">
+      <h2>Pasaron por Bruno</h2>
+      <p class="lead">Cuando alguien muy querido elige nuestra mesa, lo contamos con orgullo.</p>
+      <div class="pared-cuadros">
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-1-foto.webp" alt="Lionel Messi en la cantina" width="510" height="332" loading="lazy"></div></div>
+          <figcaption>Lionel Messi</figcaption>
+        </figure>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-2.webp" alt="Emilia Mernes en el salón, frente a la pared verde" width="821" height="748" loading="lazy"></div></div>
+          <figcaption>Emilia Mernes</figcaption>
+        </figure>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-3.webp" alt="Graciela Borges compartiendo la mesa" width="581" height="501" loading="lazy"></div></div>
+          <figcaption>Graciela Borges</figcaption>
+        </figure>
+        <figure class="cuadro-pared">
+          <div class="marco-pared"><div class="paspartu"><img src="fotos/visita-4.webp" alt="Andrés Ciro Martínez en la entrada del salón" width="893" height="857" loading="lazy"></div></div>
+          <figcaption>Andrés Ciro Martínez</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
 <!-- RESEÑAS -->
 <section class="resenas" id="resenas">
   <div class="ancho centro">
@@ -310,7 +306,7 @@
 <section class="llegar" id="llegar">
   <div class="ancho dos">
     <div class="sube"><h2 class="titulo">Horarios</h2><dl><dt>Lunes</dt><dd>Cerrado</dd><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd><dt>Domingo</dt><dd>12:00 a 15:30<br>20:00 a 00:00</dd></dl></div>
-    <div class="sube"><h2 class="titulo">Cómo llegar</h2><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Accesible en silla de ruedas. Se aceptan tarjetas.</p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Abrir en Google Maps <i aria-hidden="true">⟶</i></a></div>
+    <div class="sube"><h2 class="titulo">Cómo llegar</h2><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Accesible en silla de ruedas. Se aceptan tarjetas.</p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Abrir en Google Maps</a></div>
   </div>
 </section>
 </main>

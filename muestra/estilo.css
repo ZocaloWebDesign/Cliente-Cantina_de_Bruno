@@ -47,22 +47,25 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 
 /* botones redondeados con flecha */
 .pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:10px 24px;border:1.5px solid transparent;border-radius:999px;background:var(--bordo);color:var(--crema);font:600 16px var(--texto);text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
-.pill i{font-style:normal;font-size:20px;line-height:1;transition:transform .35s var(--ease)}
-.pill:hover i{transform:translateX(6px)}
-.pill:hover{background:var(--tinta)}
+.pill i{font-style:normal;font-size:20px;line-height:1}
 .pill.crema{background:var(--crema);color:var(--tinta)}
-.pill.crema:hover{background:var(--blanco)}
-.pill.linea-c{background:none;border-color:var(--crema);color:var(--crema)}
-.pill.linea-c:hover{background:var(--crema);color:var(--tinta)}
+.pill.linea-c{background:none;border-color:var(--crema);color:var(--crema);--hv-bg:var(--crema);--hv-tx:var(--tinta)}
+/* hover de botones (como Pastarina): un relleno sube en cúpula y el texto rueda hacia arriba.
+   El texto visible es su sombra: la 1ª capa (color normal) sale por arriba y la 2ª (--hv-tx) entra desde abajo. */
+.pill,.btn{--hv-bg:var(--tinta);--hv-tx:var(--crema);position:relative;isolation:isolate;overflow:hidden;border:0;-webkit-text-fill-color:transparent;text-shadow:0 0 0 currentColor,0 4rem 0 var(--hv-tx);transition:text-shadow .3s ease,border-color .3s,transform .2s ease}
+.pill::before,.btn::before{content:"";position:absolute;z-index:-1;left:0;top:100%;width:100%;height:0;padding-top:100%;border-radius:50% 50% 0 0;background:var(--hv-bg);pointer-events:none;transition:all .5s cubic-bezier(.25,.74,.22,.99) .05s,border-radius .5s cubic-bezier(.25,.74,.22,.99) .22s}
+.pill:hover,.btn:hover,.pill:focus-visible,.btn:focus-visible{text-shadow:0 -4rem 0 currentColor,0 0 0 var(--hv-tx)}
+/* borde punteado como Pastarina (de prueba): va en un ::after por dentro del botón, así el relleno del hover lo cubre entero */
+.pill::after,.btn::after{content:"";position:absolute;inset:0;border:1.5px dashed color-mix(in srgb,currentColor 45%,transparent);border-radius:inherit;pointer-events:none;transition:border-color .3s}
+.pill:hover::after,.btn:hover::after,.pill:focus-visible::after,.btn:focus-visible::after{border-color:color-mix(in srgb,var(--hv-tx) 45%,transparent)}
+.pill:hover::before,.btn:hover::before,.pill:focus-visible::before,.btn:focus-visible::before{top:0;height:101%;padding-top:0;border-radius:0}
+@media(prefers-reduced-motion:reduce){.pill,.btn,.pill::before,.btn::before{transition:none}}
+@media(forced-colors:active){.pill,.btn{-webkit-text-fill-color:currentColor;text-shadow:none}.pill::before,.btn::before{display:none}.pill::after,.btn::after{border-color:currentColor}}
 .botones{display:flex;flex-wrap:wrap;gap:12px}
 
 /* barra: transparente sobre la portada, crema al bajar */
-.barra{position:fixed;inset:0 0 auto;z-index:40;height:var(--barra);display:flex;align-items:center;gap:12px;padding:0 14px;--btn-x:calc(100% - 37px);color:var(--crema);transition:background-color .4s,color .4s,box-shadow .4s}
+.barra{position:fixed;inset:0 0 auto;z-index:40;height:var(--barra);display:flex;align-items:center;gap:12px;padding:0 14px;color:var(--crema);transition:background-color .4s,color .4s,box-shadow .4s}
 .barra.solida{background:var(--crema);color:var(--tinta);box-shadow:0 1px 0 var(--linea)}
-.menu-btn{order:3;display:grid;place-content:center;gap:6px;width:46px;height:46px;border:1.5px solid currentColor;border-radius:50%;background:none;cursor:pointer;position:relative;z-index:2}
-.menu-btn span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
-.menu-btn[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;position:relative;z-index:2}
 .marca img{width:34px;height:34px}
 .marca span{display:grid;font:600 16px/1 var(--serif);text-transform:uppercase;letter-spacing:.04em;text-align:left}
@@ -70,16 +73,6 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .marca small{font:600 8px/1.6 var(--texto);letter-spacing:.16em;margin-top:3px}
 .reservar-top{display:none;order:2}
 .barra.solida .reservar-top{background:var(--bordo);color:var(--crema)}
-.barra.solida .reservar-top:hover{background:var(--tinta)}
-/* menú a pantalla completa */
-#menu{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:safe center;gap:2px;padding:calc(var(--barra) + 20px) 24px 40px;background:var(--tinta);color:var(--crema);overflow:auto;
-clip-path:circle(0 at var(--btn-x) var(--btn-y,34px));visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
-#menu.abierto{clip-path:circle(150% at var(--btn-x) var(--btn-y,34px));visibility:visible;transition:clip-path .7s var(--ease)}
-.menu-abierto .barra{color:var(--crema);background:none;box-shadow:none}
-#menu a:not(.pill){font:400 clamp(34px,min(9vw,7.6svh),92px)/1 var(--display);font-variation-settings:"wdth" 78;text-transform:uppercase;text-decoration:none;padding:4px 0;transition:transform .4s var(--ease),color .3s}
-#menu a:not(.pill):nth-child(even){padding-left:.9em}
-#menu a:not(.pill):hover{color:var(--rojo);transform:translateX(12px)}
-#menu .pill{align-self:flex-start;margin-top:28px;background:var(--crema);color:var(--tinta)}
 
 /* portada */
 .portada{position:relative;min-height:calc(100svh - var(--dock));display:grid;align-items:end;color:var(--crema);overflow:hidden;isolation:isolate}
@@ -250,10 +243,8 @@ footer .marca span{text-align:left;font-size:24px}
 @media(min-width:1000px){
 :root{--barra:84px;--dock:0px}
 .dock{display:none}
-.barra{padding:0 36px;gap:16px;--btn-x:calc(100% - 59px);--btn-y:42px}
+.barra{padding:0 36px;gap:16px}
 .reservar-top{display:inline-flex}
-#menu{padding-inline:84px}
-.menu-abierto .reservar-top{visibility:hidden}
 .marca img{width:48px;height:48px}
 .marca span{font-size:22px}
 .marca small{font-size:9px;letter-spacing:.2em}
@@ -293,7 +284,7 @@ footer .marca span{text-align:left;font-size:24px}
 html{scroll-behavior:auto}
 .franja span,.sello{animation:none}
 .js .sube{opacity:1;transform:none;transition:none}
-.plato,.pop,#menu{transition:none}
+.plato,.pop{transition:none}
 }
 @media(prefers-reduced-motion:no-preference){
 .portada .fondo{animation:entra 1.8s var(--ease)}
@@ -316,14 +307,14 @@ body,h2,.salsas ul,.platos{font-variant-numeric:lining-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{width:min(1160px,92vw);margin-inline:auto}
 .script{font-family:var(--script);font-weight:400;line-height:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.55rem 1.15rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s ease,background .2s ease,color .2s ease;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.55rem 1.15rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s ease,text-shadow .3s ease,border-color .3s;border:0;cursor:pointer;font-family:var(--sans)}
   .btn:active{transform:scale(.97)}
   .btn-verde{background:var(--verde);color:var(--blanco)}
-  .btn-verde:hover{background:var(--negro)}
+  .btn-verde{--hv-bg:var(--negro);--hv-tx:var(--blanco)}
   .btn-linea{border-color:var(--blanco);color:var(--blanco)}
-  .btn-linea:hover{background:var(--blanco);color:var(--tinta)}
+  .btn-linea{--hv-bg:var(--blanco);--hv-tx:var(--tinta)}
   .btn-wa{background:var(--blanco);border-color:var(--verde);color:var(--verde)}
-  .btn-wa:hover{background:var(--verde);color:var(--blanco)}
+  .btn-wa{--hv-bg:var(--verde);--hv-tx:var(--blanco)}
     .btn:active{transform:none}
 /* los títulos de la muestra no usan la letra grande en mayúsculas del sitio */
 .hero h1,.platos-casa h3,.ficha h3{text-transform:none;font-variation-settings:normal;letter-spacing:0;text-wrap:balance}
@@ -409,7 +400,7 @@ body,h2,.salsas ul,.platos{font-variant-numeric:lining-nums}
   .ficha .cerrar:hover{background:var(--osc);color:var(--blanco);transform:rotate(90deg)}
   .ficha .cerrar svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
   .ficha .btn-linea-osc{border-color:var(--osc);color:var(--osc)}
-  .ficha .btn-linea-osc:hover{background:var(--osc);color:var(--blanco)}
+  .ficha .btn-linea-osc{--hv-bg:var(--osc);--hv-tx:var(--blanco)}
   @media (min-width:860px){
     .ficha[open]{grid-template-rows:none;grid-template-columns:1.05fr 1fr}
     .ficha .lado-foto{padding:3rem}
@@ -502,7 +493,7 @@ body,h2,.salsas ul,.platos{font-variant-numeric:lining-nums}
 .barra.solida .reservar-top{background:var(--rojo)}
 /* títulos chicos en rojo sobre fondo claro */
 .ojo{color:var(--rojo)}
-.bloque .ojo,.salon .ojo,.resenas .ojo,#menu .ojo{color:inherit}
+.bloque .ojo,.salon .ojo,.resenas .ojo{color:inherit}
 /* franjas que corren: verde, contorno negro y rojo */
 .franja:nth-child(1){color:var(--verde)}
 .franja:nth-child(1) em{-webkit-text-stroke-color:var(--verde)}

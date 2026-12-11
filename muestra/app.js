@@ -9,19 +9,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 const lenis = window.Lenis && !calm ? new Lenis({ autoRaf: true, lerp: 0.1, anchors: true, stopInertiaOnNavigate: true }) : null;
 
-// menú a pantalla completa
-const menuBtn = $('.menu-btn'), menu = $('#menu'), barra = $('.barra');
-const toggle = open => {
-  menu.classList.toggle('abierto', open);
-  document.body.classList.toggle('menu-abierto', open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  if (lenis) open ? lenis.stop() : lenis.start();
-};
-menuBtn.onclick = () => toggle(!menu.classList.contains('abierto'));
-menu.onclick = e => { if (e.target.closest('a')) toggle(false); };
-$('.dock').onclick = () => toggle(false);
-addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+const barra = $('.barra');
 
 // barra transparente sobre la portada, crema al bajar; el plato del centro gira con el scroll
 const plato = $('.plato-centro');
