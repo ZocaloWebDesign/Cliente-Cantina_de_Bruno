@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Muestra · La Cantina de Bruno</title>
 <meta name="description" content="Cantina italiana en Rosario. Pastas caseras, carnes, pescados y vinos en Montevideo 2798, esquina Ovidio Lagos. Carta, horarios y reservas.">
-<meta name="theme-color" content="#1A1915">
+<meta name="theme-color" content="#027526">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La Cantina de Bruno">
 <meta property="og:description" content="Pastas caseras en Rosario. Montevideo 2798, esquina Ovidio Lagos.">
@@ -16,10 +16,10 @@
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..600&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -31,14 +31,15 @@
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
+<!-- ENCABEZADO: píldoras flotantes -->
 <header class="barra">
-  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
-  <a class="pill crema reservar-top" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a>
+  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno</span></a>
+  <a class="pill reservar-top" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a>
 </header>
 
 <main id="contenido">
 
-<!-- PORTADA: la de la muestra -->
+<!-- PORTADA (propia, no cambia) -->
 <section class="hero" id="inicio">
     <img src="fotos/portada.jpg" srcset="fotos/portada-1200.jpg 1200w, fotos/portada.jpg 2400w" sizes="100vw" alt="Vista desde arriba de un tenedor con tallarines a la bolognesa sobre un plato con el logo de la Cantina de Bruno, en una mesa con mantel verde" width="2400" height="1350" fetchpriority="high">
     <div class="texto">
@@ -52,190 +53,177 @@
     </div>
   </section>
 
-<!-- NOSOTROS: franjas de la carta y un plato al centro -->
-<section class="nosotros" id="nosotros">
-  <div class="franjas" aria-hidden="true">
-    <div class="franja" data-v="-1"><span>Pastas · <em>Entradas</em> · Carnes · <em>Aves</em> · Pescados · <em>Cerdo y varios</em> · Ensaladas · <em>Postres</em> · Vinos · </span><span>Pastas · <em>Entradas</em> · Carnes · <em>Aves</em> · Pescados · <em>Cerdo y varios</em> · Ensaladas · <em>Postres</em> · Vinos · </span></div>
-    <div class="franja hueca" data-v="1"><span>Lasaña · Ñoquis · Sorrentinos · Tallarines · Ravioles · Capeletis · Canelones · Crepes · </span><span>Lasaña · Ñoquis · Sorrentinos · Tallarines · Ravioles · Capeletis · Canelones · Crepes · </span></div>
-    <div class="franja" data-v="-1"><span>Tuco · <em>Bolognesa</em> · Filetto · <em>Pesto</em> · Arrabiata · <em>4 formaggi</em> · Putanesca · <em>Funghetto</em> · </span><span>Tuco · <em>Bolognesa</em> · Filetto · <em>Pesto</em> · Arrabiata · <em>4 formaggi</em> · Putanesca · <em>Funghetto</em> · </span></div>
-    <img class="plato-centro" src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-  </div>
-  <div class="centro sube">
-    <p class="ojo">La nostra casa</p>
-    <h2 class="titulo">Una cantina italiana<br>de las de siempre</h2>
-    <p class="lead">Manteles blancos, arañas, botellas a la vista y un piano. <b>En la esquina de Montevideo y Ovidio Lagos se come como en familia, con platos caseros y abundantes.</b></p>
-    <p>Detrás de cada plato está nuestra gente, en la cocina y en el salón.</p>
-    <span class="ola" aria-hidden="true"></span>
-  </div>
-</section>
-
-<!-- HACEMOS: foto al borde, título escalonado, foto chica con sello -->
-<section class="hacemos" id="hacemos">
-  <figure class="borde"><img src="fotos/amasado.webp" srcset="fotos/amasado-640.webp 640w, fotos/amasado.webp 903w" sizes="(min-width:1000px) 32vw, 100vw" width="903" height="691" alt="Manos amasando sobre la mesada con harina" decoding="async" loading="lazy"></figure>
-  <div class="hacemos-texto sube">
-    <p class="ojo">Fatto in casa</p>
-    <h2 class="titulo escalon"><span>Amasamos acá.</span> <span class="sangria">Cocinamos acá.</span></h2>
-    <span class="ola" aria-hidden="true"></span>
-    <p>Pastas hechas en casa y unas 22 salsas para elegir. También carnes, aves, pescados, arroces, postres y una carta de vinos extensa. Para comer en el salón, pasar a buscar o recibir en tu casa.</p>
-    <a class="pill" href="#pastas">Conocer las pastas</a>
-  </div>
-  <figure class="chica sube">
-    <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#circ">Fatto in casa · Pastas caseras en Rosario · </textPath></text></svg>
-    <img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:1000px) 22vw, 70vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" decoding="async" loading="lazy">
-    <figcaption>El equipo de la cocina</figcaption>
-  </figure>
-</section>
-
-<!-- PASTAS -->
-<section class="pastas" id="pastas">
-  <div class="ancho">
-    <div class="pastas-cab sube">
-      <p class="ojo">Le paste</p>
-      <h2 class="titulo escalon"><span>Las pastas</span> <span class="sangria">de la casa</span></h2>
-    </div>
-    <div class="cuadros">
-      <figure class="cuadro sube"><span class="foto"><img src="fotos/lasana.webp" srcset="fotos/lasana-640.webp 640w, fotos/lasana.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1333" alt="Porción de lasaña con bolognesa" decoding="async" loading="lazy"></span><figcaption><b>Lasaña</b><span>Jamón, queso, huevo, carne y verdura</span></figcaption></figure>
-      <figure class="cuadro sube"><span class="foto"><img src="fotos/noquis.webp" srcset="fotos/noquis-640.webp 640w, fotos/noquis.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1333" alt="Ñoquis con salsa y queso rallado" decoding="async" loading="lazy"></span><figcaption><b>Ñoquis</b><span>De papa o de verdura. Y el 29, fiesta</span></figcaption></figure>
-      <figure class="cuadro sube"><span class="foto"><img src="fotos/sorrentinos.webp" srcset="fotos/sorrentinos-640.webp 640w, fotos/sorrentinos.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1332" alt="Fuentes de sorrentinos en la cocina" decoding="async" loading="lazy"></span><figcaption><b>Sorrentinos</b><span>Rellenos de jamón y queso</span></figcaption></figure>
-      <figure class="cuadro sube"><span class="foto"><img src="fotos/tallarines.webp" srcset="fotos/tallarines-640.webp 640w, fotos/tallarines.webp 1000w" sizes="(min-width:700px) 25vw, 50vw" width="1000" height="1000" alt="Tenedor con tallarines en el salón" decoding="async" loading="lazy"></span><figcaption><b>Tallarines</b><span>Al huevo, hechos en casa</span></figcaption></figure>
-    </div>
-    <p class="tambien sube">También ravioles, capeletis, canelones y crepes.</p>
-    <div class="salsas">
-      <div class="bruno sube">
-        <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><text><textPath href="#circ">Salsa “Bruno” · Salsa “Bruno” · Salsa “Bruno” · </textPath></text></svg>
-        <p class="ojo">Salsa “Bruno”</p><p>Champignones, funghetto y parisién, para compartir entre dos.</p>
-      </div>
-      <div class="sube"><h3>Elegí tu salsa</h3><ul><li>Tuco</li><li>Crema</li><li>Bolognesa</li><li>Filetto</li><li>Champignon</li><li>Pesto</li><li>Calígula</li><li>Arrabiata</li><li>Putanesca</li><li>4 formaggi</li><li>Parisién</li><li>Mediterráneo</li><li>Profumo di mare</li><li>Funghetto</li><li>Genovesa</li></ul><p>Y otras más en el salón.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PLATOS DE LA CASA: fotos vistas desde arriba, con ficha de cada plato -->
+<!-- PLATOS DE LA CASA: banda verde claro, texto que corre y platos vistos desde arriba -->
 <section class="platos-casa" id="platos" aria-labelledby="platos-titulo">
-    <div class="wrap">
-      <p class="chip">22 salsas para elegir</p>
-    </div>
-    <h2 class="sr" id="platos-titulo">Platos de la casa</h2>
-    <div class="corre" aria-hidden="true"><span>Fatto in casa <i>•</i> Pastas caseras <i>•</i> Fatto in casa <i>•</i> Pastas caseras <i>•</i></span><span>Fatto in casa <i>•</i> Pastas caseras <i>•</i> Fatto in casa <i>•</i> Pastas caseras <i>•</i></span></div>
-    <div class="fila">
-      <ul>
-        <li><button class="plato-png" type="button" data-plato="lasana" aria-haspopup="dialog" aria-label="Ver detalles: Lasaña con tuco"><img src="fotos/platos/lasana.webp" alt="Lasaña con salsa bolognesa vista desde arriba, en fuente blanca" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lasaña con tuco</h3><p class="desc">Jamón, queso, huevo, carne y verdura.</p><p class="tipo">Pastas</p></li>
-        <li><button class="plato-png" type="button" data-plato="tallarines-bolognesa" aria-haspopup="dialog" aria-label="Ver detalles: Tallarines bolognesa"><img src="fotos/platos/tallarines-bolognesa.webp" alt="Tallarines con salsa bolognesa, albóndiga, queso rallado y albahaca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Tallarines bolognesa</h3><p class="desc">Al huevo, hechos en casa.</p><p class="tipo">Pastas</p></li>
-        <li><button class="plato-png" type="button" data-plato="sorrentinos" aria-haspopup="dialog" aria-label="Ver detalles: Sorrentinos"><img src="fotos/platos/sorrentinos.webp" alt="Sorrentinos con salsa bolognesa y crema en fuente blanca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Sorrentinos</h3><p class="desc">Rellenos de jamón y queso.</p><p class="tipo">Pastas</p></li>
-        <li><button class="plato-png" type="button" data-plato="lomo-champignon" aria-haspopup="dialog" aria-label="Ver detalles: Lomo al champignon"><img src="fotos/platos/lomo-champignon.webp" alt="Lomo con salsa y papas en plato blanco, visto desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lomo al champignon</h3><p class="desc">Lomo con salsa y papas.</p><p class="tipo">Carnes</p></li>
-      </ul>
-    </div>
-  </section>
+  <h2 class="sr" id="platos-titulo">Platos de la casa</h2>
+  <div class="corre marquesina" aria-hidden="true"><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span></div>
+  <div class="fila">
+    <ul>
+      <li><button class="plato-png" type="button" data-plato="lasana" aria-haspopup="dialog" aria-label="Ver detalles: Lasaña con tuco"><img src="fotos/platos/lasana.webp" alt="Lasaña con salsa bolognesa vista desde arriba, en fuente blanca" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lasaña con tuco</h3><p class="desc">Jamón, queso, huevo, carne y verdura.</p></li>
+      <li><button class="plato-png" type="button" data-plato="tallarines-bolognesa" aria-haspopup="dialog" aria-label="Ver detalles: Tallarines bolognesa"><img src="fotos/platos/tallarines-bolognesa.webp" alt="Tallarines con salsa bolognesa, albóndiga, queso rallado y albahaca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Tallarines bolognesa</h3><p class="desc">Al huevo, hechos en casa.</p></li>
+      <li><button class="plato-png" type="button" data-plato="sorrentinos" aria-haspopup="dialog" aria-label="Ver detalles: Sorrentinos"><img src="fotos/platos/sorrentinos.webp" alt="Sorrentinos con salsa bolognesa y crema en fuente blanca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Sorrentinos</h3><p class="desc">Rellenos de jamón y queso.</p></li>
+      <li><button class="plato-png" type="button" data-plato="lomo-champignon" aria-haspopup="dialog" aria-label="Ver detalles: Lomo al champignon"><img src="fotos/platos/lomo-champignon.webp" alt="Lomo con salsa y papas en plato blanco, visto desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lomo al champignon</h3><p class="desc">Lomo con salsa y papas.</p></li>
+    </ul>
+  </div>
+</section>
 
 <dialog class="ficha" id="ficha" data-lenis-prevent aria-labelledby="ficha-nombre">
-    <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
-    <div class="lado-foto"><img id="ficha-img" src="" alt="" width="1200" height="1200"></div>
-    <div class="lado-txt">
-      <p><span class="cat-chip" id="ficha-cat"></span></p>
-      <h3 id="ficha-nombre"></h3>
-      <p class="bajada" id="ficha-bajada"></p>
-      <dl id="ficha-datos"></dl>
-      <div class="acciones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-linea btn-linea-osc" href="#carta">Ver la carta</a></div>
-    </div>
-  </dialog>
+  <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  <div class="lado-foto"><img id="ficha-img" src="" alt="" width="1200" height="1200"></div>
+  <div class="lado-txt">
+    <p><span class="cat-chip" id="ficha-cat"></span></p>
+    <h3 id="ficha-nombre"></h3>
+    <p class="bajada" id="ficha-bajada"></p>
+    <dl id="ficha-datos"></dl>
+    <div class="acciones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
+  </div>
+</dialog>
 
-<!-- CARTA -->
+<!-- CARTA: caja con borde punteado, pestañas y precios -->
 <section class="carta" id="carta">
-  <div class="ancho">
-    <div class="carta-titulo"><div class="sube"><p class="ojo">Il menù</p><h2 class="titulo grande">La carta</h2><p>Bruno no es solo pasta. Elegí una categoría y mirá cada plato.</p></div><img src="fotos/carne.webp" srcset="fotos/carne-640.webp 640w, fotos/carne.webp 1000w" sizes="300px" width="1000" height="1333" alt="Medallones de carne con salsa y papas" decoding="async" loading="lazy"></div>
+  <div class="caja">
+    <div class="carta-cab sube">
+      <p class="chico-t">Il menù</p>
+      <h2>La carta</h2>
+      <p>Bruno no es solo pasta. Elegí una categoría.</p>
+    </div>
     <div class="tabs" role="group" aria-label="Categorías de la carta"><button type="button" data-cat="0" aria-pressed="false">Pastas</button><button type="button" data-cat="1" aria-pressed="false">Entradas</button><button type="button" data-cat="2" aria-pressed="false">Carnes</button><button type="button" data-cat="3" aria-pressed="false">Aves</button><button type="button" data-cat="4" aria-pressed="false">Pescados</button><button type="button" data-cat="5" aria-pressed="false">Cerdo y varios</button><button type="button" data-cat="6" aria-pressed="false">Ensaladas</button><button type="button" data-cat="7" aria-pressed="false">Postres</button></div>
     <div class="hoja">
-  <section class="cat" id="cat-0">
-    <h3>Pastas</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/tallarines-tuco.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Tallarines con tuco</span><b>$17.500</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/tallarines-bolognesa.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Tallarines bolognesa</span><b>$20.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/noquis.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Ñoquis 4 formaggi</span><b>$19.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/lasana.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Lasaña con tuco</span><b>$22.500</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Canelones con tuco</span><b>$22.500</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Salsa “Bruno” (2 personas)</span><b>$44.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-1">
-    <h3>Entradas</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Sopresata “Bruno”</span><b>$35.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Antipasto “Bruno”</span><b>$72.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Vitel toné</span><b>$28.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Rabas</span><b>$24.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Berenjenas en escabeche</span><b>$10.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-2">
-    <h3>Carnes</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Bife de lomo</span><b>$23.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><img class="pop" src="fotos/carta/lomo.webp" width="360" height="480" alt="" loading="lazy"><span class="nombre">Lomo al champignon</span><b>$29.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Entrecot</span><b>$26.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Milanesa napolitana</span><b>$28.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Escalope al Marsala</span><b>$27.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-3">
-    <h3>Aves</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">½ pollo a la plancha</span><b>$19.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">½ pollo al Marsala</span><b>$23.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Suprema napolitana</span><b>$25.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Suprema Maryland</span><b>$33.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-4">
-    <h3>Pescados</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Rabas fritas</span><b>$24.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Filete de merluza</span><b>$26.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Filete de abadejo</span><b>$42.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-5">
-    <h3>Cerdo y varios</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Costeleta a la riojana</span><b>$29.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Arroz con mariscos</span><b>$34.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Polenta con albóndigas</span><b>$29.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-6">
-    <h3>Ensaladas</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Mixta</span><b>$8.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Waldorf</span><b>$19.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Capresse</span><b>$20.000</b></button></li>
-    </ul>
-  </section>
-  <section class="cat" id="cat-7">
-    <h3>Postres</h3>
-    <ul class="platos">
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Flan casero</span><b>$7.500</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Tiramisú</span><b>$14.500</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Don Pedro</span><b>$15.000</b></button></li>
-      <li><button type="button" class="plato" aria-expanded="false"><span class="pop vacia" aria-hidden="true">Foto a sumar</span><span class="nombre">Copa “Bruno”</span><b>$15.000</b></button></li>
-    </ul>
-  </section>
+      <section class="cat" id="cat-0"><h3>Pastas</h3><ul class="precios">
+        <li><span>Tallarines con tuco</span><b>$17.500</b></li>
+        <li><span>Tallarines bolognesa</span><b>$20.000</b></li>
+        <li><span>Ñoquis 4 formaggi</span><b>$19.000</b></li>
+        <li><span>Lasaña con tuco</span><b>$22.500</b></li>
+        <li><span>Canelones con tuco</span><b>$22.500</b></li>
+        <li><span>Salsa “Bruno” (2 personas)</span><b>$44.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-1"><h3>Entradas</h3><ul class="precios">
+        <li><span>Sopresata “Bruno”</span><b>$35.000</b></li>
+        <li><span>Antipasto “Bruno”</span><b>$72.000</b></li>
+        <li><span>Vitel toné</span><b>$28.000</b></li>
+        <li><span>Rabas</span><b>$24.000</b></li>
+        <li><span>Berenjenas en escabeche</span><b>$10.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-2"><h3>Carnes</h3><ul class="precios">
+        <li><span>Bife de lomo</span><b>$23.000</b></li>
+        <li><span>Lomo al champignon</span><b>$29.000</b></li>
+        <li><span>Entrecot</span><b>$26.000</b></li>
+        <li><span>Milanesa napolitana</span><b>$28.000</b></li>
+        <li><span>Escalope al Marsala</span><b>$27.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-3"><h3>Aves</h3><ul class="precios">
+        <li><span>½ pollo a la plancha</span><b>$19.000</b></li>
+        <li><span>½ pollo al Marsala</span><b>$23.000</b></li>
+        <li><span>Suprema napolitana</span><b>$25.000</b></li>
+        <li><span>Suprema Maryland</span><b>$33.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-4"><h3>Pescados</h3><ul class="precios">
+        <li><span>Rabas fritas</span><b>$24.000</b></li>
+        <li><span>Filete de merluza</span><b>$26.000</b></li>
+        <li><span>Filete de abadejo</span><b>$42.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-5"><h3>Cerdo y varios</h3><ul class="precios">
+        <li><span>Costeleta a la riojana</span><b>$29.000</b></li>
+        <li><span>Arroz con mariscos</span><b>$34.000</b></li>
+        <li><span>Polenta con albóndigas</span><b>$29.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-6"><h3>Ensaladas</h3><ul class="precios">
+        <li><span>Mixta</span><b>$8.000</b></li>
+        <li><span>Waldorf</span><b>$19.000</b></li>
+        <li><span>Capresse</span><b>$20.000</b></li>
+      </ul></section>
+      <section class="cat" id="cat-7"><h3>Postres</h3><ul class="precios">
+        <li><span>Flan casero</span><b>$7.500</b></li>
+        <li><span>Tiramisú</span><b>$14.500</b></li>
+        <li><span>Don Pedro</span><b>$15.000</b></li>
+        <li><span>Copa “Bruno”</span><b>$15.000</b></li>
+      </ul></section>
     </div>
-    <p class="aclara">Selección de platos con precios de referencia y fotos ilustrativas. Consultá los valores vigentes al reservar.</p>
+    <p class="aclara">Selección de platos con precios de referencia. Consultá los valores vigentes al reservar.</p>
   </div>
 </section>
 
-<!-- SALÓN -->
-<section class="salon" id="salon">
-  <div class="centro sube">
-    <p class="ojo">Il salone</p>
-    <h2 class="titulo grande">La esquina<br>y el salón</h2>
-  </div>
-  <div class="galeria">
-    <figure class="sube"><img src="fotos/salon.webp" width="439" height="439" alt="Salón con cielorraso bordó y molduras verdes" decoding="async" loading="lazy"><figcaption>El salón</figcaption></figure>
-    <figure class="sube"><img src="fotos/fachada.webp" width="418" height="743" alt="Fachada de la esquina de noche" decoding="async" loading="lazy"><figcaption>Montevideo y Ovidio Lagos</figcaption></figure>
+<!-- LA CASA: foto a la izquierda, panel verde claro con horarios -->
+<section class="casa" id="casa">
+  <figure class="casa-foto"><img src="fotos/mesa.webp" srcset="fotos/mesa-640.webp 640w, fotos/mesa.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" width="1000" height="1333" alt="Plato de pappardelle a la bolognesa con queso rallado y dos copas de vino tinto en el salón" loading="lazy" decoding="async"></figure>
+  <div class="casa-panel sube">
+    <h2>Nuestra casa</h2>
+    <p>Manteles blancos, arañas, botellas a la vista y un piano. En la esquina de Montevideo y Ovidio Lagos se come como en familia, con platos caseros y abundantes.</p>
+    <p class="estado" id="estado" hidden></p>
+    <h3>Horarios</h3>
+    <dl class="horas"><div><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd></div><div><dt>Domingo</dt><dd>12:00 a 15:30 · 20:00 a 00:00</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl>
+    <a class="btn btn-punteado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Cómo llegar</a>
   </div>
 </section>
 
-<!-- PASARON POR BRUNO: cuadros colgados en la pared (de la muestra anterior) -->
+<!-- FATTO IN CASA: mesa vista desde arriba con platos y una tarjeta translúcida -->
+<section class="fatto" id="fatto">
+  <div class="fatto-mesa" aria-hidden="true">
+    <img class="fm a" src="fotos/platos/lasana-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+    <img class="fm b" src="fotos/platos/cazuela-grande.webp" width="1100" height="1031" alt="" loading="lazy" decoding="async">
+    <img class="fm c" src="fotos/platos/filetto-grande.webp" width="1100" height="1095" alt="" loading="lazy" decoding="async">
+    <img class="fm d" src="fotos/platos/guiso-grande.webp" width="1100" height="1038" alt="" loading="lazy" decoding="async">
+    <img class="fm e" src="fotos/platos/lomo-champignon-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="fatto-tarjeta sube">
+    <h2>Fatto in casa</h2>
+    <p>Amasamos acá y cocinamos acá. Pastas hechas en casa y unas 22 salsas para elegir. También carnes, aves, pescados, arroces, postres y una carta de vinos extensa.</p>
+    <p>Detrás de cada plato está nuestra gente, en la cocina y en el salón. Para comer en el salón, pasar a buscar o recibir en tu casa.</p>
+    <a class="btn btn-verde" href="#carta">Ver la carta</a>
+  </div>
+</section>
+
+<!-- DESTACADO: un plato grande y la salsa a elección -->
+<section class="destacado" aria-labelledby="dest-titulo">
+  <h2 class="dest-arriba" lang="it">Buon appetito!</h2>
+  <div class="dest-grid">
+    <div class="dest-img"><span class="dest-circulo" aria-hidden="true"></span><img src="fotos/platos/tallarines-bolognesa-grande.webp" width="1200" height="1200" alt="Tallarines al huevo con salsa bolognesa, albóndiga y queso rallado, vistos desde arriba" loading="lazy" decoding="async"></div>
+    <div class="dest-txt sube">
+      <h3 id="dest-titulo">Tallarines al huevo</h3>
+      <p class="precio">Desde $17.500</p>
+      <p>Hechos en casa, con la salsa que elijas. Con tuco o con bolognesa, los de siempre.</p>
+      <fieldset class="salsas">
+        <legend>Elegí tu salsa</legend>
+        <div class="chips">
+          <label><input type="radio" name="salsa" value="tuco">Tuco</label>
+          <label><input type="radio" name="salsa" value="bolognesa" checked>Bolognesa</label>
+          <label><input type="radio" name="salsa" value="crema">Crema</label>
+          <label><input type="radio" name="salsa" value="filetto">Filetto</label>
+          <label><input type="radio" name="salsa" value="champignon">Champignon</label>
+          <label><input type="radio" name="salsa" value="pesto">Pesto</label>
+          <label><input type="radio" name="salsa" value="calígula">Calígula</label>
+          <label><input type="radio" name="salsa" value="arrabiata">Arrabiata</label>
+          <label><input type="radio" name="salsa" value="putanesca">Putanesca</label>
+          <label><input type="radio" name="salsa" value="4 formaggi">4 formaggi</label>
+          <label><input type="radio" name="salsa" value="parisién">Parisién</label>
+          <label><input type="radio" name="salsa" value="mediterráneo">Mediterráneo</label>
+          <label><input type="radio" name="salsa" value="profumo di mare">Profumo di mare</label>
+          <label><input type="radio" name="salsa" value="funghetto">Funghetto</label>
+          <label><input type="radio" name="salsa" value="genovesa">Genovesa</label>
+        </div>
+        <p class="elegida" aria-live="polite">Tallarines con <b>bolognesa</b>. Y otras salsas más en el salón.</p>
+      </fieldset>
+      <div class="botones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
+      <p class="nota"><b>Salsa “Bruno”:</b> champignones, funghetto y parisién, para compartir entre dos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS: caja rosada con medialuna roja, plato y foto ovalada -->
+<section class="historia" id="nosotros">
+  <div class="historia-caja">
+    <span class="medialuna" aria-hidden="true"></span>
+    <div class="historia-txt sube">
+      <p class="chip">La nostra casa</p>
+      <h2>Una cantina italiana de las de siempre, donde se come <span class="resalte">como en familia</span>, con platos caseros y abundantes.</h2>
+      <img class="historia-plato" src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+      <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
+    </div>
+    <figure class="ovalo sube"><img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:900px) 30vw, 80vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy" decoding="async"><figcaption>El equipo de la cocina</figcaption></figure>
+  </div>
+</section>
+
+<!-- PASARON POR BRUNO (propia, no cambia): cuadros colgados en la pared -->
 <section class="visitas" id="famosos">
     <div class="wrap">
       <h2>Pasaron por Bruno</h2>
@@ -261,68 +249,89 @@
     </div>
   </section>
 
-<!-- RESEÑAS -->
+<!-- RESEÑAS: fragmentos de reseñas reales de Google (5 estrellas), tomadas el 11/12/2026 -->
 <section class="resenas" id="resenas">
-  <div class="ancho centro">
-    <p class="ojo">Dice la gente</p>
-    <h2 class="titulo grande sube">4,5 ★ en Google</h2>
-    <p class="sube">3.575 reseñas. En Tripadvisor, puesto 11 de 597 en Rosario, con 4,2 y 855 opiniones. Datos del 30/11/2026.</p>
-    <span class="ola" aria-hidden="true"></span>
-    <div class="citas">
-      <blockquote class="sube">“Excelente lugar, buen ambiente, pastas caseras y salsas de primera.”</blockquote>
-      <blockquote class="sube">“Los fideos al huevo con salsa bolognesa son exquisitos.”</blockquote>
-      <blockquote class="sube">“Un lugar al que siempre da gusto volver.”</blockquote>
-    </div>
-    <p class="chico">Reseñas de clientes en Google.</p>
+  <div class="resenas-cab sube">
+    <h2>Dice la gente</h2>
+    <div><p><b>4,5 ★ en Google</b>, con 3.580 opiniones. En Tripadvisor, puesto 11 de 597 en Rosario, con 4,2 y 855 opiniones. <span class="fecha">Datos de diciembre de 2026.</span></p>
+    <a class="btn btn-punteado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bruno+Montevideo+2798+Rosario">Ver todas en Google</a></div>
   </div>
+  <ul class="tarjetas">
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Mi lugar favorito para comer pastas. (…) Además de que son platos abundantes.”</blockquote><p class="quien">Malena A. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lasana.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Pastas de la casa</b><span>Amasadas acá</span></p></div></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La pasta estaba fresca y con un sabor increíble.”</blockquote><p class="quien">Gustavo J. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/tallarines-bolognesa.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Tallarines bolognesa</b><span>$20.000</span></p></div></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Wuau. Qué lugar, de verdad gente. Rico, abundante, cálido, gente espectacular.”</blockquote><p class="quien">Nicolás J. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Sorrentinos</b><span>Rellenos de jamón y queso</span></p></div></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La atención un lujo desde que entras hasta que te vas.”</blockquote><p class="quien">Fabrizio M. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/equipo-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Nuestra gente</b><span>En la cocina y en el salón</span></p></div></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Elegancia, buena atención, iluminación, presentación. Qué lugar. La comida es excelente.”</blockquote><p class="quien">Mirella L. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/salon.webp" width="439" height="439" alt="" loading="lazy" decoding="async"><p><b>El salón</b><span>Montevideo y Ovidio Lagos</span></p></div></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Cada vez que voy a Rosario, este restaurante es una parada obligada.”</blockquote><p class="quien">James P. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/fachada.webp" width="418" height="743" alt="" loading="lazy" decoding="async"><p><b>La esquina</b><span>De noche, siempre encendida</span></p></div></li>
+  </ul>
+</section>
+
+<!-- TEXTO QUE CORRE con platos chicos -->
+<div class="cinta" aria-hidden="true">
+  <div class="marquesina"><span>Pastas caseras en Rosario<img src="fotos/platos/filetto.webp" width="560" height="558" alt="">Fatto in casa<img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt=""></span><span>Pastas caseras en Rosario<img src="fotos/platos/filetto.webp" width="560" height="558" alt="">Fatto in casa<img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt=""></span></div>
+</div>
+
+<!-- SERVICIOS: cuatro íconos -->
+<section class="servicios" aria-label="Servicios">
+  <ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26h32a16 16 0 0 1-32 0zM16 42h16M14 20c0-3 3-3 3-6M22 20c0-3 3-3 3-6M30 20c0-3 3-3 3-6"/></svg><h3>Pastas caseras</h3><p>Amasadas acá, todos los días. Y el 29, ñoquis.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16h24l-2 26H14zM18 16v-3a6 6 0 0 1 12 0v3M19 26h10"/></svg><h3>Take away y delivery</h3><p>Llamanos y llevate Bruno a tu casa. Domingos al mediodía, pedidos desde las 11.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="3.5"/><path d="M24 15v13h10l4 10M24 21h9M18 23a11 11 0 1 0 14 14"/></svg><h3>Accesible</h3><p>El salón es accesible en silla de ruedas.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 29h8"/></svg><h3>Tarjetas</h3><p>Se aceptan tarjetas en el salón.</p></li>
+  </ul>
 </section>
 
 <!-- RESERVAR -->
-<section class="bloque bordo reservar" id="reservar">
-  <div class="ancho dos">
-    <div class="sube">
-      <p class="ojo">Vi aspettiamo</p>
-      <h2 class="titulo escalon"><span>Reservá</span> <span class="sangria">tu mesa</span></h2>
+<section class="reservar" id="reservar">
+  <div class="reservar-in">
+    <div class="form-caja sube">
+      <p class="chip" lang="it">Vi aspettiamo</p>
+      <h2>Reservá tu mesa</h2>
       <form id="form" novalidate>
         <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required>
-        <div class="par"><div><label for="dia">Día</label><input id="dia" type="date" required></div><div><label for="hora">Hora</label><select id="hora" required></select></div></div>
-        <label for="personas">Personas</label><input id="personas" type="number" inputmode="numeric" min="1" max="40" value="2" required>
+        <label id="dia-label" for="dia-btn">Día</label>
+        <div class="dia-campo">
+          <button class="campo" id="dia-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendario"><span id="dia-txt">Elegí el día</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+          <input id="dia" type="hidden">
+          <div class="calendario" id="calendario" role="dialog" aria-label="Elegí el día de la reserva" hidden>
+            <div class="cal-cab"><button class="cal-ir" type="button" data-ir="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="cal-mes" aria-live="polite"></p><button class="cal-ir" type="button" data-ir="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+            <div class="cal-semana" aria-hidden="true"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
+            <div class="cal-dias" id="cal-dias"></div>
+            <p class="cal-nota">Los lunes cerramos.</p>
+          </div>
+        </div>
+        <fieldset class="horas-f"><legend>Hora</legend><div class="chips" id="hora"><p class="sin-hora">Primero elegí el día.</p></div></fieldset>
+        <label for="personas">Personas</label>
+        <div class="contador"><button type="button" data-paso="-1" aria-label="Una persona menos">−</button><input id="personas" type="number" inputmode="numeric" min="1" max="40" value="2" required><button type="button" data-paso="1" aria-label="Una persona más">+</button></div>
         <p id="error" class="error" role="alert"></p>
-        <button class="pill crema" type="submit">Preparar mi reserva <i aria-hidden="true">⟶</i></button>
+        <button class="btn btn-verde" type="submit">Preparar mi reserva <i class="flecha" aria-hidden="true"></i></button>
       </form>
       <div id="listo" class="listo" tabindex="-1" hidden><h3>Falta un paso</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
     </div>
     <aside class="take sube">
-      <p class="ojo">Take away</p>
-      <h3>Y delivery</h3>
+      <img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+      <h3>Take away y delivery</h3>
       <p>Llamanos y llevate Bruno a tu casa. Los domingos al mediodía, pedidos desde las 11.</p>
       <a href="tel:+543414212396">0341 421-2396</a>
       <a href="tel:+543414476547">0341 447-6547</a>
     </aside>
   </div>
 </section>
-
-<!-- HORARIOS -->
-<section class="llegar" id="llegar">
-  <div class="ancho dos">
-    <div class="sube"><h2 class="titulo">Horarios</h2><dl><dt>Lunes</dt><dd>Cerrado</dd><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd><dt>Domingo</dt><dd>12:00 a 15:30<br>20:00 a 00:00</dd></dl></div>
-    <div class="sube"><h2 class="titulo">Cómo llegar</h2><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Accesible en silla de ruedas. Se aceptan tarjetas.</p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Abrir en Google Maps</a></div>
-  </div>
-</section>
 </main>
 
+<!-- PIE (el de antes): mantel a cuadros y pie negro -->
 <div class="damero" aria-hidden="true"></div>
 <footer>
   <div class="pie">
     <a class="marca" href="#inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
     <div><h3>Cómo llegar</h3><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a></p></div>
     <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p></div>
-    <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i aria-hidden="true">⟶</i></a></div>
+    <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a></div>
   </div>
   <p class="firma">Web por <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
 </footer>
 <nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

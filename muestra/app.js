@@ -11,17 +11,31 @@ const lenis = window.Lenis && !calm ? new Lenis({ autoRaf: true, lerp: 0.1, anch
 
 const barra = $('.barra');
 
-// barra transparente sobre la portada, crema al bajar; el plato del centro gira con el scroll
-const plato = $('.plato-centro');
+// al pasar la portada, el botón de reservar del encabezado pasa a negro
 function onScroll() {
   barra.classList.toggle('solida', scrollY > innerHeight * 0.75);
-  if (plato && !calm) {
-    const r = plato.getBoundingClientRect();
-    plato.style.setProperty('--giro', ((r.top - innerHeight / 2) / innerHeight * -40).toFixed(2) + 'deg');
-  }
 }
 lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// marquesinas infinitas: repetir el texto hasta que cada copia sea más ancha que la pantalla
+// y ajustar la duración al ancho, para que siempre corran a la misma velocidad
+const PX_POR_SEG = 60;
+const BASE = new Map();
+function llenar() {
+  document.querySelectorAll('.marquesina').forEach(m => {
+    const [a, b] = m.children;
+    if (!BASE.has(m)) BASE.set(m, a.innerHTML);
+    const base = BASE.get(m);
+    a.innerHTML = base;
+    for (let n = 1; a.scrollWidth < innerWidth + 200 && n < 20; n++) a.innerHTML += base;
+    b.innerHTML = a.innerHTML;
+    m.style.setProperty('--dur', (a.scrollWidth / PX_POR_SEG).toFixed(1) + 's');
+  });
+}
+document.fonts.ready.then(llenar);
+let anchoAntes = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== anchoAntes) { anchoAntes = innerWidth; llenar(); } });
 
 // los bloques aparecen al entrar en pantalla
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -46,12 +60,9 @@ function pick(b, move) {
 tabs.forEach(b => b.onclick = () => pick(b, true));
 pick(tabs[0]);
 
-// foto de cada plato: en celular se abre al tocar, una por vez
-const dishes = [...document.querySelectorAll('.plato')];
-dishes.forEach(b => b.onclick = () => {
-  const open = b.getAttribute('aria-expanded') !== 'true';
-  dishes.forEach(d => d.setAttribute('aria-expanded', d === b && open));
-});
+// destacado: la salsa elegida
+const elegida = $('.elegida b');
+document.querySelectorAll('.chips input').forEach(i => i.addEventListener('change', () => { elegida.textContent = i.value; }));
 
 // horarios en minutos, por día (0 = domingo). Más de 1440 = pasada la medianoche.
 const HOURS = { 0: [[720, 930], [1200, 1440]], 1: [] };
@@ -77,26 +88,103 @@ status();
 setInterval(status, 60000);
 
 // reserva
-const day = $('#dia'), hour = $('#hora'), err = $('#error');
+const day = $('#dia'), hourBox = $('#hora'), err = $('#error');
 const weekday = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
-day.min = now().iso;
-function slots() {
-  const old = hour.value;
-  hour.replaceChildren();
-  err.textContent = '';
-  if (!day.value) { hour.add(new Option('Elegí el día', '')); return; }
-  const n = now();
-  HOURS[weekday(day.value)].forEach(([a, b]) => {
-    // última mesa: una hora antes del cierre
-    for (let m = a; m <= b - 60; m += 30) if (day.value > n.iso || (day.value === n.iso && m > n.min)) hour.add(new Option(hhmm(m)));
+const hourValue = () => (hourBox.querySelector('input:checked') || {}).value || '';
+// horarios del día elegido (última mesa: una hora antes del cierre)
+const horariosDe = iso => {
+  const n = now(), out = [];
+  HOURS[weekday(iso)].forEach(([a, b]) => {
+    for (let m = a; m <= b - 60; m += 30) if (iso > n.iso || (iso === n.iso && m > n.min)) out.push(hhmm(m));
   });
-  if ([...hour.options].some(o => o.value === old)) hour.value = old;
-  if (hour.options.length) return;
-  hour.add(new Option('Sin horarios', ''));
-  err.textContent = day.value < n.iso ? 'Elegí un día de hoy en adelante.'
-    : weekday(day.value) === 1 ? 'Los lunes cerramos. Elegí otro día.' : 'No quedan horarios para ese día. Elegí otro.';
+  return out;
+};
+function slots() {
+  const old = hourValue();
+  err.textContent = '';
+  if (!day.value) { hourBox.innerHTML = '<p class="sin-hora">Primero elegí el día.</p>'; return; }
+  const list = horariosDe(day.value);
+  if (!list.length) { hourBox.innerHTML = '<p class="sin-hora">No quedan horarios para ese día. Elegí otro.</p>'; return; }
+  hourBox.replaceChildren(...list.map(h => {
+    const l = document.createElement('label'), i = document.createElement('input');
+    Object.assign(i, { type: 'radio', name: 'hora', value: h, checked: h === old });
+    l.append(i, h);
+    return l;
+  }));
 }
-day.onchange = slots;
+
+// calendario propio (el del navegador no se puede adaptar al diseño)
+const calBtn = $('#dia-btn'), cal = $('#calendario'), calDias = $('#cal-dias');
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const hoy = () => now().iso;
+let vista = (() => { const [y, m] = hoy().split('-').map(Number); return { y, m: m - 1 }; })();
+const primerMes = { ...vista };
+const MESES_ADELANTE = 3;
+function pintar() {
+  const { y, m } = vista;
+  $('#cal-mes').textContent = `${MESES[m]} ${y}`;
+  const offset = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7; // empieza en lunes
+  const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const celdas = [];
+  for (let i = 0; i < offset; i++) celdas.push(Object.assign(document.createElement('span'), { className: 'vacio' }));
+  for (let d = 1; d <= total; d++) {
+    const f = iso(y, m, d), b = document.createElement('button');
+    b.type = 'button'; b.textContent = d; b.dataset.f = f;
+    const cerrado = HOURS[weekday(f)].length === 0, pasado = f < hoy();
+    b.disabled = pasado || cerrado || !horariosDe(f).length;
+    b.setAttribute('aria-label', new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + (cerrado ? ', cerrado' : ''));
+    if (f === hoy()) b.classList.add('hoy');
+    if (f === day.value) { b.classList.add('elegido'); b.setAttribute('aria-pressed', 'true'); }
+    celdas.push(b);
+  }
+  calDias.replaceChildren(...celdas);
+  const meses = (vista.y - primerMes.y) * 12 + vista.m - primerMes.m;
+  cal.querySelector('[data-ir="-1"]').disabled = meses <= 0;
+  cal.querySelector('[data-ir="1"]').disabled = meses >= MESES_ADELANTE;
+}
+function abrirCal(abrir) {
+  cal.hidden = !abrir;
+  calBtn.setAttribute('aria-expanded', abrir);
+  if (!abrir) return;
+  if (day.value) { const [y, m] = day.value.split('-').map(Number); vista = { y, m: m - 1 }; }
+  pintar();
+  (calDias.querySelector('.elegido') || calDias.querySelector('button:not(:disabled)') || cal.querySelector('.cal-ir')).focus();
+}
+calBtn.onclick = () => abrirCal(cal.hidden);
+cal.querySelectorAll('.cal-ir').forEach(b => b.onclick = () => {
+  vista.m += Number(b.dataset.ir);
+  if (vista.m < 0) { vista.m = 11; vista.y--; } else if (vista.m > 11) { vista.m = 0; vista.y++; }
+  pintar();
+});
+calDias.onclick = e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  day.value = b.dataset.f;
+  $('#dia-txt').textContent = new Date(day.value + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  calBtn.classList.add('lleno');
+  abrirCal(false);
+  slots();
+  $('#listo').hidden = true;
+  calBtn.focus();
+};
+// flechas del teclado para moverse entre días
+calDias.addEventListener('keydown', e => {
+  const paso = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+  if (!paso) return;
+  e.preventDefault();
+  const bs = [...calDias.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+  for (let j = i + paso; j >= 0 && j < bs.length; j += paso) if (!bs[j].disabled) { bs[j].focus(); break; }
+});
+cal.addEventListener('keydown', e => { if (e.key === 'Escape') { abrirCal(false); calBtn.focus(); } });
+document.addEventListener('click', e => { if (!cal.hidden && !e.target.closest('.dia-campo')) abrirCal(false); });
+
+// personas: botones − y +
+const personas = $('#personas');
+document.querySelectorAll('.contador button').forEach(b => b.onclick = () => {
+  personas.value = Math.min(40, Math.max(1, (Number(personas.value) || 0) + Number(b.dataset.paso)));
+  $('#listo').hidden = true;
+});
 slots();
 // si cambian los datos, el resumen anterior ya no vale
 $('#form').addEventListener('input', () => { $('#listo').hidden = true; });
@@ -108,10 +196,11 @@ $('#form').onsubmit = e => {
   const name = $('#nombre').value.trim(), people = Number($('#personas').value);
   if (err.textContent) return;
   if (!name) { err.textContent = 'Escribí tu nombre.'; $('#nombre').focus(); return; }
-  if (!day.value) { err.textContent = 'Elegí el día.'; day.focus(); return; }
+  if (!day.value) { err.textContent = 'Elegí el día.'; calBtn.focus(); return; }
+  if (!hourValue()) { err.textContent = 'Elegí la hora.'; (hourBox.querySelector('input') || calBtn).focus(); return; }
   if (!Number.isInteger(people) || people < 1 || people > 40) { err.textContent = 'Indicá entre 1 y 40 personas.'; $('#personas').focus(); return; }
   const when = new Date(day.value + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  const text = `Mesa para ${people} a nombre de ${name}, el ${when} a las ${hour.value}.`;
+  const text = `Mesa para ${people} a nombre de ${name}, el ${when} a las ${hourValue()}.`;
   const link = (label, href) => Object.assign(document.createElement('a'), { className: 'pill', textContent: label, href });
   $('#resumen').textContent = text + (WHATSAPP ? ' Envianos el mensaje para confirmarla.' : ' Llamanos para confirmarla.');
   $('#acciones').replaceChildren(...(WHATSAPP
