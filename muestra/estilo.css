@@ -6,7 +6,7 @@
 /* colores del logo + los claros del ejemplo */
 --verde:#027526;--verde-t:#015A1D;--verde-claro:#D1E0CC;--verde-claro-2:#E9F1E6;
 --rojo:#FD0200;--rojo-2:#B80100;--rojo-claro:#FCE3DE;
---negro:#1A1915;--negro-2:#5C5B56;--blanco:#FEFEFE;--blanco-2:#F1F1EE;--piedra:#E8E1D3;
+--negro:#1A1915;--negro-2:#5C5B56;--blanco:#FEFEFE;--blanco-2:#F1F1EE;--piedra:#E8E1D3;--pared-1:#F3EEE4;--pared-2:#E9E1D0;--noche:#16130F;
 --crema:var(--blanco);--tinta:var(--negro);--linea:rgba(2,117,38,.22);
 --titulos:"Fraunces",Georgia,serif;--texto:"Nunito",Arial,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;
 --script:"Pinyon Script",cursive;--sans:var(--texto);--papel:var(--blanco);--oro:var(--blanco);
@@ -111,7 +111,7 @@ h3{font-size:clamp(22px,2vw,28px)}
 }
 
 /* ===================== PLATOS DE LA CASA: verde claro ===================== */
-.platos-casa{background:var(--verde-claro);color:var(--verde-t);padding:clamp(4.5rem,9vw,8rem) 0;overflow:hidden}
+.platos-casa{background:var(--pared-1);color:var(--verde-t);padding:clamp(4.5rem,9vw,8rem) 0;overflow:hidden}
 .corre{display:flex;width:max-content;white-space:nowrap;font:400 clamp(2.8rem,6vw,5.4rem)/1.1 var(--titulos);letter-spacing:-.03em;color:var(--verde-t)}
 /* marquesinas: cada tira tiene dos copias iguales; app.js repite el texto hasta cubrir la pantalla.
    Sin espacios sueltos ni relleno al final, así la unión entre copias mide lo mismo que el resto. */
@@ -215,7 +215,7 @@ body.sin-scroll{overflow:hidden}
 @media(min-width:900px){.precios{grid-template-columns:1fr 1fr}.tabs{justify-content:center;flex-wrap:wrap}}
 
 /* ===================== LA CASA: foto + panel verde claro ===================== */
-.casa{display:grid;gap:clamp(1.8rem,4vw,4rem);background:var(--verde-claro);padding:clamp(3.5rem,7vw,6rem) clamp(20px,5vw,48px)}
+.casa{display:grid;gap:clamp(1.8rem,4vw,4rem);background:var(--noche);padding:clamp(3.5rem,7vw,6rem) clamp(20px,5vw,48px)}
 .casa-foto img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 45%;border-radius:24px;box-shadow:0 18px 40px -18px rgba(20,40,25,.45)}
 .casa-panel{display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}
 .casa-panel>p{max-width:30rem}
@@ -255,7 +255,7 @@ body.sin-scroll{overflow:hidden}
 }
 
 /* ===================== FATTO IN CASA: mesa con platos ===================== */
-.fatto{position:relative;overflow:hidden;background:var(--piedra) radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.45),transparent 60%);min-height:clamp(620px,62vw,900px);display:grid;align-items:center;padding:clamp(2rem,5vw,4rem) clamp(16px,6vw,96px)}
+.fatto{position:relative;overflow:hidden;background:var(--pared-1) radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.45),transparent 60%);min-height:clamp(620px,62vw,900px);display:grid;align-items:center;padding:clamp(2rem,5vw,4rem) clamp(16px,6vw,96px)}
 .fatto-mesa{position:absolute;inset:0}
 .fm{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,20,.3))}
 .fm.a{width:clamp(360px,44vw,680px);left:38%;top:50%;transform:translateY(-50%) rotate(-8deg)}
@@ -309,8 +309,9 @@ body.sin-scroll{overflow:hidden}
       url(fotos/pared-moldura.webp) top center/auto clamp(24px,2.8vw,42px) repeat-x,
       url(fotos/pared-boiserie.webp) bottom center/auto var(--zocalo) repeat-x,
       linear-gradient(to bottom,rgba(40,24,10,.18),transparent 18%,transparent 82%,rgba(40,24,10,.22)),
+      linear-gradient(rgba(243,238,228,.72),rgba(243,238,228,.72)),
       url(fotos/pared-revoque.webp) center/cover no-repeat,
-      #d9c4a0;color:var(--tinta);padding-top:calc(clamp(4.5rem,9vw,7.5rem) + 20px);padding-bottom:calc(var(--zocalo) + 3rem)}
+      var(--pared-1);color:var(--tinta);padding-top:calc(clamp(4.5rem,9vw,7.5rem) + 20px);padding-bottom:calc(var(--zocalo) + 3rem)}
 .visitas .wrap>h2,.visitas .wrap>.lead{text-align:center;margin-inline:auto}
 .visitas .lead{text-wrap:pretty;max-width:34rem}
 .visitas .wrap>h2{color:var(--verde);mix-blend-mode:multiply;letter-spacing:.01em;text-shadow:.04em .05em 0 rgba(150,110,40,.45);opacity:.94}
@@ -536,7 +537,7 @@ html{scroll-behavior:auto}
    el techo rojo del salón, la pared blanca con buñas y el zócalo negro de la fachada, y las tejas de los toldos. */
 .resenas{isolation:isolate}
 .resenas::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--verde-t) url(fotos/texturas/mantel.webp) 0 0/420px;background-blend-mode:luminosity;pointer-events:none}
-.carta{background:linear-gradient(rgba(240,237,230,.5),rgba(240,237,230,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
+.carta{background:linear-gradient(rgba(233,225,208,.55),rgba(233,225,208,.55)),url(fotos/texturas/revoque.webp) 0 0/420px,var(--pared-2)}
 footer{border-top:12px solid #2A2824;background:linear-gradient(rgba(14,13,11,.25),rgba(14,13,11,.8) clamp(110px,12vw,170px)),url(fotos/texturas/zocalo.webp) 0 0/320px,var(--negro);padding-top:clamp(150px,16vw,220px)}
 
 /* ===================== CARTA: una carta de restaurante de verdad =====================
@@ -576,7 +577,7 @@ footer{border-top:12px solid #2A2824;background:linear-gradient(rgba(14,13,11,.2
    Cornisa iluminada, pared blanca con buñas, toldos de tejas sobre ventanas con reja,
    el salón rojo adentro, zócalo negro y vereda de baldosas. Reservás "en la ventana". */
 .reservar{padding:0;background:none}
-.fachada{position:relative;padding:0 12px;background:linear-gradient(rgba(250,248,242,.35),rgba(250,248,242,.35)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
+.fachada{position:relative;padding:0 12px;background:linear-gradient(rgba(233,225,208,.55),rgba(233,225,208,.55)),url(fotos/texturas/revoque.webp) 0 0/420px,var(--pared-2)}
 .cornisa{height:clamp(40px,4vw,56px);margin:0 -12px clamp(36px,5vw,64px);background:linear-gradient(#FBF8F1,#E7E1D3 70%,#D3CBB9);border-top:10px solid #D8D0BF;box-shadow:0 2px 0 #C4BBA7,0 18px 30px -10px rgba(255,186,90,.6)}
 .reservar-in{max-width:1180px;gap:clamp(28px,4vw,56px);align-items:start}
 .vano{position:relative;display:flex;flex-direction:column}
@@ -595,7 +596,7 @@ footer{border-top:12px solid #2A2824;background:linear-gradient(rgba(14,13,11,.2
 .form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label:not(:has(input:checked)){background:var(--blanco)}
 
 /* ===================== NOSOTROS: foto del equipo y la frase, tranquilo ===================== */
-.historia{padding:clamp(4rem,8vw,7rem) 20px;background:var(--blanco)}
+.historia{padding:clamp(4rem,8vw,7rem) 20px;background:var(--pared-2)}
 .historia-caja{max-width:1180px;margin:0 auto;display:grid;gap:clamp(2rem,5vw,5rem);align-items:center}
 .historia-foto{margin:0}
 .historia-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
