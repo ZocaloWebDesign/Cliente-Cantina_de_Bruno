@@ -361,7 +361,7 @@ body.sin-scroll{overflow:hidden}
 /* ===================== RESEÑAS: tarjetas punteadas ===================== */
 .resenas{padding:clamp(4.5rem,9vw,8rem) 20px clamp(2rem,4vw,3rem);max-width:1440px;margin:0 auto}
 /* color: "Dice la gente" es el único bloque de verde profundo de la página; las tarjetas quedan blancas encima */
-.resenas{--fondo-r:var(--verde-t);position:relative;color:#DCE8D8;padding-bottom:clamp(4rem,8vw,6.5rem);background:var(--fondo-r);box-shadow:0 0 0 100vmax var(--fondo-r);clip-path:inset(0 -100vmax)}
+.resenas{--fondo-r:var(--verde-t);position:relative;color:#DCE8D8;padding-top:clamp(3.5rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,4.5rem);background:var(--fondo-r);box-shadow:0 0 0 100vmax var(--fondo-r);clip-path:inset(0 -100vmax)}
 .resenas h2{color:var(--blanco)}
 .resenas .resenas-cab b{color:var(--blanco)}
 .resenas .btn-punteado{color:var(--blanco);--hv-bg:var(--blanco);--hv-tx:var(--verde-t)}
@@ -369,7 +369,7 @@ body.sin-scroll{overflow:hidden}
 .resenas :focus-visible{outline-color:var(--blanco)}
 .resenas .tarjetas li{color:var(--negro-2);background:var(--blanco);border:0;box-shadow:0 18px 36px -22px rgba(0,20,8,.7)}
 .resenas blockquote{color:var(--negro)}
-.resenas-cab{display:grid;gap:12px;margin-bottom:32px}
+.resenas-cab{display:grid;gap:12px;margin-bottom:24px}
 .resenas-cab p{max-width:40rem;margin-bottom:16px}
 .resenas-cab b{color:var(--verde-t)}
 .fecha{font-size:13px;opacity:.8}
@@ -380,7 +380,32 @@ body.sin-scroll{overflow:hidden}
 .tarjetas blockquote{font:400 clamp(19px,1.6vw,22px)/1.4 var(--titulos);letter-spacing:-.01em;color:var(--negro);flex:1}
 .quien{margin:16px 0 18px;font-weight:700;font-size:14px;color:var(--verde-t)}
 .quien span{font-weight:400;color:var(--negro-2)}
-@media(min-width:900px){.resenas-cab{grid-template-columns:1fr 1fr;align-items:end}.tarjetas{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;gap:20px}}
+.sobre{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:var(--borde-p)}
+.sobre img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:var(--verde-claro-2)}
+.sobre p{display:grid;font-size:14px;line-height:1.35}
+.sobre b{color:var(--verde-t);font-weight:700;font-size:15px}
+/* muro de reseñas que corre (lo arma app.js) */
+.resenas-cab,.muro,.resenas-pie{max-width:1040px;margin-left:auto;margin-right:auto}
+.muro{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;height:clamp(560px,80vh,780px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.muro-col{overflow:hidden;min-width:0}
+.muro .pista{display:block;overflow:visible;padding:0;animation:muro-sube var(--dur,60s) linear infinite}
+.muro .al-reves .pista{animation-direction:reverse}
+.muro-col:hover .pista{animation-play-state:paused}
+.muro .pista li{margin-bottom:16px;padding:22px 22px 18px}
+.muro .tarjetas blockquote{font-size:clamp(17px,1.25vw,19px)}
+.muro .quien{margin:12px 0 14px;font-size:13px}
+.muro .sobre{padding-top:14px;gap:12px}
+.muro .sobre img{width:44px;height:44px}
+.muro .sobre p{font-size:13px}
+.muro .sobre b{font-size:14px}
+@keyframes muro-sube{to{transform:translateY(-50%)}}
+.resenas-pie{display:grid;justify-items:center;gap:12px;margin-top:clamp(1.75rem,3.5vw,2.5rem);padding-top:clamp(1.75rem,3.5vw,2.25rem);border-top:1px solid rgba(254,254,254,.16);text-align:center}
+.nota{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:0;font-size:15px}
+.nota b{font:400 clamp(2.6rem,5vw,3.4rem)/1 var(--titulos);letter-spacing:-.03em;color:var(--blanco)}
+.nota-est{color:var(--blanco);letter-spacing:.18em;font-size:15px}
+.otras{margin:0 0 6px;font-size:14px;opacity:.75}
+.otras .fecha{opacity:1}
+@media(min-width:900px){.tarjetas{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;gap:20px}}
 
 /* ===================== CINTA QUE CORRE ===================== */
 
