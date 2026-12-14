@@ -1,7 +1,7 @@
 /* La Cantina de Bruno — v3, siguiendo el estilo "Gourmet" (Pastarina). Primero celular.
    Estética: fondos claros (blanco, verde claro y rosado), títulos en serif suave, bordes punteados,
    platos vistos desde arriba y botones redondeados. Se conservan los colores de Italia del logo
-   y, sin cambios, la portada y "Pasaron por Bruno". */
+   y, sin cambios, la portada y "Pasaron por acá". */
 :root{
 /* colores del logo + los claros del ejemplo */
 --verde:#027526;--verde-t:#015A1D;--verde-claro:#D1E0CC;--verde-claro-2:#E9F1E6;
@@ -71,6 +71,12 @@ h3{font-size:clamp(22px,2vw,28px)}
 .barra>*{pointer-events:auto}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--verde-t)}
 .barra .marca{margin-right:auto;background:var(--blanco);border-radius:999px;padding:5px 18px 5px 5px;box-shadow:0 6px 24px rgba(26,25,21,.12)}
+/* encabezado: solo el logo; al pasar el mouse (o con el teclado) la píldora se despliega y aparece el nombre */
+.barra .marca{gap:0;padding-right:5px;transition:padding .45s var(--ease),gap .45s var(--ease)}
+.barra .marca span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-6px);transition:max-width .45s var(--ease),opacity .25s ease,transform .45s var(--ease)}
+.barra .marca:is(:hover,:focus-visible){gap:10px;padding-right:18px}
+.barra .marca:is(:hover,:focus-visible) span{max-width:260px;opacity:1;transform:none;transition-delay:0s,.1s,0s}
+@media(prefers-reduced-motion:reduce){.barra .marca,.barra .marca span{transition:none}}
 .marca img{width:40px;height:40px}
 .marca span{font:500 19px/1 var(--titulos);letter-spacing:-.02em}
 .reservar-top{display:none;--hv-bg:var(--rojo);--hv-tx:var(--blanco);box-shadow:0 6px 24px rgba(26,25,21,.12)}
@@ -91,7 +97,8 @@ h3{font-size:clamp(22px,2vw,28px)}
 .hero .texto{position:relative;z-index:2;width:min(1000px,92vw);padding:0 0 7rem}
 .hero .script{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--oro)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.12;letter-spacing:.005em;margin:.4rem 0 1rem;text-shadow:0 2px 30px rgba(0,0,0,.55);color:var(--blanco)}
-.hero h1 span{display:block;text-wrap:balance}
+.hero h1{white-space:nowrap;font-size:clamp(2.1rem,8.4vw,6.4rem);line-height:1.05;margin:.35rem 0 .7rem}
+.hero .bajada{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.2rem,2.5vw,2rem);line-height:1.25;color:var(--blanco-2);text-shadow:0 2px 20px rgba(0,0,0,.6);text-wrap:balance;margin-bottom:2.2rem}
 .hero :focus-visible{outline-color:var(--oro)}
 .hero .meta{color:var(--blanco-2);font-size:.95rem;letter-spacing:.04em;margin-bottom:2.2rem}
 .hero .script::after{content:"";display:block;width:72px;height:4px;margin:.9rem auto .2rem;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--blanco) 0 66.6%,var(--rojo) 0);border-radius:2px}
@@ -131,7 +138,23 @@ h3{font-size:clamp(22px,2vw,28px)}
 .platos-casa .desc{color:var(--negro-2);font-size:.92rem;max-width:17rem;margin:0 auto}
 .platos-casa .espera{opacity:0;transform:translateY(75px);transition:opacity .5s cubic-bezier(0,0,.3,1) var(--d,0s),transform .5s cubic-bezier(0,0,.3,1) var(--d,0s)}
 .platos-casa .espera.visto{opacity:1;transform:none}
-@media (min-width:760px){.platos-casa ul{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);gap:1.6rem;overflow:visible;padding:0}}
+/* carrusel de platos: se desliza con el dedo, la rueda o las flechas (4 a la vista en compu) */
+.platos-casa .fila{position:relative;container-type:inline-size}
+.platos-casa ul{padding-block:1.5rem 1rem;scroll-padding-inline:11%}
+@media (min-width:760px){.platos-casa ul{grid-auto-columns:calc((100% - 2 * 1.6rem) / 3);gap:1.6rem;padding-inline:0;scroll-padding-inline:0}.platos-casa li{scroll-snap-align:start}}
+@media (min-width:1100px){.platos-casa ul{grid-auto-columns:calc((100% - 3 * 1.6rem) / 4)}}
+.fila-flecha{position:absolute;z-index:3;top:calc(1.5rem + 39cqw - 24px);width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--verde-t);box-shadow:0 8px 24px rgba(1,90,29,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;transition:opacity .3s,transform .3s var(--ease),background-color .25s,color .25s}
+.fila-flecha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fila-flecha.antes{left:4px}
+.fila-flecha.despues{right:4px}
+.fila-flecha:hover{background:var(--verde-t);color:var(--blanco)}
+.fila-flecha:active{transform:scale(.92)}
+.fila-flecha:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.fila-flecha[disabled]{opacity:0;pointer-events:none}
+@media (min-width:760px){.fila-flecha{top:calc(1.5rem + (100cqw - 3.2rem) / 6 - 24px)}}
+@media (min-width:1100px){.fila-flecha{top:calc(1.5rem + (100cqw - 4.8rem) / 8 - 24px)}}
+@media (min-width:760px){.fila-flecha.antes{left:-8px}.fila-flecha.despues{right:-8px}}
+@media (min-width:1400px){.fila-flecha.antes{left:-64px}.fila-flecha.despues{right:-64px}}
 /* botón del ojo */
 .ojo-btn{position:absolute;left:auto;top:auto;right:6%;bottom:6%;width:50px;height:50px;margin:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.94);color:var(--verde);box-shadow:0 8px 24px rgba(1,90,29,.2);backdrop-filter:blur(6px);opacity:1;transition:opacity .3s,background-color .25s,color .25s}
 .ojo-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
@@ -257,7 +280,7 @@ body.sin-scroll{overflow:hidden}
 /* ===================== FATTO IN CASA: mesa con platos ===================== */
 .fatto{position:relative;overflow:hidden;background:var(--pared-1) radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.45),transparent 60%);min-height:clamp(620px,62vw,900px);display:grid;align-items:center;padding:clamp(2rem,5vw,4rem) clamp(16px,6vw,96px)}
 .fatto-mesa{position:absolute;inset:0}
-.fm{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,20,.3))}
+.fm{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,20,.3));translate:0 var(--py,0px);rotate:var(--pr,0deg);will-change:translate}
 .fm.a{width:clamp(360px,44vw,680px);left:38%;top:50%;transform:translateY(-50%) rotate(-8deg)}
 .fm.b{width:clamp(220px,24vw,380px);right:1%;top:-3%;transform:rotate(14deg)}
 .fm.c{width:clamp(200px,22vw,340px);left:0;top:-5%;transform:rotate(-12deg)}
@@ -299,24 +322,24 @@ body.sin-scroll{overflow:hidden}
 .nota b{color:var(--rojo-2)}
 @media(min-width:900px){.dest-grid{grid-template-columns:1.05fr 1fr;gap:80px}}
 
-/* ===================== PASARON POR BRUNO (propia, sin cambios) =====================
+/* ===================== PASARON POR ACÁ (propia, sin cambios) =====================
    Cuadros con marco dorado colgados en la pared; se balancean al aparecer y al pasar el mouse. */
-.visitas{margin-top:clamp(4.5rem,9vw,8rem)}
+.visitas{margin-top:0}
 .visitas h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;text-transform:none;letter-spacing:0;margin:0}
 .visitas .lead{font-size:1.15rem;color:var(--negro-2);max-width:36rem;margin-top:1rem}
 .visitas figure{margin:0}
-.visitas{--zocalo:clamp(120px,15vw,230px);background:
+.visitas{--zocalo:clamp(90px,10vw,160px);background:
       url(fotos/pared-moldura.webp) top center/auto clamp(24px,2.8vw,42px) repeat-x,
       url(fotos/pared-boiserie.webp) bottom center/auto var(--zocalo) repeat-x,
       linear-gradient(to bottom,rgba(40,24,10,.18),transparent 18%,transparent 82%,rgba(40,24,10,.22)),
       linear-gradient(rgba(243,238,228,.72),rgba(243,238,228,.72)),
       url(fotos/pared-revoque.webp) center/cover no-repeat,
-      var(--pared-1);color:var(--tinta);padding-top:calc(clamp(4.5rem,9vw,7.5rem) + 20px);padding-bottom:calc(var(--zocalo) + 3rem)}
+      var(--pared-1);color:var(--tinta);padding-top:calc(clamp(2.75rem,5vw,4.25rem) + 20px);padding-bottom:calc(var(--zocalo) + 1.75rem)}
 .visitas .wrap>h2,.visitas .wrap>.lead{text-align:center;margin-inline:auto}
 .visitas .lead{text-wrap:pretty;max-width:34rem}
 .visitas .wrap>h2{color:var(--verde);mix-blend-mode:multiply;letter-spacing:.01em;text-shadow:.04em .05em 0 rgba(150,110,40,.45);opacity:.94}
 .visitas .wrap>.lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.4rem);color:#2e2b25}
-.pared-cuadros{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:center;margin-top:3.5rem}
+.pared-cuadros{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:center;margin-top:2.25rem}
 .cuadro-pared{position:relative;margin:0;--borde:clamp(20px,3.4vw,50px);min-width:0}
 .marco-pared{transform-origin:50% 0;cursor:pointer}
 .cuadro-pared.mece .marco-pared{animation:mecer 2.6s cubic-bezier(.37,0,.63,1) var(--demora,0s) both}
@@ -481,8 +504,9 @@ footer .marca span{display:grid;font:600 24px/1 var(--serif);text-transform:uppe
 footer .marca small{font:600 12px/1.6 var(--pie-texto);letter-spacing:.12em;margin-top:3px}
 footer .pill{gap:14px;padding:10px 24px;font:600 16px var(--pie-texto)}
 footer .pill.crema{background:var(--blanco);color:var(--negro);--hv-bg:var(--negro);--hv-tx:var(--blanco)}
-.firma{max-width:1280px;margin:56px auto 0;padding-top:20px;border-top:1px solid rgba(254,254,254,.15);font-size:14px;opacity:.8}
+.firma{display:flex;align-items:center;gap:7px;white-space:nowrap;max-width:1280px;margin:56px auto 0;padding-top:20px;border-top:1px solid rgba(254,254,254,.15);font-size:14px;line-height:1;opacity:.8}
 .firma a{display:inline-flex;align-items:center;gap:6px;font-family:Inter,var(--pie-texto);font-weight:600;text-decoration:none}
+.firma img{display:block;flex:none}
 @media(min-width:700px){.pie{grid-template-columns:1.3fr 1fr 1fr 1fr}}
 
 

@@ -68,6 +68,28 @@ if (listaResenas && !calm) {
   addEventListener('resize', medir);
 }
 
+// fatto in casa: los platos se desplazan a distinta velocidad al hacer scroll (paralaje).
+// Cada plato tiene su data-vel: positivo baja más rápido que la página, negativo sube.
+const mesa = $('.fatto');
+if (mesa && !calm) {
+  const fms = [...mesa.querySelectorAll('.fm[data-vel]')];
+  let visible = false, pedido = false;
+  const mover = () => {
+    pedido = false;
+    const r = mesa.getBoundingClientRect();
+    const d = (r.top + r.height / 2) - innerHeight / 2; // distancia del centro de la sección al centro de la pantalla
+    fms.forEach(f => {
+      const v = +f.dataset.vel;
+      f.style.setProperty('--py', (d * v).toFixed(1) + 'px');
+      f.style.setProperty('--pr', (d * v * 0.02).toFixed(2) + 'deg');
+    });
+  };
+  const pedir = () => { if (visible && !pedido) { pedido = true; requestAnimationFrame(mover); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pedir(); }, { rootMargin: '20% 0px' }).observe(mesa);
+  lenis ? lenis.on('scroll', pedir) : addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+}
+
 // los bloques aparecen al entrar en pantalla
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
@@ -309,6 +331,31 @@ const cascada = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 platos.forEach((li, i) => { li.classList.add('espera'); li.style.setProperty('--d', i * .12 + 's'); cascada.observe(li); });
 
+// carrusel de platos: las flechas avanzan de a un plato y se esconden en los extremos
+(() => {
+  const fila = $('.platos-casa .fila'), ul = fila?.querySelector('ul');
+  if (!ul) return;
+  const antes = fila.querySelector('.fila-flecha.antes'), despues = fila.querySelector('.fila-flecha.despues');
+  const paso = () => ul.querySelector('li').offsetWidth + parseFloat(getComputedStyle(ul).columnGap || 0);
+  const ver = () => {
+    antes.disabled = ul.scrollLeft < 4;
+    despues.disabled = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 4;
+  };
+  // si se toca varias veces seguidas, cada toque suma un plato más al destino
+  let destino = null, quieto;
+  const ir = dir => {
+    const p = paso(), max = ul.scrollWidth - ul.clientWidth;
+    const base = destino ?? Math.round(ul.scrollLeft / p) * p;
+    destino = Math.max(0, Math.min(max, base + dir * p));
+    ul.scrollTo({ left: destino, behavior: calm ? 'auto' : 'smooth' });
+  };
+  antes.addEventListener('click', () => ir(-1));
+  despues.addEventListener('click', () => ir(1));
+  ul.addEventListener('scroll', () => { ver(); clearTimeout(quieto); quieto = setTimeout(() => { destino = null; }, 150); }, { passive: true });
+  addEventListener('resize', ver);
+  ver();
+})();
+
 // ficha de cada plato. Solo datos que ya están en la web; completar con lo que confirme la cantina.
 const PRECIO = 'Consultá el valor vigente al reservar.';
 const REF = p => `${p}, precio de referencia de la carta.`;
@@ -317,7 +364,11 @@ const FICHAS = {
   'lasana': { cat: 'Pastas', nombre: 'Lasaña con tuco', bajada: 'Una de las que nos hicieron conocidos.', datos: [['Lleva', 'Jamón, queso, huevo, carne y verdura.'], ['Salsa', 'Tuco.'], ['La pasta', CASERA], ['Precio', REF('$22.500')]] },
   'tallarines-bolognesa': { cat: 'Pastas', nombre: 'Tallarines bolognesa', bajada: 'Tallarines al huevo, hechos en casa.', datos: [['La pasta', 'Al huevo. ' + CASERA], ['Salsa', 'Bolognesa.'], ['Otras salsas', 'Hay 22 para elegir.'], ['Precio', REF('$20.000')]] },
   'sorrentinos': { cat: 'Pastas', nombre: 'Sorrentinos', bajada: 'Rellenos de jamón y queso.', datos: [['Relleno', 'Jamón y queso.'], ['Salsa', 'La que elijas: hay 22.'], ['La pasta', CASERA], ['Precio', PRECIO]] },
-  'lomo-champignon': { cat: 'Carnes', nombre: 'Lomo al champignon', bajada: 'Bruno no es solo pasta.', datos: [['Lleva', 'Lomo con salsa y papas.'], ['Categoría', 'Carnes.'], ['Precio', REF('$29.000')]] }
+  'lomo-champignon': { cat: 'Carnes', nombre: 'Lomo al champignon', bajada: 'Bruno no es solo pasta.', datos: [['Lleva', 'Lomo con salsa y papas.'], ['Categoría', 'Carnes.'], ['Precio', REF('$29.000')]] },
+  // CONFIRMAR con la cantina el nombre de estos tres platos (las fotos no traían nombre)
+  'filetto': { cat: 'Pastas', nombre: 'Tallarines al filetto', bajada: 'Tallarines al huevo con salsa filetto.', datos: [['La pasta', 'Al huevo. ' + CASERA], ['Salsa', 'Filetto.'], ['Otras salsas', 'Hay 22 para elegir.'], ['Precio', PRECIO]] },
+  'guiso': { cat: 'Cerdo y varios', nombre: 'Costeleta a la riojana', bajada: 'Con morrones y papas.', datos: [['Lleva', 'Costeleta con morrones, papas y salsa.'], ['Categoría', 'Cerdo y varios.'], ['Precio', REF('$29.000')]] },
+  'cazuela': { cat: 'Pescados', nombre: 'Cazuela de mariscos', bajada: 'Bruno también es mar.', datos: [['Lleva', 'Langostinos, papas y tomate.'], ['Categoría', 'Pescados.'], ['Precio', PRECIO]] }
 };
 const ficha = document.getElementById('ficha');
 let origen = null;

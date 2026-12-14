@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=26">
+<link rel="stylesheet" href="estilo.css?v=34">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -45,8 +45,8 @@
     <canvas aria-hidden="true"></canvas>
     <div class="texto">
       <p class="script" lang="it" style="--i:0">Benvenuti</p>
-      <h1 style="--i:1"><span>Pastas caseras,</span><span>la mesa italiana de siempre</span></h1>
-      <p class="meta" style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4,5 en Google · Montevideo 2798, Rosario</p>
+      <h1 style="--i:1">La Cantina de Bruno</h1>
+      <p class="bajada" style="--i:2">Pastas caseras, la mesa italiana de siempre</p>
       <div class="acciones" style="--i:3">
         <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
         <a class="btn btn-linea" href="#carta">Ver la carta</a>
@@ -59,11 +59,16 @@
   <h2 class="sr" id="platos-titulo">Platos de la casa</h2>
   <div class="corre marquesina" aria-hidden="true"><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span></div>
   <div class="fila">
+    <button class="fila-flecha antes" type="button" aria-label="Ver platos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
+    <button class="fila-flecha despues" type="button" aria-label="Ver más platos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
     <ul>
       <li><button class="plato-png" type="button" data-plato="lasana" aria-haspopup="dialog" aria-label="Ver detalles: Lasaña con tuco"><img src="fotos/platos/lasana.webp" alt="Lasaña con salsa bolognesa vista desde arriba, en fuente blanca" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lasaña con tuco</h3><p class="desc">Jamón, queso, huevo, carne y verdura.</p></li>
       <li><button class="plato-png" type="button" data-plato="tallarines-bolognesa" aria-haspopup="dialog" aria-label="Ver detalles: Tallarines bolognesa"><img src="fotos/platos/tallarines-bolognesa.webp" alt="Tallarines con salsa bolognesa, albóndiga, queso rallado y albahaca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Tallarines bolognesa</h3><p class="desc">Al huevo, hechos en casa.</p></li>
       <li><button class="plato-png" type="button" data-plato="sorrentinos" aria-haspopup="dialog" aria-label="Ver detalles: Sorrentinos"><img src="fotos/platos/sorrentinos.webp" alt="Sorrentinos con salsa bolognesa y crema en fuente blanca, vistos desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Sorrentinos</h3><p class="desc">Rellenos de jamón y queso.</p></li>
       <li><button class="plato-png" type="button" data-plato="lomo-champignon" aria-haspopup="dialog" aria-label="Ver detalles: Lomo al champignon"><img src="fotos/platos/lomo-champignon.webp" alt="Lomo con salsa y papas en plato blanco, visto desde arriba" width="640" height="640" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Lomo al champignon</h3><p class="desc">Lomo con salsa y papas.</p></li>
+      <li><button class="plato-png" type="button" data-plato="filetto" aria-haspopup="dialog" aria-label="Ver detalles: Tallarines al filetto"><img src="fotos/platos/filetto.webp" alt="Tallarines con salsa filetto de tomate y albahaca, vistos desde arriba" width="560" height="558" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Tallarines al filetto</h3><p class="desc">Al huevo, con salsa filetto.</p></li>
+      <li><button class="plato-png" type="button" data-plato="guiso" aria-haspopup="dialog" aria-label="Ver detalles: Costeleta a la riojana"><img src="fotos/platos/guiso.webp" alt="Costeleta con morrones, papas y salsa, en plato blanco visto desde arriba" width="560" height="529" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Costeleta a la riojana</h3><p class="desc">Con morrones y papas.</p></li>
+      <li><button class="plato-png" type="button" data-plato="cazuela" aria-haspopup="dialog" aria-label="Ver detalles: Cazuela de mariscos"><img src="fotos/platos/cazuela.webp" alt="Cazuela de barro con mariscos, papas y tomate, vista desde arriba" width="560" height="525" loading="lazy" decoding="async"><span class="ojo-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><g><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span></button><h3>Cazuela de mariscos</h3><p class="desc">Langostinos, papas y tomate.</p></li>
     </ul>
   </div>
 </section>
@@ -86,7 +91,7 @@
     <div class="carta-cab sube">
       <svg class="escudo" viewBox="0 0 300 100" role="img" aria-label="Restaurante Bruno">
         <g class="cinta"><path d="M40 47L12 44l11 10-11 10 28-3z"/><path d="M118 40c-23-6-48 12-78 6v15c30 6 55-12 78-6z"/><path d="M260 47l28-3-11 10 11 10-28-3z"/><path d="M182 40c23-6 48 12 78 6v15c-30 6-55-12-78-6z"/></g>
-        <path id="cinta-i" d="M116 48c-23-6-46 12-74 6" fill="none"/><path id="cinta-d" d="M184 48c23-6 46 12 74 6" fill="none"/>
+        <path id="cinta-i" d="M42 54C70 60 93 42 116 48" fill="none"/><path id="cinta-d" d="M184 48c23-6 46 12 74 6" fill="none"/>
         <text class="cinta-txt"><textPath href="#cinta-i" startOffset="50%" text-anchor="middle">Restaurante</textPath></text>
         <text class="cinta-txt"><textPath href="#cinta-d" startOffset="50%" text-anchor="middle">Bruno</textPath></text>
         <g class="marco-e"><ellipse cx="150" cy="54" rx="34" ry="41"/><ellipse cx="150" cy="54" rx="28" ry="35"/><path d="M132 16c6-8 12-10 18-10s12 2 18 10M141 9c-3-5 1-8 4-6M159 9c3-5-1-8-4-6"/><circle cx="150" cy="5" r="3"/></g>
@@ -174,11 +179,11 @@
 <!-- FATTO IN CASA: mesa vista desde arriba con platos y una tarjeta translúcida -->
 <section class="fatto" id="fatto">
   <div class="fatto-mesa" aria-hidden="true">
-    <img class="fm a" src="fotos/platos/lasana-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
-    <img class="fm b" src="fotos/platos/cazuela-grande.webp" width="1100" height="1031" alt="" loading="lazy" decoding="async">
-    <img class="fm c" src="fotos/platos/filetto-grande.webp" width="1100" height="1095" alt="" loading="lazy" decoding="async">
-    <img class="fm d" src="fotos/platos/guiso-grande.webp" width="1100" height="1038" alt="" loading="lazy" decoding="async">
-    <img class="fm e" src="fotos/platos/lomo-champignon-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+    <img class="fm a" data-vel="-.06" src="fotos/platos/tallarines-bolognesa-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+    <img class="fm b" data-vel=".22" src="fotos/platos/cazuela-grande.webp" width="1100" height="1031" alt="" loading="lazy" decoding="async">
+    <img class="fm c" data-vel="-.18" src="fotos/platos/filetto-grande.webp" width="1100" height="1095" alt="" loading="lazy" decoding="async">
+    <img class="fm d" data-vel=".16" src="fotos/platos/guiso-grande.webp" width="1100" height="1038" alt="" loading="lazy" decoding="async">
+    <img class="fm e" data-vel="-.14" src="fotos/platos/lomo-champignon-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
   </div>
   <div class="fatto-tarjeta sube">
     <h2>Fatto in casa</h2>
@@ -188,7 +193,7 @@
   </div>
 </section>
 
-<!-- NOSOTROS: foto del equipo y la frase, sin adornos -->
+<!-- NOSOTROS (sacada por ahora, a pedido; para volver a mostrarla, borrar estas dos líneas de comentario)
 <section class="historia" id="nosotros">
   <div class="historia-caja">
     <figure class="historia-foto sube"><img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy" decoding="async"><figcaption>El equipo de la cocina</figcaption></figure>
@@ -198,11 +203,12 @@
     </div>
   </div>
 </section>
+FIN NOSOTROS -->
 
-<!-- PASARON POR BRUNO (propia, no cambia): cuadros colgados en la pared -->
+<!-- PASARON POR ACÁ (propia, no cambia): cuadros colgados en la pared -->
 <section class="visitas" id="famosos">
     <div class="wrap">
-      <h2>Pasaron por Bruno</h2>
+      <h2>Pasaron por acá</h2>
       <p class="lead">Cuando alguien muy querido elige nuestra mesa, lo contamos con orgullo.</p>
       <div class="pared-cuadros">
         <figure class="cuadro-pared">
@@ -226,10 +232,7 @@
   </section>
 
 <!-- RESEÑAS: fragmentos de reseñas reales de Google (5 estrellas), tomadas el 11/12 y el 14/12/2026 -->
-<section class="resenas" id="resenas">
-  <div class="resenas-cab sube">
-    <h2>Dice la gente</h2>
-  </div>
+<section class="resenas" id="resenas" aria-label="Reseñas de Google">
   <ul class="tarjetas">
     <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Mi lugar favorito para comer pastas. (…) Además de que son platos abundantes.”</blockquote><p class="quien">Malena A. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lasana.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Pastas de la casa</b><span>Amasadas acá</span></p></div></li>
     <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La lasagna es de otro mundo, las mejores pastas de Rosario!”</blockquote><p class="quien">Juan Cruz D. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/lasana-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Lasaña con tuco</b><span>$22.500</span></p></div></li>
@@ -310,10 +313,10 @@
     <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p><p>Pastas amasadas acá todos los días. Y el 29, ñoquis.</p></div>
     <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a></div>
   </div>
-  <p class="firma">Web por <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
+  <p class="firma"><span>Web by</span> <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
 </footer>
 <nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
