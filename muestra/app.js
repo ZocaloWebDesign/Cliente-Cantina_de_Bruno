@@ -269,3 +269,51 @@ cuadros.forEach(c => {
   ojo.observe(c);
   c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { c.style.setProperty('--demora', '0s'); mecer(c); } });
 });
+
+// portada 3D: cada parte de la foto se desplaza según su profundidad (mouse, scroll o vaivén suave en celular)
+(() => {
+  const hero = document.querySelector('.hero'), img = hero.querySelector('img'), cv = hero.querySelector('canvas');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const gl = cv.getContext('webgl', { alpha: false, antialias: false });
+  if (!gl) return;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D foto,prof;uniform vec2 esc,mov;
+    void main(){vec2 uv=(v-.5)*esc*.965+.5;float d=texture2D(prof,uv).r;
+    for(int i=0;i<3;i++){d=texture2D(prof,uv+mov*(d-.38)).r;}
+    gl_FragColor=texture2D(foto,clamp(uv+mov*(d-.38),0.,1.));}`));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const uEsc = gl.getUniformLocation(pr, 'esc'), uMov = gl.getUniformLocation(pr, 'mov');
+  const tex = (unidad, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unidad); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); };
+  const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+  const fino = matchMedia('(pointer:fine)').matches;
+  let ancho = 1, alto = 1, ia = 16 / 9, meta = [0, 0], act = [0, 0], visible = true, corriendo = false;
+  const medir = () => { const dpr = Math.min(devicePixelRatio || 1, 2); ancho = cv.width = Math.round(cv.clientWidth * dpr); alto = cv.height = Math.round(cv.clientHeight * dpr);
+    gl.viewport(0, 0, ancho, alto); const ca = ancho / alto; gl.uniform2f(uEsc, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1); };
+  if (fino) addEventListener('pointermove', e => { meta = [(e.clientX / innerWidth - .5) * 2, (e.clientY / innerHeight - .5) * 2]; }, { passive: true });
+  const cuadro = t => {
+    if (!visible) { corriendo = false; return; }
+    const sc = Math.min(scrollY / innerHeight, 1);
+    const m = fino ? meta : [Math.sin(t / 2300) * .7, Math.cos(t / 3100) * .5];
+    act[0] += (m[0] - act[0]) * .06; act[1] += (m[1] - act[1]) * .06;
+    gl.uniform2f(uMov, -act[0] * .022, -act[1] * .022 + sc * .03);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(cuadro);
+  };
+  const arrancar = () => { if (!corriendo && visible) { corriendo = true; requestAnimationFrame(cuadro); } };
+  Promise.all([cargar(img.currentSrc || img.src), cargar('fotos/portada-prof.jpg')]).then(([f, p]) => {
+    ia = f.naturalWidth / f.naturalHeight;
+    const uf = gl.getUniformLocation(pr, 'foto'), up = gl.getUniformLocation(pr, 'prof');
+    tex(0, f); gl.uniform1i(uf, 0); tex(1, p); gl.uniform1i(up, 1);
+    medir(); addEventListener('resize', medir);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; arrancar(); }).observe(hero);
+    hero.classList.add('con-3d'); arrancar();
+  }).catch(() => {});
+})();
