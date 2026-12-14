@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=22">
+<link rel="stylesheet" href="estilo.css?v=24">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -84,6 +84,14 @@
 <section class="carta" id="carta">
   <div class="caja">
     <div class="carta-cab sube">
+      <svg class="escudo" viewBox="0 0 300 100" role="img" aria-label="Restaurante Bruno">
+        <g class="cinta"><path d="M40 47L12 44l11 10-11 10 28-3z"/><path d="M118 40c-23-6-48 12-78 6v15c30 6 55-12 78-6z"/><path d="M260 47l28-3-11 10 11 10-28-3z"/><path d="M182 40c23-6 48 12 78 6v15c-30 6-55-12-78-6z"/></g>
+        <path id="cinta-i" d="M116 48c-23-6-46 12-74 6" fill="none"/><path id="cinta-d" d="M184 48c23-6 46 12 74 6" fill="none"/>
+        <text class="cinta-txt"><textPath href="#cinta-i" startOffset="50%" text-anchor="middle">Restaurante</textPath></text>
+        <text class="cinta-txt"><textPath href="#cinta-d" startOffset="50%" text-anchor="middle">Bruno</textPath></text>
+        <g class="marco-e"><ellipse cx="150" cy="54" rx="34" ry="41"/><ellipse cx="150" cy="54" rx="28" ry="35"/><path d="M132 16c6-8 12-10 18-10s12 2 18 10M141 9c-3-5 1-8 4-6M159 9c3-5-1-8-4-6"/><circle cx="150" cy="5" r="3"/></g>
+        <text class="b" x="150" y="68" text-anchor="middle">B</text>
+      </svg>
       <h2>La carta</h2>
       <p>Bruno no es solo pasta. Elegí una categoría.</p>
     </div>
@@ -180,33 +188,6 @@
   </div>
 </section>
 
-<!-- DESTACADO: un plato grande y la salsa a elección -->
-<section class="destacado" aria-labelledby="dest-titulo">
-  <h2 class="dest-arriba" lang="it">Buon appetito!</h2>
-  <div class="dest-grid">
-    <div class="dest-img"><span class="dest-circulo" aria-hidden="true"></span><img src="fotos/platos/tallarines-bolognesa-grande.webp" width="1200" height="1200" alt="Tallarines al huevo con salsa bolognesa, albóndiga y queso rallado, vistos desde arriba" loading="lazy" decoding="async"></div>
-    <div class="dest-txt sube">
-      <h3 id="dest-titulo">Tallarines al huevo</h3>
-      <p class="precio">Desde $17.500</p>
-      <p>Hechos en casa, con la salsa que elijas. Con tuco o con bolognesa, los de siempre.</p>
-      <fieldset class="salsas">
-        <legend>Elegí tu salsa</legend>
-        <div class="chips">
-          <label><input type="radio" name="salsa" value="tuco">Tuco</label>
-          <label><input type="radio" name="salsa" value="bolognesa" checked>Bolognesa</label>
-          <label><input type="radio" name="salsa" value="filetto">Filetto</label>
-          <label><input type="radio" name="salsa" value="pesto">Pesto</label>
-          <label><input type="radio" name="salsa" value="calígula">Calígula</label>
-          <label><input type="radio" name="salsa" value="4 formaggi">4 formaggi</label>
-        </div>
-        <p class="elegida" aria-live="polite">Tallarines con <b>bolognesa</b>. Y 16 salsas más en el salón.</p>
-      </fieldset>
-      <div class="botones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
-      <p class="nota"><b>Salsa “Bruno”:</b> champignones, funghetto y parisién, para compartir entre dos.</p>
-    </div>
-  </div>
-</section>
-
 <!-- NOSOTROS: caja rosada con medialuna roja, plato y foto ovalada -->
 <section class="historia" id="nosotros">
   <div class="historia-caja">
@@ -280,8 +261,11 @@
 
 <!-- RESERVAR -->
 <section class="reservar" id="reservar">
+  <div class="fachada">
+  <div class="cornisa" aria-hidden="true"></div>
   <div class="reservar-in">
-    <div class="form-caja sube">
+    <div class="vano sube"><span class="toldo" aria-hidden="true"></span><div class="ventana"><div class="reja" aria-hidden="true"></div>
+    <div class="form-caja">
       <h2>Reservá tu mesa</h2>
       <p class="form-aviso" id="form-aviso">Elegí el día y la hora, y confirmás la reserva con una llamada.</p>
       <form id="form" novalidate>
@@ -305,15 +289,19 @@
         <button class="btn btn-verde" type="submit">Ver cómo confirmar <i class="flecha" aria-hidden="true"></i></button>
       </form>
       <div id="listo" class="listo" tabindex="-1" hidden><h3>Tu reserva, lista para confirmar</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
-    </div>
-    <aside class="take sube">
+    </div></div></div>
+    <div class="vano vano-take sube"><span class="toldo" aria-hidden="true"></span><div class="ventana"><div class="reja" aria-hidden="true"></div>
+    <aside class="take">
       <img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
       <h3>Take away y delivery</h3>
       <p>Llamanos y llevate Bruno a tu casa. Los domingos al mediodía, pedidos desde las 11.</p>
       <a href="tel:+543414212396">0341 421-2396</a>
       <a href="tel:+543414476547">0341 447-6547</a>
-    </aside>
+    </aside></div></div>
   </div>
+  <div class="zocalo-f" aria-hidden="true"></div>
+  </div>
+  <div class="vereda" aria-hidden="true"></div>
 </section>
 </main>
 
@@ -330,6 +318,6 @@
 </footer>
 <nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

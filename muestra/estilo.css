@@ -559,27 +559,38 @@ html{scroll-behavior:auto}
 .carta{background:linear-gradient(rgba(240,237,230,.5),rgba(240,237,230,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
 footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(fotos/texturas/zocalo.webp) 0 0/380px,var(--negro)}
 
-/* ===================== CARTA: pizarra de la puerta =====================
-   Marco de madera (el parquet del salón) y pizarra verde con tiza. */
-.carta .caja{--piz:#0F3A22;--tiza:#F4F0E4;--tiza-2:rgba(244,240,228,.74);--tiza-roja:#FFB0A3;position:relative;border:clamp(14px,1.5vw,22px) solid transparent;border-radius:16px;
-  background:radial-gradient(ellipse 60% 45% at 28% 18%,rgba(255,255,255,.07),transparent 70%) padding-box,radial-gradient(ellipse 50% 40% at 78% 82%,rgba(255,255,255,.05),transparent 70%) padding-box,linear-gradient(var(--piz),var(--piz)) padding-box,
-  linear-gradient(rgba(70,35,12,.35),rgba(40,20,6,.45)) border-box,url(fotos/texturas/parquet.webp) 0 0/260px border-box;
-  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 10px 40px rgba(0,0,0,.45),0 30px 60px -30px rgba(50,35,15,.6),0 4px 0 rgba(0,0,0,.08);color:var(--tiza-2)}
-.carta .caja::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:url(fotos/texturas/revoque.webp) 0 0/300px;mix-blend-mode:soft-light;opacity:.18}
-.carta .caja>*{position:relative}
-.carta .carta-cab h2{color:var(--tiza);font-size:clamp(2.8rem,5vw,4.2rem);text-shadow:0 0 1px rgba(244,240,228,.6)}
-.carta .carta-cab h2::after{content:"";display:block;width:84px;height:4px;margin:.9rem auto 0;border-radius:2px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--tiza) 0 66.6%,var(--rojo) 0)}
-.carta .carta-cab p{color:var(--tiza-2)}
-.carta .tabs{background:var(--piz);border-radius:999px}
-.carta .tabs button{color:var(--tiza);border-color:rgba(244,240,228,.4)}
-.carta .tabs button:hover{background:rgba(244,240,228,.1)}
-.carta .tabs button[aria-pressed=true]{background:var(--tiza);border-color:var(--tiza);color:var(--piz)}
-.carta .tabs :focus-visible{outline-color:var(--tiza-roja)}
-.carta .cat h3{color:var(--tiza)}
-.carta .precios li{color:var(--tiza);border-bottom:1.5px dashed rgba(244,240,228,.16)}
-.carta .precios li::after{border-bottom-color:rgba(244,240,228,.3)}
-.carta .precios b{color:var(--tiza-roja)}
-.carta .aclara{color:var(--tiza-2)}
+/* ===================== CARTA: una carta de restaurante de verdad =====================
+   Papel crema, doble filete, el escudo de la carta de la casa y platos con línea de puntos. */
+.carta .caja{--papel-c:#FBF7EC;--tinta-c:#2A2620;position:relative;max-width:1180px;border:0;border-radius:6px;padding:clamp(2.6rem,5vw,4.5rem) clamp(26px,5.5vw,84px) clamp(2.4rem,4vw,3.6rem);
+  background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.7),transparent 60%),linear-gradient(90deg,transparent calc(50% - 26px),rgba(80,60,30,.07) 50%,transparent calc(50% + 26px)),var(--papel-c);
+  box-shadow:0 1px 0 #fff inset,0 2px 0 -1px #EFE8D6,0 4px 0 -2px #E4DCC6,0 6px 0 -3px #EFE8D6,0 40px 70px -40px rgba(50,35,15,.6);color:var(--tinta-c)}
+.carta .caja::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(1,90,29,.55);box-shadow:inset 0 0 0 4px var(--papel-c),inset 0 0 0 5px rgba(1,90,29,.35);border-radius:3px;pointer-events:none}
+.carta .caja::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;background:url(fotos/texturas/revoque.webp) 0 0/280px;mix-blend-mode:multiply;opacity:.06}
+@media(max-width:899px){.carta .caja{background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.7),transparent 60%),var(--papel-c)}.carta .caja::before{inset:9px}}
+.carta .caja>:not(.tabs){position:relative;z-index:1}
+.escudo{display:block;width:clamp(190px,22vw,250px);margin:0 auto 6px;overflow:visible}
+.escudo .cinta path{fill:#F3EBD6;stroke:var(--verde-t);stroke-width:1.6;stroke-linejoin:round}
+.escudo .cinta-txt{font:italic 600 15px var(--serif);fill:var(--verde-t);letter-spacing:.02em}
+.escudo .marco-e{fill:none;stroke:var(--verde-t);stroke-width:1.6;stroke-linecap:round}
+.escudo .marco-e ellipse:first-child{fill:var(--papel-c)}
+.escudo circle{fill:var(--rojo-2);stroke:none}
+.escudo .b{font:400 46px "Pinyon Script",cursive;fill:var(--rojo-2)}
+.carta .carta-cab{margin-bottom:1.4rem}
+.carta .carta-cab h2{font:italic 600 clamp(2.6rem,4.6vw,3.8rem)/1 var(--serif);letter-spacing:.01em;color:var(--verde-t)}
+.carta .carta-cab p{font:italic 500 1.15rem var(--serif);color:#6A6152;margin-top:.5rem}
+.carta .carta-cab p::before,.carta .carta-cab p::after{content:"~";margin:0 .6em;color:var(--rojo-2)}
+.carta .tabs{background:var(--papel-c);gap:2px;padding-block:10px;border-block:1px solid rgba(1,90,29,.25)}
+.carta .tabs button{border:0;border-radius:0;min-height:44px;padding:6px 14px;font:600 14px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#6A6152;background:none;position:relative}
+.carta .tabs button+button::before{content:"·";position:absolute;left:-4px;color:rgba(1,90,29,.4)}
+.carta .tabs button:hover{background:none;color:var(--verde-t)}
+.carta .tabs button[aria-pressed=true]{background:none;color:var(--rojo-2);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.carta .hoja{padding-top:34px}
+.carta .cat h3{font:italic 600 clamp(2.2rem,3.4vw,2.9rem)/1 var(--serif);color:var(--rojo-2);text-align:center;margin-bottom:24px}
+.carta .cat h3::after{content:"";display:block;width:64px;height:3px;margin:14px auto 0;background:linear-gradient(90deg,var(--verde) 0 33.3%,#E8E2D2 0 66.6%,var(--rojo) 0);border-radius:2px}
+.carta .precios li{font:600 clamp(1.15rem,1.5vw,1.3rem)/1.3 var(--serif);color:var(--tinta-c);border-bottom:0;padding:11px 0}
+.carta .precios li::after{border-bottom:2px dotted rgba(42,38,32,.35);transform:translateY(-5px)}
+.carta .precios b{font:700 1.15em var(--serif);color:var(--tinta-c);font-variant-numeric:lining-nums}
+.carta .aclara{font:italic 500 1rem var(--serif);color:#6A6152;margin-top:30px;padding-top:20px;border-top:1px solid rgba(1,90,29,.2)}
 
 /* ===================== NOSOTROS: la pared roja del salón con cuadros ===================== */
 .historia-caja{background:linear-gradient(rgba(120,8,0,.32),rgba(90,6,0,.42)),url(fotos/texturas/rojo.webp) 0 0/420px,var(--rojo-2);border:0;box-shadow:inset 0 -26px 0 rgba(0,0,0,.18),inset 0 0 80px rgba(40,0,0,.35);color:var(--blanco)}
@@ -595,13 +606,26 @@ footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(foto
 .historia-plato{border-radius:4px;aspect-ratio:1;object-fit:cover;width:clamp(130px,12vw,180px);border-width:10px;padding:8px;transform:rotate(-5deg)}
 @media(min-width:900px){.historia-caja{padding-inline:clamp(48px,7vw,120px)}.historia-plato{left:-2%;bottom:-150px}}
 
-/* ===================== RESERVAR: la entrada, bajo el toldo ===================== */
-.reservar{padding:clamp(3rem,6vw,5rem) 12px clamp(4rem,7vw,6rem);background:linear-gradient(rgba(240,237,230,.45),rgba(240,237,230,.45)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
-.reservar-in::before{content:"";grid-column:1/-1;height:clamp(56px,6vw,76px);margin:0 -10px 6px;background:url(fotos/texturas/tejas.webp) 0 0/240px,#2f3032;border-radius:10px 10px 0 0;filter:drop-shadow(0 12px 10px rgba(0,0,0,.35));-webkit-mask:radial-gradient(16px 12px at 50% 100%,transparent 98%,#000) 0 0/32px 100% repeat-x;mask:radial-gradient(16px 12px at 50% 100%,transparent 98%,#000) 0 0/32px 100% repeat-x}
-.form-caja{background:var(--blanco);box-shadow:0 30px 60px -36px rgba(50,40,20,.55);border-top:6px solid var(--verde)}
-.form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label{background:#F5F3EC}
-.take{background:linear-gradient(rgba(120,8,0,.3),rgba(90,6,0,.4)),url(fotos/texturas/rojo.webp) 0 0/360px,var(--rojo-2);color:var(--blanco);box-shadow:0 30px 60px -36px rgba(60,10,0,.6)}
+/* ===================== RESERVAR: el frente del local =====================
+   Cornisa iluminada, pared blanca con buñas, toldos de tejas sobre ventanas con reja,
+   el salón rojo adentro, zócalo negro y vereda de baldosas. Reservás "en la ventana". */
+.reservar{padding:0;background:none}
+.fachada{position:relative;padding:0 12px;background:linear-gradient(rgba(250,248,242,.35),rgba(250,248,242,.35)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
+.cornisa{height:clamp(40px,4vw,56px);margin:0 -12px clamp(36px,5vw,64px);background:linear-gradient(#FBF8F1,#E7E1D3 70%,#D3CBB9);border-top:10px solid #D8D0BF;box-shadow:0 2px 0 #C4BBA7,0 18px 30px -10px rgba(255,186,90,.6)}
+.reservar-in{max-width:1180px;gap:clamp(28px,4vw,56px);align-items:start}
+.vano{position:relative;display:flex;flex-direction:column}
+.toldo{position:relative;z-index:2;display:block;height:clamp(64px,6.5vw,90px);margin:0 clamp(-26px,-2vw,-14px) -6px;background:url(fotos/texturas/tejas.webp) 0 0/230px,#2f3032;border-radius:8px 8px 0 0;filter:drop-shadow(0 12px 8px rgba(0,0,0,.4));-webkit-mask:radial-gradient(15px 11px at 50% 100%,transparent 98%,#000) 0 0/30px 100% repeat-x;mask:radial-gradient(15px 11px at 50% 100%,transparent 98%,#000) 0 0/30px 100% repeat-x}
+.ventana{position:relative;flex:1;display:flex;flex-direction:column;background:#1C1A17;padding:10px;box-shadow:inset 0 0 0 3px #2E2B26,0 24px 40px -24px rgba(0,0,0,.6)}
+.reja{height:clamp(84px,9vw,120px);border-bottom:8px solid #1C1A17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='100' viewBox='0 0 60 100' fill='none' stroke='%23141311' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M0 0V100M60 0V100M0 4H60M0 96H60'/%3E%3Cpath d='M30 96V62c0-14-22-14-22 0 0 8 10 8 10 2M30 62c0-14 22-14 22 0 0 8-10 8-10 2'/%3E%3Cpath d='M30 62V40C30 22 8 24 8 10M30 40C30 22 52 24 52 10'/%3E%3C/svg%3E") center/auto 100% repeat-x,radial-gradient(ellipse at 50% 30%,rgba(255,196,120,.9),transparent 55%),linear-gradient(#B41E12,#7E0F07)}
+.vano::after{content:"";height:18px;margin:0 -16px;background:linear-gradient(#FBF9F4,#E2DCCE);box-shadow:0 8px 12px -6px rgba(0,0,0,.35)}
+.form-caja{flex:1;border-radius:0;border-top:0;background:#FBF7EC;box-shadow:none}
+.take{flex:1;border-radius:0}
+.zocalo-f{height:clamp(90px,10vw,140px);margin:clamp(36px,5vw,64px) -12px 0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.05) 30%),url(fotos/texturas/zocalo.webp) 0 0/300px,#222;border-top:12px solid #2A2824}
+.vereda{height:clamp(56px,7vw,96px);background:linear-gradient(rgba(0,0,0,.35),transparent 45%),conic-gradient(from 45deg,#22211E 25%,#EFECE4 0 50%,#22211E 0 75%,#EFECE4 0) 0 0/90px 90px}
+@media(min-width:900px){.reservar-in{grid-template-columns:1.5fr 1fr;align-items:stretch}}
+.take{background:linear-gradient(rgba(120,8,0,.3),rgba(90,6,0,.45)),url(fotos/texturas/rojo.webp) 0 0/360px,var(--rojo-2);color:var(--blanco)}
 .take h3{color:var(--blanco)}
-.take p{color:rgba(255,255,255,.88)}
+.take p{color:rgba(255,255,255,.9)}
 .take a{color:var(--blanco)}
 .take :focus-visible{outline-color:var(--blanco)}
+.form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label{background:var(--blanco)}

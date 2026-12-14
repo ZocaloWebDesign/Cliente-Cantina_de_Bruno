@@ -91,10 +91,6 @@ function pick(b, move) {
 tabs.forEach(b => b.onclick = () => pick(b, true));
 pick(tabs[0]);
 
-// destacado: la salsa elegida
-const elegida = $('.elegida b');
-document.querySelectorAll('.chips input').forEach(i => i.addEventListener('change', () => { elegida.textContent = i.value; }));
-
 // horarios en minutos, por día (0 = domingo). Más de 1440 = pasada la medianoche.
 const HOURS = { 0: [[720, 930], [1200, 1440]], 1: [] };
 for (let d = 2; d <= 6; d++) HOURS[d] = [[1200, 1470]];
