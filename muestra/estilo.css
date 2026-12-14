@@ -384,21 +384,21 @@ body.sin-scroll{overflow:hidden}
 .sobre img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:var(--verde-claro-2)}
 .sobre p{display:grid;font-size:14px;line-height:1.35}
 .sobre b{color:var(--verde-t);font-weight:700;font-size:15px}
-/* muro de reseñas que corre (lo arma app.js) */
-.resenas-cab,.muro,.resenas-pie{max-width:1040px;margin-left:auto;margin-right:auto}
-.muro{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;height:clamp(560px,80vh,780px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.muro-col{overflow:hidden;min-width:0}
-.muro .pista{display:block;overflow:visible;padding:0;animation:muro-sube var(--dur,60s) linear infinite}
-.muro .al-reves .pista{animation-direction:reverse}
-.muro-col:hover .pista{animation-play-state:paused}
-.muro .pista li{margin-bottom:16px;padding:22px 22px 18px}
+/* reseñas: dos carruseles en sentidos opuestos (lo arma app.js) */
+.resenas-cab,.resenas-pie{max-width:1040px;margin-left:auto;margin-right:auto}
+.muro{display:grid;gap:18px;margin-inline:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.muro-fila{overflow:hidden}
+.muro .pista{display:flex;width:max-content;gap:18px;overflow:visible;padding:4px 0 10px;animation:muro-izq var(--dur,60s) linear infinite}
+.muro .pista>li{flex:none;width:min(340px,78vw);margin:0;padding:22px 22px 18px}
+.muro .a-la-derecha .pista{animation-direction:reverse}
+.muro-fila:hover .pista,.muro-fila:focus-within .pista{animation-play-state:paused}
 .muro .tarjetas blockquote{font-size:clamp(17px,1.25vw,19px)}
 .muro .quien{margin:12px 0 14px;font-size:13px}
 .muro .sobre{padding-top:14px;gap:12px}
 .muro .sobre img{width:44px;height:44px}
 .muro .sobre p{font-size:13px}
 .muro .sobre b{font-size:14px}
-@keyframes muro-sube{to{transform:translateY(-50%)}}
+@keyframes muro-izq{to{transform:translateX(calc(-50% - 9px))}}
 .resenas-pie{display:grid;justify-items:center;gap:12px;margin-top:clamp(1.75rem,3.5vw,2.5rem);padding-top:clamp(1.75rem,3.5vw,2.25rem);border-top:1px solid rgba(254,254,254,.16);text-align:center}
 .nota{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:0;font-size:15px}
 .nota b{font:400 clamp(2.6rem,5vw,3.4rem)/1 var(--titulos);letter-spacing:-.03em;color:var(--blanco)}
@@ -550,3 +550,16 @@ html{scroll-behavior:auto}
   .mapa-dialogo.cierra::backdrop{animation:velo-out .16s ease-in forwards}
   @keyframes mapa-cierra{to{opacity:0;transform:scale(.97)}}
 }
+
+/* ===================== TEXTURAS DEL LOCAL =====================
+   Sacadas de fotos reales de la cantina (fotos/texturas): el mantel verde de las mesas,
+   el techo rojo del salón, la pared blanca con buñas y el zócalo negro de la fachada, y las tejas de los toldos. */
+.resenas{isolation:isolate}
+.resenas::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--verde-t) url(fotos/texturas/mantel.webp) 0 0/420px;background-blend-mode:luminosity;pointer-events:none}
+.carta{background:linear-gradient(rgba(240,237,230,.5),rgba(240,237,230,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
+.carta .caja{background:var(--blanco);box-shadow:0 24px 50px -34px rgba(60,50,30,.45)}
+.carta .tabs{background:var(--blanco)}
+.medialuna{background:var(--rojo) url(fotos/texturas/rojo.webp) 0 0/320px;background-blend-mode:soft-light}
+footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(fotos/texturas/zocalo.webp) 0 0/380px,var(--negro)}
+.take{position:relative;overflow:hidden;padding-top:calc(var(--toldo,58px) + 22px)!important}
+.take::before{content:"";position:absolute;inset:0 0 auto;height:var(--toldo,58px);background:url(fotos/texturas/tejas.webp) 0 0/240px,#2f3032;box-shadow:0 10px 18px -8px rgba(0,0,0,.45);-webkit-mask:radial-gradient(14px 10px at 50% 100%,transparent 98%,#000) 0 0/28px 100% repeat-x;mask:radial-gradient(14px 10px at 50% 100%,transparent 98%,#000) 0 0/28px 100% repeat-x}

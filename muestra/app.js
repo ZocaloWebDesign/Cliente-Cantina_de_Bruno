@@ -38,8 +38,8 @@ document.fonts.ready.then(llenar);
 let anchoAntes = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== anchoAntes) { anchoAntes = innerWidth; llenar(); } });
 
-// reseñas: columnas que suben y bajan solas (sin movimiento reducido).
-// Cada reseña real aparece una vez; el resto de cada columna son copias ocultas para lectores de pantalla.
+// reseñas: dos carruseles que corren en sentidos opuestos (sin movimiento reducido).
+// Cada reseña real aparece una vez; las copias del bucle quedan ocultas para lectores de pantalla.
 // Sin JavaScript, o con movimiento reducido, queda la grilla de tarjetas de siempre.
 const listaResenas = $('.resenas .tarjetas');
 if (listaResenas && !calm) {
@@ -48,33 +48,24 @@ if (listaResenas && !calm) {
   const muro = document.createElement('div');
   muro.className = 'muro sube';
   listaResenas.replaceWith(muro);
-  const VEL = 22; // px por segundo
+  const VEL = 30; // px por segundo
   const copia = li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; return c; };
-  let colsAntes = 0;
-  const armarMuro = () => {
-    const n = innerWidth < 700 ? 1 : innerWidth < 1000 ? 2 : 3;
-    if (n === colsAntes) return;
-    colsAntes = n;
-    muro.replaceChildren();
-    const porCol = Math.ceil(resenas.length / n);
-    for (let i = 0; i < n; i++) {
-      const col = document.createElement('div');
-      col.className = 'muro-col' + (i % 2 ? ' al-reves' : '');
-      const pista = document.createElement('ul');
-      pista.className = 'tarjetas pista';
-      // empieza por sus reseñas propias y sigue con las demás, así cada columna muestra otro orden
-      const orden = resenas.map((_, k) => resenas[(i * porCol + k) % resenas.length]);
-      orden.forEach((li, k) => pista.append(k < porCol && i * porCol + k < resenas.length ? li : copia(li)));
-      orden.forEach(li => pista.append(copia(li))); // segunda vuelta para que el bucle no se corte
-      col.append(pista);
-      muro.append(col);
-    }
-    requestAnimationFrame(() => muro.querySelectorAll('.pista').forEach((p, i) =>
-      p.style.setProperty('--dur', (p.scrollHeight / 2 / VEL * (1 + i * 0.12)).toFixed(1) + 's')));
-  };
-  armarMuro();
-  document.fonts.ready.then(() => { colsAntes = 0; armarMuro(); });
-  addEventListener('resize', armarMuro);
+  const mitad = Math.ceil(resenas.length / 2);
+  [resenas.slice(0, mitad), resenas.slice(mitad)].forEach((grupo, i) => {
+    const fila = document.createElement('div');
+    fila.className = 'muro-fila' + (i ? ' a-la-izquierda' : ' a-la-derecha');
+    const pista = document.createElement('ul');
+    pista.className = 'tarjetas pista';
+    grupo.forEach(li => pista.append(li));
+    grupo.forEach(li => pista.append(copia(li))); // segunda vuelta para que el bucle no se corte
+    fila.append(pista);
+    muro.append(fila);
+  });
+  const medir = () => muro.querySelectorAll('.pista').forEach(p =>
+    p.style.setProperty('--dur', (p.scrollWidth / 2 / VEL).toFixed(1) + 's'));
+  requestAnimationFrame(medir);
+  document.fonts.ready.then(medir);
+  addEventListener('resize', medir);
 }
 
 // los bloques aparecen al entrar en pantalla
