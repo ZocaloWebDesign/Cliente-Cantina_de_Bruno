@@ -352,15 +352,12 @@ ficha.addEventListener('click', e => { if (e.target === ficha || e.target.closes
 ficha.querySelectorAll('.acciones a').forEach(a => a.addEventListener('click', () => { origen = null; ficha.close(); }));
 document.querySelectorAll('.plato-png[data-plato]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.plato, b)));
 
-// los cuadros se balancean al aparecer y al pasar el mouse
+// los cuadros solo se balancean cuando los tocás o pasás el mouse
 const cuadros = [...document.querySelectorAll('.cuadro-pared')];
 const mecer = c => { c.classList.remove('mece'); void c.offsetWidth; c.classList.add('mece'); };
-const ojo = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.style.setProperty('--demora', cuadros.indexOf(e.target) * .18 + 's'); mecer(e.target); ojo.unobserve(e.target); }
-}), { threshold: .5 });
 cuadros.forEach(c => {
-  ojo.observe(c);
-  c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { c.style.setProperty('--demora', '0s'); mecer(c); } });
+  c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) mecer(c); });
+  c.addEventListener('click', () => mecer(c));
 });
 
 // portada 3D: cada parte de la foto se desplaza según su profundidad (mouse, scroll o vaivén suave en celular)

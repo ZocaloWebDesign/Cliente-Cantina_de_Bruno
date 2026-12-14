@@ -224,9 +224,9 @@ body.sin-scroll{overflow:hidden}
 .horas div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .horas dt{font-weight:700;color:var(--verde-t)}
 .horas dt::after{content:":"}
-.estado{font-weight:700;color:var(--verde-t);background:var(--blanco);border-radius:999px;padding:6px 16px;font-size:14px}
+.estado{font-weight:700;color:var(--blanco);background:var(--verde-t);border-radius:999px;padding:6px 16px;font-size:14px}
 .estado::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--rojo);vertical-align:middle}
-.estado.si::before{background:var(--verde);box-shadow:0 0 0 4px rgba(2,117,38,.22)}
+.estado.si::before{background:#7BE08F;box-shadow:0 0 0 4px rgba(123,224,143,.3)}
 /* la esquina: foto a la izquierda, texto y mapa chico a la derecha */
 .casa-acciones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:6px}
 .mapa-mini{position:relative;display:block;width:220px;aspect-ratio:16/9;padding:0;border:3px solid var(--blanco);border-radius:18px;overflow:hidden;cursor:pointer;background:var(--blanco);box-shadow:0 10px 24px -14px rgba(20,40,25,.55);transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s ease}
@@ -251,7 +251,7 @@ body.sin-scroll{overflow:hidden}
   .casa .casa-foto{position:absolute;inset:0;z-index:-1}
   .casa .casa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,4,0) 35%,rgba(8,6,4,.55))}
   .casa .casa-foto img{height:100%;object-position:30% 55%}
-  .casa .casa-panel{max-width:470px;padding:clamp(2rem,3.5vw,3rem);border-radius:24px;background:rgba(233,241,234,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+  .casa .casa-panel{max-width:470px;padding:clamp(2rem,3.5vw,3rem);border-radius:24px;background:var(--blanco);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
 }
 
 /* ===================== FATTO IN CASA: mesa con platos ===================== */
@@ -299,20 +299,6 @@ body.sin-scroll{overflow:hidden}
 .nota b{color:var(--rojo-2)}
 @media(min-width:900px){.dest-grid{grid-template-columns:1.05fr 1fr;gap:80px}}
 
-/* ===================== NOSOTROS: caja rosada ===================== */
-.historia{padding:0 12px}
-.historia-caja{position:relative;overflow:hidden;max-width:1400px;margin:0 auto;background:var(--rojo-claro);border:1.5px dashed rgba(184,1,0,.25);border-radius:28px;padding:clamp(3.5rem,7vw,6rem) 22px;display:grid;gap:48px;align-items:center}
-.medialuna{position:absolute;left:0;top:50%;width:clamp(90px,13vw,190px);aspect-ratio:1/2;transform:translateY(-50%);border-radius:0 999px 999px 0;background:var(--rojo)}
-.historia-txt{position:relative;text-align:center;display:grid;justify-items:center;gap:22px;max-width:600px;margin:0 auto}
-.historia-txt h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
-.resalte{background:var(--blanco);color:var(--rojo-2);border-radius:999px;padding:0 .25em;margin-right:-.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 8px 24px rgba(184,1,0,.12)}
-.historia-plato{position:absolute;left:-4%;bottom:-96px;width:clamp(110px,10vw,150px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--blanco);box-shadow:0 20px 40px -12px rgba(26,25,21,.4);z-index:-0}
-.ovalo{position:relative;width:min(80%,400px);margin:0 auto}
-.ovalo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50%}
-.ovalo figcaption{text-align:center;font-size:13px;font-weight:700;color:var(--rojo-2);margin-top:12px}
-@media(max-width:899px){.historia-plato{position:static;order:3;width:120px}.historia-txt .btn{order:4}.medialuna{width:46px;top:38%}}
-@media(min-width:900px){.historia-caja{grid-template-columns:1.25fr 1fr;padding-inline:clamp(120px,14vw,220px) clamp(40px,6vw,96px)}}
-
 /* ===================== PASARON POR BRUNO (propia, sin cambios) =====================
    Cuadros con marco dorado colgados en la pared; se balancean al aparecer y al pasar el mouse. */
 .visitas{margin-top:clamp(4.5rem,9vw,8rem)}
@@ -329,17 +315,11 @@ body.sin-scroll{overflow:hidden}
 .visitas .lead{text-wrap:pretty;max-width:34rem}
 .visitas .wrap>h2{color:var(--verde);mix-blend-mode:multiply;letter-spacing:.01em;text-shadow:.04em .05em 0 rgba(150,110,40,.45);opacity:.94}
 .visitas .wrap>.lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.4rem);color:#2e2b25}
-.pared-cuadros{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:center;margin-top:5rem}
+.pared-cuadros{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:center;margin-top:3.5rem}
 .cuadro-pared{position:relative;margin:0;--borde:clamp(20px,3.4vw,50px);min-width:0}
-.marco-pared{transform-origin:50% -40px}
+.marco-pared{transform-origin:50% 0;cursor:pointer}
 .cuadro-pared.mece .marco-pared{animation:mecer 2.6s cubic-bezier(.37,0,.63,1) var(--demora,0s) both}
 @keyframes mecer{0%{transform:rotate(0)}14%{transform:rotate(2.6deg)}30%{transform:rotate(-1.9deg)}46%{transform:rotate(1.2deg)}62%{transform:rotate(-.7deg)}78%{transform:rotate(.3deg)}100%{transform:rotate(0)}}
-.cuadro-pared::before{content:"";position:absolute;left:50%;top:-47px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;z-index:2;
-      background:radial-gradient(circle at 34% 30%,#fff7d6 0 7%,#ecd08a 18%,#b8913f 42%,#7a5a20 70%,#4a3410 100%);
-      box-shadow:0 0 0 1px rgba(70,48,14,.55),1px 4px 4px rgba(40,22,6,.45),0 1px 1px rgba(40,22,6,.5)}
-.marco-pared::before{content:"";position:absolute;left:calc(18% - var(--borde));right:calc(18% - var(--borde));top:calc(-41px - var(--borde));height:44px;filter:drop-shadow(1px 4px 2px rgba(40,22,6,.35));background:
-      linear-gradient(to bottom right,transparent calc(50% - 1px),#8d7a55 calc(50% - .3px),#4d3e28 calc(50% + .5px),transparent calc(50% + 1px)) left/50% 100% no-repeat,
-      linear-gradient(to bottom left,transparent calc(50% - 1px),#8d7a55 calc(50% - .3px),#4d3e28 calc(50% + .5px),transparent calc(50% + 1px)) right/50% 100% no-repeat}
 .marco-pared{position:relative;border:var(--borde) solid #a47b2c;border-image:url(fotos/marco.webp) 187 stretch;
       box-shadow:0 22px 30px -12px rgba(40,22,6,.6),0 5px 10px rgba(40,22,6,.3)}
 .paspartu{position:relative;line-height:0}
@@ -557,7 +537,7 @@ html{scroll-behavior:auto}
 .resenas{isolation:isolate}
 .resenas::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--verde-t) url(fotos/texturas/mantel.webp) 0 0/420px;background-blend-mode:luminosity;pointer-events:none}
 .carta{background:linear-gradient(rgba(240,237,230,.5),rgba(240,237,230,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
-footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(fotos/texturas/zocalo.webp) 0 0/380px,var(--negro)}
+footer{border-top:12px solid #2A2824;background:linear-gradient(rgba(14,13,11,.25),rgba(14,13,11,.8) clamp(110px,12vw,170px)),url(fotos/texturas/zocalo.webp) 0 0/320px,var(--negro);padding-top:clamp(150px,16vw,220px)}
 
 /* ===================== CARTA: una carta de restaurante de verdad =====================
    Papel crema, doble filete, el escudo de la carta de la casa y platos con línea de puntos. */
@@ -592,20 +572,6 @@ footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(foto
 .carta .precios b{font:700 1.15em var(--serif);color:var(--tinta-c);font-variant-numeric:lining-nums}
 .carta .aclara{font:italic 500 1rem var(--serif);color:#6A6152;margin-top:30px;padding-top:20px;border-top:1px solid rgba(1,90,29,.2)}
 
-/* ===================== NOSOTROS: la pared roja del salón con cuadros ===================== */
-.historia-caja{background:linear-gradient(rgba(120,8,0,.32),rgba(90,6,0,.42)),url(fotos/texturas/rojo.webp) 0 0/420px,var(--rojo-2);border:0;box-shadow:inset 0 -26px 0 rgba(0,0,0,.18),inset 0 0 80px rgba(40,0,0,.35);color:var(--blanco)}
-.medialuna{display:none}
-.historia-txt h2{color:var(--blanco)}
-.historia .resalte{box-shadow:0 8px 24px rgba(40,0,0,.3)}
-.historia .btn-verde{background:var(--blanco);color:var(--verde-t);--hv-bg:var(--verde);--hv-tx:var(--blanco)}
-.historia :focus-visible{outline-color:var(--blanco)}
-.ovalo{width:min(78%,380px)}
-.ovalo img,.historia-plato{border:clamp(10px,1.1vw,14px) solid transparent;background:linear-gradient(#F4EFE2,#F4EFE2) padding-box,linear-gradient(rgba(50,25,8,.35),rgba(30,14,4,.5)) border-box,url(fotos/texturas/parquet.webp) 0 0/160px border-box;padding:clamp(8px,1vw,14px);box-shadow:0 24px 40px -18px rgba(30,0,0,.75)}
-.ovalo img{aspect-ratio:4/5;border-radius:4px;transform:rotate(1.5deg)}
-.ovalo figcaption{width:max-content;margin:18px auto 0;padding:5px 16px;border-radius:3px;background:linear-gradient(#E9D7A6,#C9A961);color:#3A2A0C;font-size:13px;letter-spacing:.04em;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
-.historia-plato{border-radius:4px;aspect-ratio:1;object-fit:cover;width:clamp(130px,12vw,180px);border-width:10px;padding:8px;transform:rotate(-5deg)}
-@media(min-width:900px){.historia-caja{padding-inline:clamp(48px,7vw,120px)}.historia-plato{left:-2%;bottom:-150px}}
-
 /* ===================== RESERVAR: el frente del local =====================
    Cornisa iluminada, pared blanca con buñas, toldos de tejas sobre ventanas con reja,
    el salón rojo adentro, zócalo negro y vereda de baldosas. Reservás "en la ventana". */
@@ -620,12 +586,30 @@ footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(foto
 .vano::after{content:"";height:18px;margin:0 -16px;background:linear-gradient(#FBF9F4,#E2DCCE);box-shadow:0 8px 12px -6px rgba(0,0,0,.35)}
 .form-caja{flex:1;border-radius:0;border-top:0;background:#FBF7EC;box-shadow:none}
 .take{flex:1;border-radius:0}
-.zocalo-f{height:clamp(90px,10vw,140px);margin:clamp(36px,5vw,64px) -12px 0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.05) 30%),url(fotos/texturas/zocalo.webp) 0 0/300px,#222;border-top:12px solid #2A2824}
-.vereda{height:clamp(56px,7vw,96px);background:linear-gradient(rgba(0,0,0,.35),transparent 45%),conic-gradient(from 45deg,#22211E 25%,#EFECE4 0 50%,#22211E 0 75%,#EFECE4 0) 0 0/90px 90px}
 @media(min-width:900px){.reservar-in{grid-template-columns:1.5fr 1fr;align-items:stretch}}
 .take{background:linear-gradient(rgba(120,8,0,.3),rgba(90,6,0,.45)),url(fotos/texturas/rojo.webp) 0 0/360px,var(--rojo-2);color:var(--blanco)}
 .take h3{color:var(--blanco)}
 .take p{color:rgba(255,255,255,.9)}
 .take a{color:var(--blanco)}
 .take :focus-visible{outline-color:var(--blanco)}
-.form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label{background:var(--blanco)}
+.form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label:not(:has(input:checked)){background:var(--blanco)}
+
+/* ===================== NOSOTROS: foto del equipo y la frase, tranquilo ===================== */
+.historia{padding:clamp(4rem,8vw,7rem) 20px;background:var(--blanco)}
+.historia-caja{max-width:1180px;margin:0 auto;display:grid;gap:clamp(2rem,5vw,5rem);align-items:center}
+.historia-foto{margin:0}
+.historia-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.historia-foto figcaption{margin-top:12px;font:italic 500 1.05rem var(--serif);color:var(--negro-2)}
+.historia-txt{display:grid;gap:30px;justify-items:start}
+.historia-txt h2{font-size:clamp(30px,3.4vw,46px);line-height:1.2;color:var(--verde-t)}
+.historia-txt h2::before{content:"";display:block;width:72px;height:4px;margin-bottom:28px;border-radius:2px;background:linear-gradient(90deg,var(--verde) 0 33.3%,#E8E2D2 0 66.6%,var(--rojo) 0)}
+.historia .resalte{background:none;box-shadow:none;padding:0;margin:0;color:var(--rojo-2);font-style:italic}
+@media(min-width:900px){.historia-caja{grid-template-columns:.85fr 1.15fr}.historia-foto img{max-height:640px}}
+
+/* ===================== RESERVAR: ajustes del frente ===================== */
+.fachada{padding-bottom:clamp(40px,5vw,64px)}
+.chapa{position:absolute;left:clamp(16px,3vw,48px);top:clamp(52px,5.5vw,76px);padding:4px 12px;border:2px solid #fff;outline:2px solid #1E3F8F;border-radius:4px;background:#1E3F8F;color:#fff;font:700 12px/1.2 var(--texto);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 8px -2px rgba(0,0,0,.35)}
+.take{display:flex;flex-direction:column;justify-content:center}
+.form-caja h2{color:var(--verde-t)}
+.chapa{display:none}
+@media(max-width:799px){.casa-panel{background:var(--blanco);border-radius:24px;padding:28px 20px}}

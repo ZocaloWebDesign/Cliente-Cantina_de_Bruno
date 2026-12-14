@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=24">
+<link rel="stylesheet" href="estilo.css?v=25">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -188,16 +188,14 @@
   </div>
 </section>
 
-<!-- NOSOTROS: caja rosada con medialuna roja, plato y foto ovalada -->
+<!-- NOSOTROS: foto del equipo y la frase, sin adornos -->
 <section class="historia" id="nosotros">
   <div class="historia-caja">
-    <span class="medialuna" aria-hidden="true"></span>
+    <figure class="historia-foto sube"><img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy" decoding="async"><figcaption>El equipo de la cocina</figcaption></figure>
     <div class="historia-txt sube">
       <h2>Una cantina italiana de las de siempre, donde se come <span class="resalte">como en familia</span>, con platos caseros y abundantes.</h2>
-      <img class="historia-plato" src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
       <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
     </div>
-    <figure class="ovalo sube"><img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:900px) 30vw, 80vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy" decoding="async"><figcaption>El equipo de la cocina</figcaption></figure>
   </div>
 </section>
 
@@ -263,6 +261,7 @@
 <section class="reservar" id="reservar">
   <div class="fachada">
   <div class="cornisa" aria-hidden="true"></div>
+  <span class="chapa" aria-hidden="true">Ovidio Lagos</span>
   <div class="reservar-in">
     <div class="vano sube"><span class="toldo" aria-hidden="true"></span><div class="ventana"><div class="reja" aria-hidden="true"></div>
     <div class="form-caja">
@@ -299,14 +298,11 @@
       <a href="tel:+543414476547">0341 447-6547</a>
     </aside></div></div>
   </div>
-  <div class="zocalo-f" aria-hidden="true"></div>
   </div>
-  <div class="vereda" aria-hidden="true"></div>
 </section>
 </main>
 
 <!-- PIE (el de antes): mantel a cuadros y pie negro -->
-<div class="damero" aria-hidden="true"></div>
 <footer>
   <div class="pie">
     <a class="marca" href="#inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
@@ -318,6 +314,6 @@
 </footer>
 <nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
