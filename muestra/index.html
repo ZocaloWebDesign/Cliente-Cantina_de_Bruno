@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=18">
+<link rel="stylesheet" href="estilo.css?v=16">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -84,7 +84,6 @@
 <section class="carta" id="carta">
   <div class="caja">
     <div class="carta-cab sube">
-      <p class="chico-t">Il menù</p>
       <h2>La carta</h2>
       <p>Bruno no es solo pasta. Elegí una categoría.</p>
     </div>
@@ -149,7 +148,7 @@
   <figure class="casa-foto"><picture><source media="(min-width:800px)" srcset="fotos/esquina-noche-1200.webp 1200w, fotos/esquina-noche.webp 2000w" sizes="(min-width:800px) 100vw" width="2000" height="1125"><img src="fotos/fachada.webp" width="418" height="743" alt="Frente de la Cantina de Bruno de noche: casona blanca de esquina con balaustradas, toldos de tejas negras y ventanales que dejan ver el salón rojo iluminado" loading="lazy" decoding="async"></picture></figure>
   <div class="casa-panel sube">
     <h2>La esquina de siempre</h2>
-    <p>Manteles blancos, arañas, botellas a la vista y un piano. En la esquina de Montevideo y Ovidio Lagos se come como en familia, con platos caseros y abundantes.</p>
+    <p>Manteles blancos, arañas, botellas a la vista y un piano. En la esquina de Montevideo y Ovidio Lagos, de martes a domingo.</p>
     <p class="estado" id="estado" hidden></p>
     <h3>Horarios</h3>
     <dl class="horas"><div><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd></div><div><dt>Domingo</dt><dd>12:00 a 15:30 · 20:00 a 00:00</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl>
@@ -195,21 +194,12 @@
         <div class="chips">
           <label><input type="radio" name="salsa" value="tuco">Tuco</label>
           <label><input type="radio" name="salsa" value="bolognesa" checked>Bolognesa</label>
-          <label><input type="radio" name="salsa" value="crema">Crema</label>
           <label><input type="radio" name="salsa" value="filetto">Filetto</label>
-          <label><input type="radio" name="salsa" value="champignon">Champignon</label>
           <label><input type="radio" name="salsa" value="pesto">Pesto</label>
           <label><input type="radio" name="salsa" value="calígula">Calígula</label>
-          <label><input type="radio" name="salsa" value="arrabiata">Arrabiata</label>
-          <label><input type="radio" name="salsa" value="putanesca">Putanesca</label>
           <label><input type="radio" name="salsa" value="4 formaggi">4 formaggi</label>
-          <label><input type="radio" name="salsa" value="parisién">Parisién</label>
-          <label><input type="radio" name="salsa" value="mediterráneo">Mediterráneo</label>
-          <label><input type="radio" name="salsa" value="profumo di mare">Profumo di mare</label>
-          <label><input type="radio" name="salsa" value="funghetto">Funghetto</label>
-          <label><input type="radio" name="salsa" value="genovesa">Genovesa</label>
         </div>
-        <p class="elegida" aria-live="polite">Tallarines con <b>bolognesa</b>. Y otras salsas más en el salón.</p>
+        <p class="elegida" aria-live="polite">Tallarines con <b>bolognesa</b>. Y 16 salsas más en el salón.</p>
       </fieldset>
       <div class="botones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
       <p class="nota"><b>Salsa “Bruno”:</b> champignones, funghetto y parisién, para compartir entre dos.</p>
@@ -222,7 +212,6 @@
   <div class="historia-caja">
     <span class="medialuna" aria-hidden="true"></span>
     <div class="historia-txt sube">
-      <p class="chip">La nostra casa</p>
       <h2>Una cantina italiana de las de siempre, donde se come <span class="resalte">como en familia</span>, con platos caseros y abundantes.</h2>
       <img class="historia-plato" src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
       <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
@@ -257,50 +246,20 @@
     </div>
   </section>
 
-<!-- RESEÑAS: fragmentos de reseñas reales de Google (5 estrellas), tomadas el 11/12 y el 14/12/2026 -->
+<!-- RESEÑAS: fragmentos de reseñas reales de Google (5 estrellas), tomadas el 11/12/2026 -->
 <section class="resenas" id="resenas">
   <div class="resenas-cab sube">
     <h2>Dice la gente</h2>
+    <div><p><b>4,5 ★ en Google</b>, con 3.580 opiniones. En Tripadvisor, puesto 11 de 597 en Rosario, con 4,2 y 855 opiniones. <span class="fecha">Datos de diciembre de 2026.</span></p>
+    <a class="btn btn-punteado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bruno+Montevideo+2798+Rosario">Ver todas en Google</a></div>
   </div>
   <ul class="tarjetas">
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Mi lugar favorito para comer pastas. (…) Además de que son platos abundantes.”</blockquote><p class="quien">Malena A. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lasana.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Pastas de la casa</b><span>Amasadas acá</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La lasagna es de otro mundo, las mejores pastas de Rosario!”</blockquote><p class="quien">Juan Cruz D. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/lasana-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Lasaña con tuco</b><span>$22.500</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Lugar espectacular para comer 10/10, atención espectacular, todos los mozos unos tipazos.”</blockquote><p class="quien">Fausto G. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/mesa-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Una cena en Bruno</b><span>Montevideo 2798</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La pasta estaba fresca y con un sabor increíble.”</blockquote><p class="quien">Gustavo J. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/tallarines-bolognesa.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Tallarines bolognesa</b><span>$20.000</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Hoy y siempre el mejor restaurante. Fuí con mis padres y ahora voy con mis hijos.”</blockquote><p class="quien">Sonia R. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/noquis-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Ñoquis 4 formaggi</b><span>$19.000</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Si estás en Rosario, andá a lo de Bruno a comer unas buenas pastas. Y de postre, chajá con dulce de leche.”</blockquote><p class="quien">Marina F. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/esquina-800.webp" width="800" height="465" alt="" loading="lazy" decoding="async"><p><b>Lo de Bruno</b><span>Montevideo 2798</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Wuau. Qué lugar, de verdad gente. Rico, abundante, cálido, gente espectacular.”</blockquote><p class="quien">Nicolás J. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Sorrentinos</b><span>Rellenos de jamón y queso</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Nunca falla! La cocina mantiene una consistencia admirable!”</blockquote><p class="quien">Paola G. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/amasado-640.webp" width="640" height="490" alt="" loading="lazy" decoding="async"><p><b>Hechas en casa</b><span>Amasadas todos los días</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La atención un lujo desde que entras hasta que te vas.”</blockquote><p class="quien">Fabrizio M. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/equipo-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Nuestra gente</b><span>En la cocina y en el salón</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Excelente todo! Las pastas, los postres, la atención, el lugar (…) Un lujo.”</blockquote><p class="quien">Andrés C. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/carne-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>De la cocina</b><span>Pastas, carnes y postres</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Amé este lugar y la experiencia (…) el mismo dueño en persona recibiéndote y lo exquisito de la comida lo hacen increíble.”</blockquote><p class="quien">Abril L. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/messi-640.webp" width="640" height="803" alt="" loading="lazy" decoding="async"><p><b>Las visitas</b><span>Fotos en la pared</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Excelente lugar. No lo conocía y ahora ya no me interesa conocer otro.”</blockquote><p class="quien">José F. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/tallarines-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Tallarines con tuco</b><span>$17.500</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Elegancia, buena atención, iluminación, presentación. Qué lugar. La comida es excelente.”</blockquote><p class="quien">Mirella L. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/salon.webp" width="439" height="439" alt="" loading="lazy" decoding="async"><p><b>El salón</b><span>Montevideo y Ovidio Lagos</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La comida riquísima, casera y con mucho sabor.”</blockquote><p class="quien">Cielo <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/filetto.webp" width="560" height="558" alt="" loading="lazy" decoding="async"><p><b>Filetto</b><span>Salsa de la casa</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Cada vez que voy a Rosario, este restaurante es una parada obligada.”</blockquote><p class="quien">James P. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/fachada.webp" width="418" height="743" alt="" loading="lazy" decoding="async"><p><b>La esquina</b><span>De noche, siempre encendida</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Hermoso lugar con una historia y tradición que se hace sentir en sus platos.”</blockquote><p class="quien">Paula S. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/guiso.webp" width="560" height="529" alt="" loading="lazy" decoding="async"><p><b>Platos de siempre</b><span>Cocina casera</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Fuimos a festejar nuestro aniversario y la verdad nos encantó y quedamos muy satisfechos. Volveremos!”</blockquote><p class="quien">Agustina <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/cazuela.webp" width="560" height="525" alt="" loading="lazy" decoding="async"><p><b>Para festejar</b><span>Reservá tu mesa</span></p></div></li>
-    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Excelente lugar, muy linda estética y la atención es impecable.”</blockquote><p class="quien">Oriana O. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lomo-champignon.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Lomo al champignon</b><span>$29.000</span></p></div></li>
-  </ul>
-  <div class="resenas-pie sube">
-    <p class="nota"><b>4,5</b><span class="nota-est" aria-hidden="true">★★★★★</span><span>3.580 opiniones en Google</span></p>
-    <p class="otras">Tripadvisor: 4,2 con 855 opiniones · puesto 11 de 597 en Rosario <span class="fecha">· Datos de diciembre de 2026</span></p>
-    <a class="btn btn-punteado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bruno+Montevideo+2798+Rosario">Leer todas las reseñas <i class="flecha" aria-hidden="true"></i></a>
-  </div>
-</section>
-
-<!-- TEXTO QUE CORRE con platos chicos -->
-<div class="cinta" aria-hidden="true">
-  <div class="marquesina"><span>Pastas caseras en Rosario<img src="fotos/platos/filetto.webp" width="560" height="558" alt="">Fatto in casa<img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt=""></span><span>Pastas caseras en Rosario<img src="fotos/platos/filetto.webp" width="560" height="558" alt="">Fatto in casa<img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt=""></span></div>
-</div>
-
-<!-- SERVICIOS: cuatro íconos -->
-<section class="servicios" aria-label="Servicios">
-  <ul>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26h32a16 16 0 0 1-32 0zM16 42h16M14 20c0-3 3-3 3-6M22 20c0-3 3-3 3-6M30 20c0-3 3-3 3-6"/></svg><h3>Pastas caseras</h3><p>Amasadas acá, todos los días. Y el 29, ñoquis.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16h24l-2 26H14zM18 16v-3a6 6 0 0 1 12 0v3M19 26h10"/></svg><h3>Take away y delivery</h3><p>Llamanos y llevate Bruno a tu casa. Domingos al mediodía, pedidos desde las 11.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="3.5"/><path d="M24 15v13h10l4 10M24 21h9M18 23a11 11 0 1 0 14 14"/></svg><h3>Accesible</h3><p>El salón es accesible en silla de ruedas.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 29h8"/></svg><h3>Tarjetas</h3><p>Se aceptan tarjetas en el salón.</p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Mi lugar favorito para comer pastas. (…) Además de que son platos abundantes.”</blockquote><p class="quien">Malena A. <span>· Reseña en Google</span></p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La pasta estaba fresca y con un sabor increíble.”</blockquote><p class="quien">Gustavo J. <span>· Reseña en Google</span></p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Wuau. Qué lugar, de verdad gente. Rico, abundante, cálido, gente espectacular.”</blockquote><p class="quien">Nicolás J. <span>· Reseña en Google</span></p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La atención un lujo desde que entras hasta que te vas.”</blockquote><p class="quien">Fabrizio M. <span>· Reseña en Google</span></p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Elegancia, buena atención, iluminación, presentación. Qué lugar. La comida es excelente.”</blockquote><p class="quien">Mirella L. <span>· Reseña en Google</span></p></li>
+    <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Cada vez que voy a Rosario, este restaurante es una parada obligada.”</blockquote><p class="quien">James P. <span>· Reseña en Google</span></p></li>
   </ul>
 </section>
 
@@ -308,13 +267,13 @@
 <section class="reservar" id="reservar">
   <div class="reservar-in">
     <div class="form-caja sube">
-      <p class="chip" lang="it">Vi aspettiamo</p>
       <h2>Reservá tu mesa</h2>
+      <p class="form-aviso" id="form-aviso">Elegí el día y la hora, y confirmás la reserva con una llamada.</p>
       <form id="form" novalidate>
-        <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required>
+        <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="error-campo" id="e-nombre" hidden></p>
         <label id="dia-label" for="dia-btn">Día</label>
         <div class="dia-campo">
-          <button class="campo" id="dia-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendario"><span id="dia-txt">Elegí el día</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+          <button class="campo" id="dia-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendario" aria-describedby="e-dia"><span id="dia-txt">Elegí el día</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
           <input id="dia" type="hidden">
           <div class="calendario" id="calendario" role="dialog" aria-label="Elegí el día de la reserva" hidden>
             <div class="cal-cab"><button class="cal-ir" type="button" data-ir="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="cal-mes" aria-live="polite"></p><button class="cal-ir" type="button" data-ir="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -323,13 +282,14 @@
             <p class="cal-nota">Los lunes cerramos.</p>
           </div>
         </div>
-        <fieldset class="horas-f"><legend>Hora</legend><div class="chips" id="hora"><p class="sin-hora">Primero elegí el día.</p></div></fieldset>
+        <p class="error-campo" id="e-dia" hidden></p>
+        <fieldset class="horas-f" aria-describedby="e-hora"><legend>Hora</legend><div class="chips" id="hora"><p class="sin-hora">Primero elegí el día.</p></div><p class="error-campo" id="e-hora" hidden></p></fieldset>
         <label for="personas">Personas</label>
-        <div class="contador"><button type="button" data-paso="-1" aria-label="Una persona menos">−</button><input id="personas" type="number" inputmode="numeric" min="1" max="40" value="2" required><button type="button" data-paso="1" aria-label="Una persona más">+</button></div>
+        <div class="contador"><button type="button" data-paso="-1" aria-label="Una persona menos">−</button><input id="personas" aria-describedby="e-personas" type="number" inputmode="numeric" min="1" max="40" value="2" required><button type="button" data-paso="1" aria-label="Una persona más">+</button></div><p class="error-campo" id="e-personas" hidden></p>
         <p id="error" class="error" role="alert"></p>
-        <button class="btn btn-verde" type="submit">Preparar mi reserva <i class="flecha" aria-hidden="true"></i></button>
+        <button class="btn btn-verde" type="submit">Ver cómo confirmar <i class="flecha" aria-hidden="true"></i></button>
       </form>
-      <div id="listo" class="listo" tabindex="-1" hidden><h3>Falta un paso</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
+      <div id="listo" class="listo" tabindex="-1" hidden><h3>Tu reserva, lista para confirmar</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
     </div>
     <aside class="take sube">
       <img src="fotos/platos/sorrentinos.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -347,14 +307,14 @@
 <footer>
   <div class="pie">
     <a class="marca" href="#inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
-    <div><h3>Cómo llegar</h3><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a></p></div>
-    <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p></div>
+    <div><h3>Cómo llegar</h3><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Salón accesible en silla de ruedas. Aceptamos tarjetas.</p><p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a></p></div>
+    <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p><p>Pastas amasadas acá todos los días. Y el 29, ñoquis.</p></div>
     <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a></div>
   </div>
   <p class="firma">Web por <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
 </footer>
 <nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

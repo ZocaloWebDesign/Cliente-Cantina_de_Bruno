@@ -14,6 +14,7 @@ const barra = $('.barra');
 // al pasar la portada, el botón de reservar del encabezado pasa a negro
 function onScroll() {
   barra.classList.toggle('solida', scrollY > innerHeight * 0.75);
+  document.body.classList.toggle('con-dock', scrollY > innerHeight * 0.6);
 }
 lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -36,45 +37,6 @@ function llenar() {
 document.fonts.ready.then(llenar);
 let anchoAntes = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== anchoAntes) { anchoAntes = innerWidth; llenar(); } });
-
-// reseñas: columnas que suben y bajan solas (sin movimiento reducido).
-// Cada reseña real aparece una vez; el resto de cada columna son copias ocultas para lectores de pantalla.
-// Sin JavaScript, o con movimiento reducido, queda la grilla de tarjetas de siempre.
-const listaResenas = $('.resenas .tarjetas');
-if (listaResenas && !calm) {
-  const resenas = [...listaResenas.children];
-  resenas.forEach(li => li.classList.remove('sube'));
-  const muro = document.createElement('div');
-  muro.className = 'muro sube';
-  listaResenas.replaceWith(muro);
-  const VEL = 22; // px por segundo
-  const copia = li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; return c; };
-  let colsAntes = 0;
-  const armarMuro = () => {
-    const n = innerWidth < 700 ? 1 : innerWidth < 1000 ? 2 : 3;
-    if (n === colsAntes) return;
-    colsAntes = n;
-    muro.replaceChildren();
-    const porCol = Math.ceil(resenas.length / n);
-    for (let i = 0; i < n; i++) {
-      const col = document.createElement('div');
-      col.className = 'muro-col' + (i % 2 ? ' al-reves' : '');
-      const pista = document.createElement('ul');
-      pista.className = 'tarjetas pista';
-      // empieza por sus reseñas propias y sigue con las demás, así cada columna muestra otro orden
-      const orden = resenas.map((_, k) => resenas[(i * porCol + k) % resenas.length]);
-      orden.forEach((li, k) => pista.append(k < porCol && i * porCol + k < resenas.length ? li : copia(li)));
-      orden.forEach(li => pista.append(copia(li))); // segunda vuelta para que el bucle no se corte
-      col.append(pista);
-      muro.append(col);
-    }
-    requestAnimationFrame(() => muro.querySelectorAll('.pista').forEach((p, i) =>
-      p.style.setProperty('--dur', (p.scrollHeight / 2 / VEL * (1 + i * 0.12)).toFixed(1) + 's')));
-  };
-  armarMuro();
-  document.fonts.ready.then(() => { colsAntes = 0; armarMuro(); });
-  addEventListener('resize', armarMuro);
-}
 
 // los bloques aparecen al entrar en pantalla
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -121,7 +83,16 @@ function status() {
   if (!el) return; // el hero de la muestra no muestra el estado
   el.hidden = false;
   el.classList.toggle('si', open);
-  el.textContent = open ? 'Abierto ahora' : next ? `Hoy abrimos a las ${hhmm(next[0])}` : 'Cerrado ahora';
+  let txt = 'Abierto ahora';
+  if (!open && next) txt = `Hoy abrimos a las ${hhmm(next[0])}`;
+  else if (!open) {
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    for (let k = 1; k <= 7; k++) {
+      const d = (day + k) % 7;
+      if (HOURS[d].length) { txt = `Cerrado ahora · abrimos ${k === 1 ? 'mañana' : 'el ' + DIAS[d]} a las ${hhmm(HOURS[d][0][0])}`; break; }
+    }
+  }
+  el.textContent = txt;
 }
 status();
 setInterval(status, 60000);
@@ -160,6 +131,8 @@ const hoy = () => now().iso;
 let vista = (() => { const [y, m] = hoy().split('-').map(Number); return { y, m: m - 1 }; })();
 const primerMes = { ...vista };
 const MESES_ADELANTE = 3;
+// días puntuales sin reservas (feriados, vacaciones). Formato 'AAAA-MM-DD'. Completar con lo que confirme la cantina.
+const CERRADO = [];
 function pintar() {
   const { y, m } = vista;
   $('#cal-mes').textContent = `${MESES[m]} ${y}`;
@@ -170,7 +143,7 @@ function pintar() {
   for (let d = 1; d <= total; d++) {
     const f = iso(y, m, d), b = document.createElement('button');
     b.type = 'button'; b.textContent = d; b.dataset.f = f;
-    const cerrado = HOURS[weekday(f)].length === 0, pasado = f < hoy();
+    const cerrado = HOURS[weekday(f)].length === 0 || CERRADO.includes(f), pasado = f < hoy();
     b.disabled = pasado || cerrado || !horariosDe(f).length;
     b.setAttribute('aria-label', new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + (cerrado ? ', cerrado' : ''));
     if (f === hoy()) b.classList.add('hoy');
@@ -204,6 +177,7 @@ calDias.onclick = e => {
   calBtn.classList.add('lleno');
   abrirCal(false);
   slots();
+  marcar('dia', calBtn, '');
   $('#listo').hidden = true;
   calBtn.focus();
 };
@@ -226,7 +200,41 @@ document.querySelectorAll('.contador button').forEach(b => b.onclick = () => {
 });
 slots();
 // si cambian los datos, el resumen anterior ya no vale
-$('#form').addEventListener('input', () => { $('#listo').hidden = true; });
+$('#form').addEventListener('input', e => {
+  $('#listo').hidden = true;
+  const id = e.target.id === 'nombre' ? 'nombre' : e.target.id === 'personas' ? 'personas' : e.target.name === 'hora' ? 'hora' : '';
+  if (id) marcar(id, id === 'hora' ? $('.horas-f') : e.target, '');
+});
+
+// cada campo muestra su propio aviso
+const marcar = (id, campo, msj) => {
+  const p = $('#e-' + id);
+  p.textContent = msj; p.hidden = !msj;
+  campo.toggleAttribute('aria-invalid', !!msj);
+  if (msj) campo.setAttribute('aria-invalid', 'true');
+};
+if (WHATSAPP) $('#form-aviso').textContent = 'Elegí el día y la hora, y confirmás la reserva por WhatsApp.';
+
+// si el visitante cambia de app o recarga, no pierde lo que cargó
+const GUARDA = 'bruno-reserva';
+const guardar = () => { try { sessionStorage.setItem(GUARDA, JSON.stringify({ n: $('#nombre').value, d: day.value, h: hourValue(), p: personas.value })); } catch (e) {} };
+(() => {
+  let g; try { g = JSON.parse(sessionStorage.getItem(GUARDA)); } catch (e) {}
+  if (!g) return;
+  $('#nombre').value = g.n || '';
+  if (g.p) personas.value = g.p;
+  if (g.d && g.d >= hoy() && horariosDe(g.d).length) {
+    day.value = g.d;
+    $('#dia-txt').textContent = new Date(g.d + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    calBtn.classList.add('lleno');
+    slots();
+    const h = hourBox.querySelector(`input[value="${g.h}"]`);
+    if (h) h.checked = true;
+  }
+})();
+$('#form').addEventListener('input', guardar);
+$('#form').addEventListener('change', guardar);
+document.querySelectorAll('.contador button').forEach(b => b.addEventListener('click', guardar));
 
 $('#form').onsubmit = e => {
   e.preventDefault();
@@ -234,17 +242,36 @@ $('#form').onsubmit = e => {
   slots();
   const name = $('#nombre').value.trim(), people = Number($('#personas').value);
   if (err.textContent) return;
-  if (!name) { err.textContent = 'Escribí tu nombre.'; $('#nombre').focus(); return; }
-  if (!day.value) { err.textContent = 'Elegí el día.'; calBtn.focus(); return; }
-  if (!hourValue()) { err.textContent = 'Elegí la hora.'; (hourBox.querySelector('input') || calBtn).focus(); return; }
-  if (!Number.isInteger(people) || people < 1 || people > 40) { err.textContent = 'Indicá entre 1 y 40 personas.'; $('#personas').focus(); return; }
+  const fallas = [];
+  marcar('nombre', $('#nombre'), name ? '' : 'Escribí tu nombre.');
+  if (!name) fallas.push($('#nombre'));
+  marcar('dia', calBtn, day.value ? '' : 'Elegí el día.');
+  if (!day.value) fallas.push(calBtn);
+  const sinHora = day.value && !hourValue();
+  marcar('hora', $('.horas-f'), sinHora ? 'Elegí la hora.' : '');
+  if (sinHora) fallas.push(hourBox.querySelector('input') || calBtn);
+  const malas = !Number.isInteger(people) || people < 1 || people > 40;
+  marcar('personas', personas, malas ? 'Indicá entre 1 y 40 personas.' : '');
+  if (malas) fallas.push(personas);
+  if (fallas.length) { err.textContent = fallas.length > 1 ? 'Revisá los campos marcados.' : ''; fallas[0].focus(); return; }
+  guardar();
   const when = new Date(day.value + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   const text = `Mesa para ${people} a nombre de ${name}, el ${when} a las ${hourValue()}.`;
   const link = (label, href) => Object.assign(document.createElement('a'), { className: 'pill', textContent: label, href });
-  $('#resumen').textContent = text + (WHATSAPP ? ' Envianos el mensaje para confirmarla.' : ' Llamanos para confirmarla.');
-  $('#acciones').replaceChildren(...(WHATSAPP
-    ? [link('Enviar por WhatsApp', `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero reservar. ' + text)}`)]
-    : [link('Llamar al 421-2396', 'tel:+543414212396'), link('Llamar al 447-6547', 'tel:+543414476547')]));
+  // en compu el teléfono no se puede tocar: se muestran los números grandes y se pueden copiar los datos
+  const tocable = matchMedia('(hover:none) and (pointer:coarse)').matches;
+  $('#resumen').textContent = text + (WHATSAPP ? ' Envianos el mensaje para confirmarla.' : tocable ? ' Llamanos para confirmarla.' : ' Llamanos a cualquiera de estos números para confirmarla.');
+  let acciones;
+  if (WHATSAPP) acciones = [link('Enviar por WhatsApp', `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero reservar. ' + text)}`)];
+  else if (tocable) acciones = [link('Llamar al 421-2396', 'tel:+543414212396'), link('Llamar al 447-6547', 'tel:+543414476547')];
+  else {
+    const nums = Object.assign(document.createElement('p'), { className: 'tel-grande' });
+    nums.append(Object.assign(document.createElement('a'), { href: 'tel:+543414212396', textContent: '0341 421-2396' }), Object.assign(document.createElement('a'), { href: 'tel:+543414476547', textContent: '0341 447-6547' }));
+    const copiar = Object.assign(document.createElement('button'), { type: 'button', className: 'pill pill-copiar', textContent: 'Copiar los datos de la reserva' });
+    copiar.onclick = () => navigator.clipboard?.writeText(text).then(() => { copiar.textContent = 'Copiados'; setTimeout(() => { copiar.textContent = 'Copiar los datos de la reserva'; }, 2000); });
+    acciones = [nums, copiar];
+  }
+  $('#acciones').replaceChildren(...acciones);
   $('#listo').hidden = false;
   $('#listo').focus();
 };
@@ -258,12 +285,13 @@ platos.forEach((li, i) => { li.classList.add('espera'); li.style.setProperty('--
 
 // ficha de cada plato. Solo datos que ya están en la web; completar con lo que confirme la cantina.
 const PRECIO = 'Consultá el valor vigente al reservar.';
+const REF = p => `${p}, precio de referencia de la carta.`;
 const CASERA = 'Amasada acá, todos los días.';
 const FICHAS = {
-  'lasana': { cat: 'Pastas', nombre: 'Lasaña con tuco', bajada: 'Una de las que nos hicieron conocidos.', datos: [['Lleva', 'Jamón, queso, huevo, carne y verdura.'], ['Salsa', 'Tuco.'], ['La pasta', CASERA], ['Precio', PRECIO]] },
-  'tallarines-bolognesa': { cat: 'Pastas', nombre: 'Tallarines bolognesa', bajada: 'Tallarines al huevo, hechos en casa.', datos: [['La pasta', 'Al huevo. ' + CASERA], ['Salsa', 'Bolognesa.'], ['Otras salsas', 'Hay 22 para elegir.'], ['Precio', PRECIO]] },
+  'lasana': { cat: 'Pastas', nombre: 'Lasaña con tuco', bajada: 'Una de las que nos hicieron conocidos.', datos: [['Lleva', 'Jamón, queso, huevo, carne y verdura.'], ['Salsa', 'Tuco.'], ['La pasta', CASERA], ['Precio', REF('$22.500')]] },
+  'tallarines-bolognesa': { cat: 'Pastas', nombre: 'Tallarines bolognesa', bajada: 'Tallarines al huevo, hechos en casa.', datos: [['La pasta', 'Al huevo. ' + CASERA], ['Salsa', 'Bolognesa.'], ['Otras salsas', 'Hay 22 para elegir.'], ['Precio', REF('$20.000')]] },
   'sorrentinos': { cat: 'Pastas', nombre: 'Sorrentinos', bajada: 'Rellenos de jamón y queso.', datos: [['Relleno', 'Jamón y queso.'], ['Salsa', 'La que elijas: hay 22.'], ['La pasta', CASERA], ['Precio', PRECIO]] },
-  'lomo-champignon': { cat: 'Carnes', nombre: 'Lomo al champignon', bajada: 'Bruno no es solo pasta.', datos: [['Lleva', 'Lomo con salsa y papas.'], ['Categoría', 'Carnes.'], ['Precio', PRECIO]] }
+  'lomo-champignon': { cat: 'Carnes', nombre: 'Lomo al champignon', bajada: 'Bruno no es solo pasta.', datos: [['Lleva', 'Lomo con salsa y papas.'], ['Categoría', 'Carnes.'], ['Precio', REF('$29.000')]] }
 };
 const ficha = document.getElementById('ficha');
 let origen = null;
@@ -387,4 +415,17 @@ cuadros.forEach(c => {
     else { img.addEventListener('load', prender, { once: true }); img.addEventListener('error', prender, { once: true }); }
   }), { threshold: .35 });
   ojo.observe(sec);
+})();
+
+// carta en celular: las pestañas que no entran se asoman con un fundido en el borde
+(() => {
+  const t = document.querySelector('.tabs');
+  if (!t) return;
+  const ver = () => {
+    t.classList.toggle('hay-mas', t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+    t.classList.toggle('hay-antes', t.scrollLeft > 4);
+  };
+  t.addEventListener('scroll', ver, { passive: true });
+  addEventListener('resize', ver);
+  ver();
 })();
