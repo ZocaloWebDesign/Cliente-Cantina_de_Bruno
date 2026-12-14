@@ -317,3 +317,13 @@ cuadros.forEach(c => {
     hero.classList.add('con-3d'); arrancar();
   }).catch(() => {});
 })();
+
+// la esquina: el mapa chico abre el mapa grande (se carga recién al abrirlo)
+(() => {
+  const btn = document.querySelector('.mapa-mini'), dlg = document.getElementById('mapa-dialogo');
+  if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
+  const ifr = dlg.querySelector('iframe');
+  btn.addEventListener('click', () => { if (!ifr.src) ifr.src = ifr.dataset.src; dlg.showModal(); });
+  dlg.querySelector('.mapa-cerrar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
