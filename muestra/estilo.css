@@ -259,10 +259,10 @@ body.sin-scroll{overflow:hidden}
 .fatto-mesa{position:absolute;inset:0}
 .fm{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,20,.3))}
 .fm.a{width:clamp(360px,44vw,680px);left:38%;top:50%;transform:translateY(-50%) rotate(-8deg)}
-.fm.b{width:clamp(220px,24vw,380px);right:-6%;top:-10%;transform:rotate(14deg)}
-.fm.c{width:clamp(200px,22vw,340px);left:-5%;top:-12%;transform:rotate(-12deg)}
-.fm.d{width:clamp(220px,24vw,380px);left:-6%;bottom:-14%;transform:rotate(20deg)}
-.fm.e{width:clamp(240px,26vw,400px);right:-7%;bottom:-16%;transform:rotate(-6deg)}
+.fm.b{width:clamp(220px,24vw,380px);right:1%;top:-3%;transform:rotate(14deg)}
+.fm.c{width:clamp(200px,22vw,340px);left:0;top:-5%;transform:rotate(-12deg)}
+.fm.d{width:clamp(220px,24vw,380px);left:-1%;bottom:-6%;transform:rotate(20deg)}
+.fm.e{width:clamp(240px,26vw,400px);right:0;bottom:-7%;transform:rotate(-6deg)}
 .fatto-tarjeta{position:relative;z-index:2;max-width:430px;padding:clamp(28px,3.4vw,48px);border-radius:24px;background:rgba(255,255,255,.58);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 20px 60px rgba(60,40,20,.18);color:var(--negro)}
 .fatto-tarjeta h2{margin-bottom:14px}
 .fatto-tarjeta p{margin-bottom:16px}
@@ -557,9 +557,51 @@ html{scroll-behavior:auto}
 .resenas{isolation:isolate}
 .resenas::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--verde-t) url(fotos/texturas/mantel.webp) 0 0/420px;background-blend-mode:luminosity;pointer-events:none}
 .carta{background:linear-gradient(rgba(240,237,230,.5),rgba(240,237,230,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
-.carta .caja{background:var(--blanco);box-shadow:0 24px 50px -34px rgba(60,50,30,.45)}
-.carta .tabs{background:var(--blanco)}
-.medialuna{background:var(--rojo) url(fotos/texturas/rojo.webp) 0 0/320px;background-blend-mode:soft-light}
 footer{background:linear-gradient(rgba(22,21,18,.8),rgba(22,21,18,.86)),url(fotos/texturas/zocalo.webp) 0 0/380px,var(--negro)}
-.take{position:relative;overflow:hidden;padding-top:calc(var(--toldo,58px) + 22px)!important}
-.take::before{content:"";position:absolute;inset:0 0 auto;height:var(--toldo,58px);background:url(fotos/texturas/tejas.webp) 0 0/240px,#2f3032;box-shadow:0 10px 18px -8px rgba(0,0,0,.45);-webkit-mask:radial-gradient(14px 10px at 50% 100%,transparent 98%,#000) 0 0/28px 100% repeat-x;mask:radial-gradient(14px 10px at 50% 100%,transparent 98%,#000) 0 0/28px 100% repeat-x}
+
+/* ===================== CARTA: pizarra de la puerta =====================
+   Marco de madera (el parquet del salón) y pizarra verde con tiza. */
+.carta .caja{--piz:#0F3A22;--tiza:#F4F0E4;--tiza-2:rgba(244,240,228,.74);--tiza-roja:#FFB0A3;position:relative;border:clamp(14px,1.5vw,22px) solid transparent;border-radius:16px;
+  background:radial-gradient(ellipse 60% 45% at 28% 18%,rgba(255,255,255,.07),transparent 70%) padding-box,radial-gradient(ellipse 50% 40% at 78% 82%,rgba(255,255,255,.05),transparent 70%) padding-box,linear-gradient(var(--piz),var(--piz)) padding-box,
+  linear-gradient(rgba(70,35,12,.35),rgba(40,20,6,.45)) border-box,url(fotos/texturas/parquet.webp) 0 0/260px border-box;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 10px 40px rgba(0,0,0,.45),0 30px 60px -30px rgba(50,35,15,.6),0 4px 0 rgba(0,0,0,.08);color:var(--tiza-2)}
+.carta .caja::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:url(fotos/texturas/revoque.webp) 0 0/300px;mix-blend-mode:soft-light;opacity:.18}
+.carta .caja>*{position:relative}
+.carta .carta-cab h2{color:var(--tiza);font-size:clamp(2.8rem,5vw,4.2rem);text-shadow:0 0 1px rgba(244,240,228,.6)}
+.carta .carta-cab h2::after{content:"";display:block;width:84px;height:4px;margin:.9rem auto 0;border-radius:2px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--tiza) 0 66.6%,var(--rojo) 0)}
+.carta .carta-cab p{color:var(--tiza-2)}
+.carta .tabs{background:var(--piz);border-radius:999px}
+.carta .tabs button{color:var(--tiza);border-color:rgba(244,240,228,.4)}
+.carta .tabs button:hover{background:rgba(244,240,228,.1)}
+.carta .tabs button[aria-pressed=true]{background:var(--tiza);border-color:var(--tiza);color:var(--piz)}
+.carta .tabs :focus-visible{outline-color:var(--tiza-roja)}
+.carta .cat h3{color:var(--tiza)}
+.carta .precios li{color:var(--tiza);border-bottom:1.5px dashed rgba(244,240,228,.16)}
+.carta .precios li::after{border-bottom-color:rgba(244,240,228,.3)}
+.carta .precios b{color:var(--tiza-roja)}
+.carta .aclara{color:var(--tiza-2)}
+
+/* ===================== NOSOTROS: la pared roja del salón con cuadros ===================== */
+.historia-caja{background:linear-gradient(rgba(120,8,0,.32),rgba(90,6,0,.42)),url(fotos/texturas/rojo.webp) 0 0/420px,var(--rojo-2);border:0;box-shadow:inset 0 -26px 0 rgba(0,0,0,.18),inset 0 0 80px rgba(40,0,0,.35);color:var(--blanco)}
+.medialuna{display:none}
+.historia-txt h2{color:var(--blanco)}
+.historia .resalte{box-shadow:0 8px 24px rgba(40,0,0,.3)}
+.historia .btn-verde{background:var(--blanco);color:var(--verde-t);--hv-bg:var(--verde);--hv-tx:var(--blanco)}
+.historia :focus-visible{outline-color:var(--blanco)}
+.ovalo{width:min(78%,380px)}
+.ovalo img,.historia-plato{border:clamp(10px,1.1vw,14px) solid transparent;background:linear-gradient(#F4EFE2,#F4EFE2) padding-box,linear-gradient(rgba(50,25,8,.35),rgba(30,14,4,.5)) border-box,url(fotos/texturas/parquet.webp) 0 0/160px border-box;padding:clamp(8px,1vw,14px);box-shadow:0 24px 40px -18px rgba(30,0,0,.75)}
+.ovalo img{aspect-ratio:4/5;border-radius:4px;transform:rotate(1.5deg)}
+.ovalo figcaption{width:max-content;margin:18px auto 0;padding:5px 16px;border-radius:3px;background:linear-gradient(#E9D7A6,#C9A961);color:#3A2A0C;font-size:13px;letter-spacing:.04em;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.historia-plato{border-radius:4px;aspect-ratio:1;object-fit:cover;width:clamp(130px,12vw,180px);border-width:10px;padding:8px;transform:rotate(-5deg)}
+@media(min-width:900px){.historia-caja{padding-inline:clamp(48px,7vw,120px)}.historia-plato{left:-2%;bottom:-150px}}
+
+/* ===================== RESERVAR: la entrada, bajo el toldo ===================== */
+.reservar{padding:clamp(3rem,6vw,5rem) 12px clamp(4rem,7vw,6rem);background:linear-gradient(rgba(240,237,230,.45),rgba(240,237,230,.45)),url(fotos/texturas/revoque.webp) 0 0/420px,#ECE8DE}
+.reservar-in::before{content:"";grid-column:1/-1;height:clamp(56px,6vw,76px);margin:0 -10px 6px;background:url(fotos/texturas/tejas.webp) 0 0/240px,#2f3032;border-radius:10px 10px 0 0;filter:drop-shadow(0 12px 10px rgba(0,0,0,.35));-webkit-mask:radial-gradient(16px 12px at 50% 100%,transparent 98%,#000) 0 0/32px 100% repeat-x;mask:radial-gradient(16px 12px at 50% 100%,transparent 98%,#000) 0 0/32px 100% repeat-x}
+.form-caja{background:var(--blanco);box-shadow:0 30px 60px -36px rgba(50,40,20,.55);border-top:6px solid var(--verde)}
+.form-caja input,.form-caja .campo,.form-caja .contador,.form-caja .horas-f .chips label{background:#F5F3EC}
+.take{background:linear-gradient(rgba(120,8,0,.3),rgba(90,6,0,.4)),url(fotos/texturas/rojo.webp) 0 0/360px,var(--rojo-2);color:var(--blanco);box-shadow:0 30px 60px -36px rgba(60,10,0,.6)}
+.take h3{color:var(--blanco)}
+.take p{color:rgba(255,255,255,.88)}
+.take a{color:var(--blanco)}
+.take :focus-visible{outline-color:var(--blanco)}
