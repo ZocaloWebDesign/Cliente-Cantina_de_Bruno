@@ -221,7 +221,12 @@ body.sin-scroll{overflow:hidden}
 .estado{font-weight:700;color:var(--verde-t);background:var(--blanco);border-radius:999px;padding:6px 16px;font-size:14px}
 .estado::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--rojo);vertical-align:middle}
 .estado.si::before{background:var(--verde);box-shadow:0 0 0 4px rgba(2,117,38,.22)}
-@media(min-width:900px){.casa{grid-template-columns:1fr 1fr}}
+/* la esquina: texto arriba, foto del frente y mapa lado a lado */
+.casa-panel{order:-1}
+.casa-foto img{min-height:0;height:auto;aspect-ratio:1421/826;object-position:55% 50%}
+.casa-mapa{min-height:320px;background:var(--verde-claro)}
+.casa-mapa iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
+@media(min-width:700px){.casa{grid-template-columns:1fr 1fr}.casa-panel{grid-column:1/-1}.casa-foto img{aspect-ratio:auto;height:clamp(340px,36vw,560px)}}
 
 /* ===================== FATTO IN CASA: mesa con platos ===================== */
 .fatto{position:relative;overflow:hidden;background:var(--piedra) radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.45),transparent 60%);min-height:clamp(620px,62vw,900px);display:grid;align-items:center;padding:clamp(2rem,5vw,4rem) clamp(16px,6vw,96px)}
