@@ -327,3 +327,9 @@ cuadros.forEach(c => {
   dlg.querySelector('.mapa-cerrar').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 })();
+
+// la esquina: ?esquina=fondo muestra la opción con la foto de fondo (para comparar)
+(() => {
+  const v = new URLSearchParams(location.search).get('esquina'), sec = document.getElementById('casa');
+  if (sec && v === 'fondo') sec.classList.replace('v-mitad', 'v-fondo');
+})();
