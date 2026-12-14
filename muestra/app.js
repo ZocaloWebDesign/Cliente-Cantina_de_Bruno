@@ -324,6 +324,28 @@ cuadros.forEach(c => {
   if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
   const ifr = dlg.querySelector('iframe');
   btn.addEventListener('click', () => { if (!ifr.src) ifr.src = ifr.dataset.src; dlg.showModal(); });
-  dlg.querySelector('.mapa-cerrar').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const cerrar = () => {
+    if (quieto.matches || dlg.classList.contains('cierra')) return dlg.close();
+    dlg.classList.add('cierra');
+    setTimeout(() => { dlg.classList.remove('cierra'); dlg.close(); }, 160);
+  };
+  dlg.querySelector('.mapa-cerrar').addEventListener('click', cerrar);
+  dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+})();
+
+// la esquina: la casona enciende las luces al entrar en pantalla (una sola vez)
+(() => {
+  const sec = document.getElementById('casa');
+  if (!sec || !('IntersectionObserver' in window)) { sec && sec.classList.add('encendida'); return; }
+  const ojo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    ojo.disconnect();
+    // esperar a que la foto esté cargada: si no, las luces se "encienden" sobre un cuadro vacío
+    const img = sec.querySelector('.casa-foto img'), prender = () => requestAnimationFrame(() => sec.classList.add('encendida'));
+    if (img.complete && img.naturalWidth) prender();
+    else { img.addEventListener('load', prender, { once: true }); img.addEventListener('error', prender, { once: true }); }
+  }), { threshold: .35 });
+  ojo.observe(sec);
 })();
