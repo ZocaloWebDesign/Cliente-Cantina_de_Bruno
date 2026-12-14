@@ -325,11 +325,19 @@ $('#form').onsubmit = e => {
 };
 
 // platos de la casa: suben en cascada al entrar en pantalla
+// Toda la fila aparece junta: los primeros en cascada y los que quedan a la derecha del carrusel
+// ya listos (sin demora y con la foto cargada), así las flechas los muestran al instante.
 const platos = [...document.querySelectorAll('.platos-casa li')];
-const cascada = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('visto'); cascada.unobserve(e.target); }
-}), { threshold: .2 });
-platos.forEach((li, i) => { li.classList.add('espera'); li.style.setProperty('--d', i * .12 + 's'); cascada.observe(li); });
+const filaPlatos = document.querySelector('.platos-casa ul');
+platos.forEach((li, i) => { li.classList.add('espera'); li.style.setProperty('--d', (i < 4 ? i * .12 : 0) + 's'); });
+if (filaPlatos) {
+  const cascada = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    cascada.disconnect();
+    platos.forEach(li => { li.classList.add('visto'); const img = li.querySelector('img'); if (img) img.loading = 'eager'; });
+  }, { threshold: .15 });
+  cascada.observe(filaPlatos);
+}
 
 // carrusel de platos: las flechas avanzan de a un plato y se esconden en los extremos
 (() => {
