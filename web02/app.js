@@ -2,6 +2,27 @@
 const WHATSAPP = '';
 const $ = s => document.querySelector(s);
 
+// apertura: la imagen se abre al bajar y la barra pasa a papel al salir de ella
+const apertura = $('.apertura'), barra = $('.barra');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function alBajar() {
+  const r = apertura.getBoundingClientRect();
+  if (!quieto) apertura.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (innerHeight * .9))).toFixed(3));
+  barra.classList.toggle('papel', r.bottom < 80);
+}
+addEventListener('scroll', alBajar, { passive: true });
+addEventListener('resize', alBajar);
+alBajar();
+
+// las fotos de la apertura se van pasando (hasta que haya video)
+const cuadros = [...document.querySelectorAll('.pelicula img')];
+let cual = 0;
+if (!quieto) setInterval(() => {
+  cuadros[cual].classList.remove('activa');
+  cual = (cual + 1) % cuadros.length;
+  cuadros[cual].classList.add('activa');
+}, 4500);
+
 // las secciones aparecen al entrar en pantalla
 const ojo = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); }

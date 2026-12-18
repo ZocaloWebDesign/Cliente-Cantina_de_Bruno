@@ -7,61 +7,85 @@
 <meta name="robots" content="noindex,nofollow">
 <title>La Cantina de Bruno · Cocina italiana en Rosario</title>
 <meta name="description" content="Cantina italiana en Rosario. Pastas caseras, carnes y vinos en Montevideo 2798, esquina Ovidio Lagos. Carta, horarios y reservas.">
-<meta name="theme-color" content="#f5ecd9">
+<meta name="theme-color" content="#171514">
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Lobster&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Lato:wght@700;900&amp;family=Lobster&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
-  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>Cantina de Bruno</span></a>
-  <nav aria-label="Secciones"><a href="#cocina">Cocina</a><a href="#historia">Historia</a><a href="#menu">Menú</a><a href="#contacto">Contacto</a></nav>
-  <a class="boton" href="#reservas">Reservar</a>
+  <nav aria-label="Secciones"><a href="#cocina">La cocina</a><a href="#menu">La carta</a><a href="#contacto">La esquina</a></nav>
+  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""></a>
+  <a class="pastilla" href="#reservas">Reservar mesa</a>
 </header>
 
 <main id="contenido">
 
-<!-- 01 · INICIO -->
-<section class="inicio" id="inicio">
-  <div class="inicio-txt">
-    <img class="logo-grande" src="fotos/logo.png" width="314" height="314" alt="Logo de Cantina de Bruno">
-    <p class="letra">Benvenuti</p>
-    <h1>La mesa italiana <em>de siempre</em></h1>
-    <p>Pastas amasadas en casa, en la esquina de Montevideo y Ovidio Lagos.</p>
-    <a class="boton" href="#reservas">Reservar una mesa</a>
-  </div>
-  <div class="inicio-foto"><img src="fotos/mesa.webp" width="1000" height="1333" alt="Plato de pasta bolognesa y dos copas de vino tinto en el salón" fetchpriority="high"></div>
-</section>
-
-<div class="separa" aria-hidden="true"><i>✦</i></div>
-
-<!-- 02 · PROPUESTA -->
-<section class="bloque" id="cocina">
-  <header class="titulo sube"><p class="numero">La nostra cucina</p><h2>Nuestra propuesta gastronómica</h2><p>Cocina italiana casera y abundante: pastas, unas 22 salsas, carnes, aves, pescados y una carta de vinos extensa.</p></header>
-  <div class="especiales">
-    <figure class="sube"><img src="fotos/lasana.webp" width="1000" height="1333" alt="Lasaña con tuco" loading="lazy"><figcaption><b>Lasaña con tuco</b>Jamón, queso, huevo, carne y verdura.</figcaption></figure>
-    <figure class="sube"><img src="fotos/sorrentinos.webp" width="1000" height="1332" alt="Fuentes de sorrentinos en la cocina" loading="lazy"><figcaption><b>Sorrentinos</b>Rellenos de jamón y queso.</figcaption></figure>
-    <figure class="sube"><img src="fotos/noquis.webp" width="1000" height="1333" alt="Ñoquis con salsa y queso rallado" loading="lazy"><figcaption><b>Ñoquis</b>Y el 29, con más razón.</figcaption></figure>
-    <figure class="sube"><img src="fotos/carne.webp" width="1000" height="1333" alt="Lomo con salsa y papas" loading="lazy"><figcaption><b>Lomo al champignon</b>Porque no todo es pasta.</figcaption></figure>
+<!-- APERTURA: la imagen arranca enmarcada y se abre a pantalla completa al bajar. Acá va el video cuando exista. -->
+<section class="apertura" id="inicio">
+  <div class="escenario">
+    <div class="pelicula">
+      <img class="activa" src="fotos/amasado.webp" width="903" height="691" alt="Manos amasando sobre la mesa enharinada" fetchpriority="high">
+      <img src="fotos/mesa.webp" width="1000" height="1333" alt="Plato de pasta y dos copas de vino en el salón">
+      <img src="fotos/esquina-noche.webp" width="2000" height="1125" alt="La casona de la Cantina de Bruno de noche">
+    </div>
+    <div class="lema">
+      <p class="ceja">Benvenuti</p>
+      <h1>“La mesa italiana de siempre”</h1>
+    </div>
+    <p class="atajos"><a href="#menu">Ver la carta</a><a href="#reservas">Reservar mesa</a></p>
   </div>
 </section>
 
-<!-- 03 · HISTORIA. Falta que la cantina cuente: año de fundación, quién es Bruno y quién lleva hoy el local. -->
-<section class="historia" id="historia">
-  <img src="fotos/amasado.webp" width="903" height="691" alt="Manos amasando sobre la mesa enharinada" loading="lazy">
+<section class="relato" id="casa">
+  <p class="grande sube">En la esquina de Montevideo y Ovidio Lagos hay una cantina italiana de las de siempre, donde se amasa en casa y se come como en familia.</p>
+  <div class="collage">
+    <figure class="marco sube"><img src="fotos/esquina-noche-1200.webp" width="1200" height="675" alt="Frente de la cantina de noche" loading="lazy"><figcaption><b>Arriba:</b> la casona de la esquina, con las luces encendidas.</figcaption></figure>
+    <div class="sube"><p>Manteles blancos, arañas, botellas a la vista y un piano. Hay quienes vinieron con sus padres y hoy vuelven con sus hijos.</p><p>Detrás de cada plato está nuestra gente: las que amasan, las que cocinan y los mozos que ya conocen el pedido.</p></div>
+    <figure class="marco chica sube"><img src="fotos/equipo.webp" width="1000" height="1333" alt="Las cocineras de la casa" loading="lazy"><figcaption><b>Arriba:</b> el equipo de la cocina.</figcaption></figure>
+  </div>
+</section>
+
+<p class="rombos" aria-hidden="true">◆◆◆◆◆◆◆◆◆◆◆</p>
+
+<section class="costumbres">
+  <p class="bajada">Las costumbres que no se tocan</p>
+  <h2>En lo de Bruno</h2>
+  <div class="fichas">
+    <article class="sube"><img src="fotos/noquis.webp" width="1000" height="1333" alt="Ñoquis con salsa y queso" loading="lazy"><div><h3>Ñoquis del 29</h3><p>Como manda la tradición.</p><a href="#reservas">Reservar</a></div></article>
+    <article class="sube"><img src="fotos/mesa.webp" width="1000" height="1333" alt="Copas de vino tinto en la mesa" loading="lazy"><div><h3>La sobremesa</h3><p>Con una carta de vinos extensa.</p><a href="#menu">Ver la carta</a></div></article>
+    <article class="sube"><img src="fotos/sorrentinos.webp" width="1000" height="1332" alt="Fuentes de sorrentinos en la cocina" loading="lazy"><div><h3>Bruno en casa</h3><p>Take away y delivery por teléfono.</p><a href="tel:+543414212396">Llamar</a></div></article>
+  </div>
+</section>
+
+<section class="cocina" id="cocina">
   <div class="sube">
-    <p class="letra">La famiglia</p>
-    <h2>Nuestra historia</h2>
-    <p>Una cantina italiana de las de siempre, donde se come como en familia. Manteles blancos, arañas, botellas a la vista y un piano.</p>
-    <p>Amasamos acá y cocinamos acá. Detrás de cada plato está nuestra gente, en la cocina y en el salón.</p>
-    <blockquote>“Fuí con mis padres y ahora voy con mis hijos.”<cite>Sonia R. · reseña en Google</cite></blockquote>
+    <p class="ceja">Cocina italiana casera</p>
+    <h2>Fatto in casa</h2>
+    <p>Pastas amasadas acá y unas 22 salsas para elegir: tuco, bolognesa, filetto, champignon, pesto, 4 formaggi y la salsa “Bruno”.</p>
+    <p>Y no todo es pasta. Hay lomo, milanesa, pollo al Marsala, abadejo, arroz con mariscos y postres de los de antes.</p>
+    <p><a class="pastilla" href="#menu">Ver la carta</a></p>
   </div>
-  <img src="fotos/equipo.webp" width="1000" height="1333" alt="Las cocineras de la casa en la cocina" loading="lazy">
+  <div class="fotos">
+    <figure class="marco sube"><img src="fotos/lasana.webp" width="1000" height="1333" alt="Lasaña con tuco" loading="lazy"><figcaption><b>Arriba:</b> la lasaña con tuco.</figcaption></figure>
+    <figure class="marco sube"><img src="fotos/carne.webp" width="1000" height="1333" alt="Lomo con salsa y papas" loading="lazy"><figcaption><b>Arriba:</b> lomo al champignon.</figcaption></figure>
+  </div>
+</section>
+
+<section class="visitas">
+  <p class="bajada">Cuando alguien muy querido elige nuestra mesa</p>
+  <h2>Pasaron por acá</h2>
+  <ul>
+    <li><figure class="marco"><img src="fotos/visita-1-foto.webp" width="510" height="332" alt="Lionel Messi en la cantina" loading="lazy"><figcaption>Lionel Messi</figcaption></figure></li>
+    <li><figure class="marco"><img src="fotos/visita-2.webp" width="821" height="748" alt="Emilia Mernes en el salón" loading="lazy"><figcaption>Emilia Mernes</figcaption></figure></li>
+    <li><figure class="marco"><img src="fotos/visita-3.webp" width="581" height="501" alt="Graciela Borges compartiendo la mesa" loading="lazy"><figcaption>Graciela Borges</figcaption></figure></li>
+    <li><figure class="marco"><img src="fotos/visita-4.webp" width="893" height="857" alt="Andrés Ciro Martínez en el salón" loading="lazy"><figcaption>Andrés Ciro Martínez</figcaption></figure></li>
+  </ul>
 </section>
 
 <!-- 04 · MENÚ -->
@@ -120,7 +144,7 @@
 <!-- 06 · CONTACTO -->
 <section class="contacto" id="contacto">
   <div class="sube">
-    <p class="letra">Ci vediamo</p>
+    <p class="ceja">Ci vediamo</p>
     <h2>Contacto y ubicación</h2>
     <p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p>
     <p><a href="tel:+543414212396">0341 421-2396</a> · <a href="tel:+543414476547">0341 447-6547</a></p>
@@ -137,6 +161,6 @@
   <p>Cantina de Bruno · Montevideo 2798 · Rosario</p>
   <p class="firma">Web by <a href="https://zocalo.digital" target="_blank" rel="noopener">Zócalo</a></p>
 </footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
