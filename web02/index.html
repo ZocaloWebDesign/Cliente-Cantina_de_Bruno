@@ -2,16 +2,16 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Quitar la línea siguiente cuando el cliente apruebe y se publique en su dominio -->
 <meta name="robots" content="noindex,nofollow">
-<title>La Cantina de Bruno · Noche de bodegón</title>
-<meta name="description" content="Cantina italiana en Rosario. Pastas caseras, carnes, pescados y vinos en Montevideo 2798, esquina Ovidio Lagos. Carta, horarios y reservas.">
-<meta name="theme-color" content="#110c0a">
+<title>La Cantina de Bruno · Cocina italiana en Rosario</title>
+<meta name="description" content="Cantina italiana en Rosario. Pastas caseras, carnes y vinos en Montevideo 2798, esquina Ovidio Lagos. Carta, horarios y reservas.">
+<meta name="theme-color" content="#f5ecd9">
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Libre+Franklin:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Lobster&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="estilo.css?v=2">
 </head>
@@ -19,155 +19,123 @@
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
-  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno</span></a>
-  <nav aria-label="Secciones"><a href="#pastas">La cocina</a><a href="#cava">La cava</a><a href="#carta">La carta</a><a href="#esquina">La esquina</a></nav>
-  <a class="boton" href="#reservar">Reservar</a>
+  <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>Cantina de Bruno</span></a>
+  <nav aria-label="Secciones"><a href="#cocina">Cocina</a><a href="#historia">Historia</a><a href="#menu">Menú</a><a href="#contacto">Contacto</a></nav>
+  <a class="boton" href="#reservas">Reservar</a>
 </header>
 
 <main id="contenido">
 
-<section class="portada" id="inicio">
-  <img src="fotos/esquina-noche.webp" srcset="fotos/esquina-noche-1200.webp 1200w, fotos/esquina-noche.webp 2000w" sizes="(max-aspect-ratio:1/1) 180vh, 100vw" width="2000" height="1125" alt="La Cantina de Bruno de noche: casona blanca de esquina con toldos de tejas negras y el salón rojo iluminado" fetchpriority="high">
-  <div class="portada-txt">
-    <p class="sobretitulo">Rosario · Montevideo y Ovidio Lagos</p>
-    <h1>Cuando cae la noche,<br><em>se enciende Bruno</em></h1>
-    <p class="estado" id="estado" hidden></p>
-    <div class="acciones">
-      <a class="boton" href="#reservar">Reservar mesa</a>
-      <a class="boton linea" href="#carta">Ver la carta</a>
-    </div>
+<!-- 01 · INICIO -->
+<section class="inicio" id="inicio">
+  <div class="inicio-txt">
+    <img class="logo-grande" src="fotos/logo.png" width="314" height="314" alt="Logo de Cantina de Bruno">
+    <p class="letra">Benvenuti</p>
+    <h1>La mesa italiana <em>de siempre</em></h1>
+    <p>Pastas amasadas en casa, en la esquina de Montevideo y Ovidio Lagos.</p>
+    <a class="boton" href="#reservas">Reservar una mesa</a>
+  </div>
+  <div class="inicio-foto"><img src="fotos/mesa.webp" width="1000" height="1333" alt="Plato de pasta bolognesa y dos copas de vino tinto en el salón" fetchpriority="high"></div>
+</section>
+
+<div class="separa" aria-hidden="true"><i>✦</i></div>
+
+<!-- 02 · PROPUESTA -->
+<section class="bloque" id="cocina">
+  <header class="titulo sube"><p class="numero">La nostra cucina</p><h2>Nuestra propuesta gastronómica</h2><p>Cocina italiana casera y abundante: pastas, unas 22 salsas, carnes, aves, pescados y una carta de vinos extensa.</p></header>
+  <div class="especiales">
+    <figure class="sube"><img src="fotos/lasana.webp" width="1000" height="1333" alt="Lasaña con tuco" loading="lazy"><figcaption><b>Lasaña con tuco</b>Jamón, queso, huevo, carne y verdura.</figcaption></figure>
+    <figure class="sube"><img src="fotos/sorrentinos.webp" width="1000" height="1332" alt="Fuentes de sorrentinos en la cocina" loading="lazy"><figcaption><b>Sorrentinos</b>Rellenos de jamón y queso.</figcaption></figure>
+    <figure class="sube"><img src="fotos/noquis.webp" width="1000" height="1333" alt="Ñoquis con salsa y queso rallado" loading="lazy"><figcaption><b>Ñoquis</b>Y el 29, con más razón.</figcaption></figure>
+    <figure class="sube"><img src="fotos/carne.webp" width="1000" height="1333" alt="Lomo con salsa y papas" loading="lazy"><figcaption><b>Lomo al champignon</b>Porque no todo es pasta.</figcaption></figure>
   </div>
 </section>
 
-<section class="escenas" id="pastas" aria-label="La cocina">
-  <article class="escena">
-    <img src="fotos/lasana.webp" width="1000" height="1333" alt="Porción de lasaña con tuco en plato blanco" loading="lazy">
+<!-- 03 · HISTORIA. Falta que la cantina cuente: año de fundación, quién es Bruno y quién lleva hoy el local. -->
+<section class="historia" id="historia">
+  <img src="fotos/amasado.webp" width="903" height="691" alt="Manos amasando sobre la mesa enharinada" loading="lazy">
+  <div class="sube">
+    <p class="letra">La famiglia</p>
+    <h2>Nuestra historia</h2>
+    <p>Una cantina italiana de las de siempre, donde se come como en familia. Manteles blancos, arañas, botellas a la vista y un piano.</p>
+    <p>Amasamos acá y cocinamos acá. Detrás de cada plato está nuestra gente, en la cocina y en el salón.</p>
+    <blockquote>“Fuí con mis padres y ahora voy con mis hijos.”<cite>Sonia R. · reseña en Google</cite></blockquote>
+  </div>
+  <img src="fotos/equipo.webp" width="1000" height="1333" alt="Las cocineras de la casa en la cocina" loading="lazy">
+</section>
+
+<!-- 04 · MENÚ -->
+<section class="bloque" id="menu">
+  <header class="titulo sube"><p class="numero">Il menù</p><h2>La carta</h2></header>
+  <div class="carta sube">
     <div>
-      <p class="sobretitulo">Fatto in casa</p>
-      <h2>La lasaña que nos hizo conocidos</h2>
-      <p>Jamón, queso, huevo, carne y verdura, con tuco. La pasta se amasa acá, todos los días.</p>
-      <p class="precio">Lasaña con tuco <b>$22.500</b></p>
+      <h3>Entradas</h3>
+      <ul>
+        <li><span>Sopresata “Bruno”</span><b>$35.000</b></li><li><span>Antipasto “Bruno”</span><b>$72.000</b></li><li><span>Vitel toné</span><b>$28.000</b></li><li><span>Rabas</span><b>$24.000</b></li><li><span>Berenjenas en escabeche</span><b>$10.000</b></li>
+      </ul>
+      <h3>Pastas</h3>
+      <ul>
+        <li><span>Tallarines con tuco</span><b>$17.500</b></li><li><span>Tallarines bolognesa</span><b>$20.000</b></li><li><span>Ñoquis 4 formaggi</span><b>$19.000</b></li><li><span>Lasaña con tuco</span><b>$22.500</b></li><li><span>Canelones con tuco</span><b>$22.500</b></li><li><span>Salsa “Bruno” (2 personas)</span><b>$44.000</b></li>
+      </ul>
+      <h3>Ensaladas</h3>
+      <ul><li><span>Mixta</span><b>$8.000</b></li><li><span>Waldorf</span><b>$19.000</b></li><li><span>Capresse</span><b>$20.000</b></li></ul>
     </div>
-  </article>
-  <article class="escena">
-    <img src="fotos/tallarines.webp" width="1000" height="1000" alt="Tenedor con tallarines y queso rallado frente al salón" loading="lazy">
     <div>
-      <p class="sobretitulo">Al huevo</p>
-      <h2>Tallarines y unas 22 salsas para elegir</h2>
-      <p>Tuco, bolognesa, filetto, champignon, pesto, 4 formaggi y la salsa “Bruno”, para dos.</p>
-      <p class="precio">Tallarines con tuco <b>$17.500</b></p>
+      <h3>Platos principales</h3>
+      <ul>
+        <li><span>Bife de lomo</span><b>$23.000</b></li><li><span>Lomo al champignon</span><b>$29.000</b></li><li><span>Entrecot</span><b>$26.000</b></li><li><span>Milanesa napolitana</span><b>$28.000</b></li><li><span>½ pollo al Marsala</span><b>$23.000</b></li><li><span>Suprema Maryland</span><b>$33.000</b></li><li><span>Filete de abadejo</span><b>$42.000</b></li><li><span>Costeleta a la riojana</span><b>$29.000</b></li><li><span>Arroz con mariscos</span><b>$34.000</b></li>
+      </ul>
+      <h3>Postres</h3>
+      <ul><li><span>Flan casero</span><b>$7.500</b></li><li><span>Tiramisú</span><b>$14.500</b></li><li><span>Don Pedro</span><b>$15.000</b></li><li><span>Copa “Bruno”</span><b>$15.000</b></li></ul>
+      <h3>Bebidas</h3>
+      <ul><li><span>Portillo Malbec</span><b>$13.000</b></li><li><span>Séptima Malbec</span><b>$18.000</b></li><li><span>Fond de Cave Malbec</span><b>$18.500</b></li><li><span>Trumpeter Chardonnay</span><b>$19.000</b></li></ul>
     </div>
-  </article>
-  <article class="escena">
-    <img src="fotos/carne.webp" width="1000" height="1333" alt="Lomo con salsa y papas" loading="lazy">
-    <div>
-      <p class="sobretitulo">No solo pasta</p>
-      <h2>Carnes, aves y pescados</h2>
-      <p>Lomo, entrecot, milanesa, pollo al Marsala, abadejo, rabas y arroz con mariscos.</p>
-      <p class="precio">Lomo al champignon <b>$29.000</b></p>
-    </div>
-  </article>
-</section>
-
-<section class="cava" id="cava">
-  <div class="cava-foto"><img src="fotos/mesa.webp" width="1000" height="1333" alt="Dos copas de vino tinto junto a un plato de pasta en el salón" loading="lazy"></div>
-  <div class="cava-txt">
-    <p class="sobretitulo">La cava</p>
-    <h2>Un buen vino<br>pide sobremesa</h2>
-    <p>Una carta de vinos extensa. Estas son algunas etiquetas, ordenadas por bodega.</p>
-    <dl class="bodegas">
-      <div><dt>Salentein</dt><dd><span>Portillo Malbec</span><b>$13.000</b></dd><dd><span>Salentein Reserve Malbec</span><b>$23.500</b></dd></div>
-      <div><dt>Séptima</dt><dd><span>Séptima Malbec</span><b>$18.000</b></dd><dd><span>Séptima Obra Malbec</span><b>$27.000</b></dd></div>
-      <div><dt>Trapiche</dt><dd><span>Fond de Cave Malbec</span><b>$18.500</b></dd><dd><span>Fond de Cave Sauvignon</span><b>$18.500</b></dd></div>
-      <div><dt>Trumpeter</dt><dd><span>Trumpeter Malbec</span><b>$19.000</b></dd><dd><span>Trumpeter Chardonnay</span><b>$19.000</b></dd></div>
-      <div><dt>Las Perdices</dt><dd><span>Las Perdices Malbec</span><b>$18.000</b></dd><dd><span>Las Perdices Sauvignon</span><b>$18.000</b></dd></div>
-    </dl>
-    <p class="chico">Precios de referencia. Consultá la carta completa y los valores vigentes en el salón.</p>
+    <p class="aclara">Precios de referencia. Consultá los valores vigentes al reservar.</p>
   </div>
 </section>
 
-<section class="carta" id="carta">
-  <h2>La carta</h2>
-  <p class="chico">Selección de platos con precios de referencia. Consultá los valores vigentes al reservar.</p>
-  <div class="carta-cols">
-    <details name="carta" open><summary>Entradas</summary><ul>
-      <li><span>Sopresata “Bruno”</span><b>$35.000</b></li><li><span>Antipasto “Bruno”</span><b>$72.000</b></li><li><span>Vitel toné</span><b>$28.000</b></li><li><span>Rabas</span><b>$24.000</b></li><li><span>Berenjenas en escabeche</span><b>$10.000</b></li></ul></details>
-    <details name="carta"><summary>Pastas</summary><ul>
-      <li><span>Tallarines con tuco</span><b>$17.500</b></li><li><span>Tallarines bolognesa</span><b>$20.000</b></li><li><span>Ñoquis 4 formaggi</span><b>$19.000</b></li><li><span>Lasaña con tuco</span><b>$22.500</b></li><li><span>Canelones con tuco</span><b>$22.500</b></li><li><span>Salsa “Bruno” (2 personas)</span><b>$44.000</b></li></ul></details>
-    <details name="carta"><summary>Carnes</summary><ul>
-      <li><span>Bife de lomo</span><b>$23.000</b></li><li><span>Lomo al champignon</span><b>$29.000</b></li><li><span>Entrecot</span><b>$26.000</b></li><li><span>Milanesa napolitana</span><b>$28.000</b></li><li><span>Escalope al Marsala</span><b>$27.000</b></li></ul></details>
-    <details name="carta"><summary>Aves</summary><ul>
-      <li><span>½ pollo a la plancha</span><b>$19.000</b></li><li><span>½ pollo al Marsala</span><b>$23.000</b></li><li><span>Suprema napolitana</span><b>$25.000</b></li><li><span>Suprema Maryland</span><b>$33.000</b></li></ul></details>
-    <details name="carta"><summary>Pescados</summary><ul>
-      <li><span>Rabas fritas</span><b>$24.000</b></li><li><span>Filete de merluza</span><b>$26.000</b></li><li><span>Filete de abadejo</span><b>$42.000</b></li></ul></details>
-    <details name="carta"><summary>Cerdo y varios</summary><ul>
-      <li><span>Costeleta a la riojana</span><b>$29.000</b></li><li><span>Arroz con mariscos</span><b>$34.000</b></li><li><span>Polenta con albóndigas</span><b>$29.000</b></li></ul></details>
-    <details name="carta"><summary>Ensaladas</summary><ul>
-      <li><span>Mixta</span><b>$8.000</b></li><li><span>Waldorf</span><b>$19.000</b></li><li><span>Capresse</span><b>$20.000</b></li></ul></details>
-    <details name="carta"><summary>Postres</summary><ul>
-      <li><span>Flan casero</span><b>$7.500</b></li><li><span>Tiramisú</span><b>$14.500</b></li><li><span>Don Pedro</span><b>$15.000</b></li><li><span>Copa “Bruno”</span><b>$15.000</b></li></ul></details>
-  </div>
-</section>
-
-<section class="esquina" id="esquina">
-  <figure><img src="fotos/amasado.webp" width="903" height="691" alt="Manos amasando sobre la mesa enharinada" loading="lazy"><figcaption>Se amasa acá</figcaption></figure>
-  <div>
-    <p class="sobretitulo">La esquina de siempre</p>
-    <h2>Manteles blancos, arañas, botellas a la vista y un piano</h2>
-    <p>Una cantina italiana de las de siempre, con platos caseros y abundantes. Detrás de cada uno está nuestra gente, en la cocina y en el salón.</p>
-    <dl class="horas"><div><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd></div><div><dt>Domingo</dt><dd>12:00 a 15:30 · 20:00 a 00:00</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl>
-    <a class="boton linea" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Cómo llegar</a>
-  </div>
-  <figure><img src="fotos/equipo.webp" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy"><figcaption>El equipo de la cocina</figcaption></figure>
-</section>
-
-<section class="visitas" aria-labelledby="visitas-t">
-  <h2 id="visitas-t">Pasaron por acá</h2>
-  <ul>
-    <li><figure><img src="fotos/visita-1-foto.webp" width="510" height="332" alt="Lionel Messi en la cantina" loading="lazy"><figcaption>Lionel Messi</figcaption></figure></li>
-    <li><figure><img src="fotos/visita-2.webp" width="821" height="748" alt="Emilia Mernes en el salón" loading="lazy"><figcaption>Emilia Mernes</figcaption></figure></li>
-    <li><figure><img src="fotos/visita-3.webp" width="581" height="501" alt="Graciela Borges compartiendo la mesa" loading="lazy"><figcaption>Graciela Borges</figcaption></figure></li>
-    <li><figure><img src="fotos/visita-4.webp" width="893" height="857" alt="Andrés Ciro Martínez en la entrada del salón" loading="lazy"><figcaption>Andrés Ciro Martínez</figcaption></figure></li>
-  </ul>
-</section>
-
-<section class="voces" aria-label="Reseñas de Google">
-  <p class="nota"><b>4,5</b> <span aria-hidden="true">★★★★★</span> 3.580 opiniones en Google</p>
-  <ul id="voces">
-    <li><blockquote>“Hoy y siempre el mejor restaurante. Fuí con mis padres y ahora voy con mis hijos.”</blockquote><p>Sonia R.</p></li>
-    <li><blockquote>“La lasagna es de otro mundo, las mejores pastas de Rosario!”</blockquote><p>Juan Cruz D.</p></li>
-    <li><blockquote>“Lugar espectacular para comer 10/10, atención espectacular, todos los mozos unos tipazos.”</blockquote><p>Fausto G.</p></li>
-    <li><blockquote>“Wuau. Qué lugar, de verdad gente. Rico, abundante, cálido, gente espectacular.”</blockquote><p>Nicolás J.</p></li>
-    <li><blockquote>“Excelente lugar. No lo conocía y ahora ya no me interesa conocer otro.”</blockquote><p>José F.</p></li>
-  </ul>
-  <div class="voces-nav" hidden><button type="button" data-ir="-1" aria-label="Reseña anterior">←</button><span id="voces-n" aria-live="polite"></span><button type="button" data-ir="1" aria-label="Reseña siguiente">→</button></div>
-</section>
-
-<section class="reservar" id="reservar">
-  <div class="reservar-caja">
-    <h2>Guardamos tu mesa</h2>
-    <p>Elegí el día y la hora, y confirmás la reserva con una llamada.</p>
+<!-- 05 · RESERVAS -->
+<section class="reservas" id="reservas">
+  <div class="titulo sube"><p class="numero">Prenota</p><h2>Reservá tu mesa</h2><p>Completá tus datos y se arma el mensaje de WhatsApp. La reserva queda confirmada cuando el restaurante te responde.</p></div>
+  <div class="reserva-caja sube">
     <form id="form" novalidate>
-      <label>Nombre<input name="nombre" autocomplete="name" required></label>
-      <label>Día<input name="dia" type="date" required></label>
-      <label>Hora<select name="hora" required><option value="">Elegí el día primero</option></select></label>
+      <label class="ancho">Nombre y apellido<input name="nombre" autocomplete="name" placeholder="Juan Pérez" required></label>
+      <label>Fecha<input name="fecha" type="date" required></label>
+      <label>Horario<select name="horario" required><option value="">Elegí la fecha</option></select></label>
       <label>Personas<input name="personas" type="number" inputmode="numeric" min="1" max="40" value="2" required></label>
-      <p class="error" id="error" role="alert"></p>
-      <button class="boton" type="submit">Ver cómo confirmar</button>
+      <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="341 000-0000" required></label>
+      <p class="error ancho" id="error" role="alert"></p>
+      <button class="boton ancho" type="submit">Preparar mensaje</button>
     </form>
-    <div id="listo" tabindex="-1" hidden>
-      <p id="resumen"></p>
-      <p class="telefonos"><a href="tel:+543414212396">0341 421-2396</a><a href="tel:+543414476547">0341 447-6547</a></p>
+    <div class="chat">
+      <p class="chat-titulo">Tu mensaje</p>
+      <p class="globo" id="mensaje">Completá el formulario y acá vas a ver el mensaje antes de enviarlo.</p>
+      <a class="boton wsp" id="enviar" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+      <p class="chico" id="aviso-wsp" hidden>Falta cargar el número de WhatsApp de la cantina. Por ahora, WhatsApp te deja elegir a quién mandarlo.</p>
+      <p class="chico">También podés reservar por teléfono: <a href="tel:+543414212396">0341 421-2396</a></p>
     </div>
-    <p class="chico">Take away y delivery por teléfono. Los domingos al mediodía, pedidos desde las 11.</p>
   </div>
+</section>
+
+<!-- 06 · CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="sube">
+    <p class="letra">Ci vediamo</p>
+    <h2>Contacto y ubicación</h2>
+    <p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p>
+    <p><a href="tel:+543414212396">0341 421-2396</a> · <a href="tel:+543414476547">0341 447-6547</a></p>
+    <dl><div><dt>Martes a sábado</dt><dd>20:00 a 00:30</dd></div><div><dt>Domingo</dt><dd>12:00 a 15:30 · 20:00 a 00:00</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl>
+    <p class="redes"><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lacantinadebruno" target="_blank" rel="noopener">Facebook</a><a href="#reservas">WhatsApp</a></p>
+  </div>
+  <iframe src="https://www.google.com/maps?q=Restaurante+Bruno,+Montevideo+2798,+Rosario,+Santa+Fe&amp;z=17&amp;output=embed" title="Mapa: Montevideo 2798, Rosario" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 </main>
 
 <footer>
-  <p><b>La Cantina de Bruno</b><br>Montevideo 2798, esquina Av. Ovidio Lagos · Rosario<br>Salón accesible en silla de ruedas. Aceptamos tarjetas.</p>
-  <p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a><br><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p>
-  <p class="firma">Web by <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
+  <img src="fotos/logo.png" width="314" height="314" alt="">
+  <p class="letra">A presto!</p>
+  <p>Cantina de Bruno · Montevideo 2798 · Rosario</p>
+  <p class="firma">Web by <a href="https://zocalo.digital" target="_blank" rel="noopener">Zócalo</a></p>
 </footer>
 <script src="app.js?v=1"></script>
 </body>

@@ -8,7 +8,7 @@ Dos cosas distintas en este repo:
 
 ## Qué hay
 - `web/` — la web del restaurante
-- `web02/` — segundo diseño de la web ("Noche de bodegón"), otra opción para el cliente
+- `web02/` — segundo diseño de la web (editorial, reserva por WhatsApp), en desarrollo: es la que se va ajustando
 - `propuesta/` — la presentación (de ahí salen los PDF)
 - `relevamiento.md` — todo lo que juntamos del local (interno, no mandar al cliente)
 - Los dos PDF: vertical (celular) y horizontal (computadora)
