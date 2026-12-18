@@ -1,0 +1,142 @@
+/* Noche de bodegón: negro cálido, bordó del salón, verde del logo y luz de vela */
+:root{
+  --noche:#110c0a; --mesa:#1b1310; --bordo:#8b1302; --verde:#027526;
+  --crema:#f3e9d8; --humo:#bcae9b; --vela:#e2b46c; --linea:rgb(243 233 216/.16);
+  --titulo:'Cormorant Garamond',Georgia,serif; --texto:'Libre Franklin',system-ui,sans-serif;
+  --margen:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:dark}
+body{background:var(--noche);color:var(--crema);font:400 1rem/1.65 var(--texto);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--titulo);font-weight:500;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.9rem,8vw,7rem)}
+h2{font-size:clamp(2.3rem,5vw,4.4rem);margin-bottom:.45em}
+em{color:var(--vela)}
+.sobretitulo{color:var(--vela);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.chico{color:var(--humo);font-size:.85rem}
+:focus-visible{outline:2px solid var(--vela);outline-offset:3px}
+.saltar{position:absolute;left:-999px}
+.saltar:focus{left:12px;top:12px;z-index:30;background:var(--crema);color:var(--noche);padding:8px 14px}
+
+.boton{display:inline-block;background:var(--bordo);color:var(--crema);border:1px solid var(--bordo);padding:13px 26px;font:600 .82rem var(--texto);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.boton:hover{background:#a81c08}
+.boton.linea{background:transparent;border-color:var(--linea)}
+.boton.linea:hover{border-color:var(--crema)}
+
+.barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--margen);transition:background .3s}
+.barra.solida{background:rgb(17 12 10/.94);box-shadow:0 1px 0 var(--linea)}
+.marca{display:flex;align-items:center;gap:10px;font:600 1.25rem var(--titulo);text-decoration:none}
+.marca img{width:40px;height:40px}
+.barra nav{display:flex;gap:28px;font-size:.88rem}
+.barra nav a{text-decoration:none;color:var(--humo)}
+.barra nav a:hover{color:var(--crema)}
+.barra .boton{padding:9px 18px}
+
+.portada{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
+.portada>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.portada::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--noche) 2%,rgb(17 12 10/.55) 42%,rgb(17 12 10/.1) 70%,rgb(17 12 10/.6))}
+.portada-txt{padding:0 var(--margen) 7vh}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.estado{margin-top:18px;color:var(--humo)}
+.estado::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vela);margin-right:10px}
+.estado.si::before{background:#3ccb62}
+
+/* escenas: cada plato ocupa la pantalla y el siguiente lo tapa */
+.escena{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--noche);box-shadow:0 -30px 60px rgb(0 0 0/.5)}
+.escena:nth-child(2){background:var(--mesa)}
+.escena>img{width:100%;height:100svh;object-fit:cover}
+.escena>div{align-self:center;padding:40px var(--margen);max-width:640px}
+.escena:nth-child(even)>img{order:2}
+.escena p{color:var(--humo);max-width:44ch}
+.escena .sobretitulo{color:var(--vela)}
+.escena .precio{display:flex;justify-content:space-between;gap:16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--linea);color:var(--crema);font:italic 500 1.4rem var(--titulo)}
+
+.cava{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:linear-gradient(160deg,#3a0b06,#1d0706 70%);position:relative}
+.cava-foto img{width:100%;height:100%;object-fit:cover}
+.cava-txt{padding:clamp(72px,10vh,130px) var(--margen)}
+.cava-txt>p{color:#d9c3ae;max-width:46ch}
+.bodegas{margin:36px 0 22px}
+.bodegas>div{display:grid;grid-template-columns:9rem 1fr;gap:4px 20px;padding:18px 0;border-top:1px solid var(--linea)}
+.bodegas dt{grid-row:span 2;font:italic 500 1.5rem var(--titulo);color:var(--vela)}
+.bodegas dd,.carta li{display:flex;justify-content:space-between;gap:14px}
+.bodegas b,.carta b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.carta{padding:clamp(72px,12vh,140px) var(--margen);max-width:1200px;margin:auto}
+.carta-cols{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}
+.carta details{border-top:1px solid var(--linea)}
+.carta summary{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:500 1.9rem var(--titulo);cursor:pointer;list-style:none}
+.carta summary::-webkit-details-marker{display:none}
+.carta summary::after{content:'+';color:var(--vela);font:400 1.5rem var(--texto)}
+.carta details[open] summary::after{content:'−'}
+.carta ul{padding-bottom:20px}
+.carta li{padding:8px 0;color:var(--humo)}
+.carta li b{color:var(--crema)}
+
+.esquina{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(72px,12vh,140px) var(--margen);background:var(--mesa)}
+.esquina figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.esquina h2{font-size:clamp(2rem,3.4vw,3.1rem)}
+.esquina p{color:var(--humo)}
+.esquina .sobretitulo{color:var(--vela)}
+figcaption{margin-top:10px;font:italic 500 1.15rem var(--titulo);color:var(--humo)}
+.horas{margin:26px 0}
+.horas div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--linea)}
+.horas dd{text-align:right}
+
+.visitas{padding:clamp(72px,12vh,140px) var(--margen);text-align:center}
+.visitas ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.visitas figure img{width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.25) brightness(.9);border:1px solid var(--vela);padding:8px;transition:filter .3s}
+.visitas figure:hover img{filter:none}
+
+.voces{padding:clamp(72px,12vh,130px) var(--margen);text-align:center;border-block:1px solid var(--linea)}
+.nota{color:var(--humo)}
+.nota b{font:600 2rem var(--titulo);color:var(--crema)}
+.nota span{color:var(--vela);margin-inline:6px}
+.voces ul{max-width:900px;margin:32px auto 0}
+.voces li+li{margin-top:36px}
+.voces blockquote{font:italic 500 clamp(1.7rem,3.6vw,2.9rem)/1.25 var(--titulo);text-wrap:balance}
+.voces li p{margin-top:14px;color:var(--vela)}
+.voces-nav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:30px;color:var(--humo)}
+.voces-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);background:none;color:var(--crema);font-size:1.1rem;cursor:pointer}
+.js .voces ul{min-height:11rem}
+
+.reservar{padding:clamp(72px,12vh,140px) 20px;background:linear-gradient(rgb(17 12 10/.82),rgb(17 12 10/.92)),url(fotos/sorrentinos.webp) center/cover}
+.reservar-caja{max-width:620px;margin:auto;background:var(--noche);border:1px solid var(--linea);padding:clamp(24px,5vw,52px)}
+.reservar-caja h2{font-size:clamp(2.2rem,4vw,3.2rem)}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 22px}
+#form label{display:grid;gap:6px;font-size:.82rem;color:var(--humo);min-width:0}
+#form input,#form select{width:100%;min-width:0;height:48px;padding:0 12px;background:var(--mesa);border:1px solid var(--linea);border-radius:0;color:var(--crema);font:400 1rem var(--texto)}
+#form [aria-invalid]{border-color:#ff7a66}
+#form .boton,#form .error{grid-column:1/-1}
+.error{color:#ff9c8c;font-size:.9rem}
+.error:empty{display:none}
+#listo{margin-bottom:22px;padding:18px;border:1px solid var(--vela)}
+.telefonos{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:10px;font:600 1.8rem var(--titulo)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;padding:56px var(--margen);color:var(--humo);font-size:.9rem}
+footer b{color:var(--crema);font:600 1.3rem var(--titulo)}
+.firma a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+
+@media (max-width:860px){
+  .barra nav{display:none}
+  .marca span{font-size:1.05rem}
+  .portada>img{object-position:44% center}
+  .escena{display:block;min-height:100svh}
+  .escena>img{position:absolute;inset:0;height:100%}
+  .escena>div{position:absolute;inset:auto 0 0;padding:120px 20px 36px;background:linear-gradient(transparent,rgb(17 12 10/.88) 34%,var(--noche))}
+  .cava,.esquina,.carta-cols{grid-template-columns:minmax(0,1fr)}
+  .cava-foto img{height:60svh}
+  .bodegas>div{grid-template-columns:minmax(0,1fr)}
+  .bodegas dt{grid-row:auto}
+  .visitas ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (max-width:420px){
+  .marca span{display:none}
+  #form{grid-template-columns:minmax(0,1fr)}
+}
+/* pantallas bajas: las escenas pasan sin apilarse para que no se corte el texto */
+@media (max-height:520px){.escena{position:relative}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.escena{position:relative}}
