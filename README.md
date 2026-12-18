@@ -2,30 +2,30 @@
 
 Dos cosas distintas en este repo:
 
-- **`muestra/`** — la web del restaurante (HTML, CSS y JS, sin instalación). **Todavía no está publicada.**
+- **`web/`** — la web del restaurante (HTML, CSS y JS, sin instalación). **Todavía no está publicada.**
 - **`propuesta/`** — la presentación de venta para el cliente (no es la web: son 17 hojas
   que muestran cómo sería). Publicada en https://propuesta-cantina-bruno.vercel.app
 
 ## Qué hay
-- `muestra/` — la web del restaurante
+- `web/` — la web del restaurante
 - `propuesta/` — la presentación (de ahí salen los PDF)
 - `relevamiento.md` — todo lo que juntamos del local (interno, no mandar al cliente)
 - Los dos PDF: vertical (celular) y horizontal (computadora)
 
 ## Verla en tu compu
 ```
-python3 -m http.server 5230 --directory muestra      # la web
+python3 -m http.server 5230 --directory web          # la web
 python3 -m http.server 5231 --directory propuesta    # la presentación
 ```
 Abrir http://localhost:5230 (web) o http://localhost:5231 (presentación)
 
-## La web (`muestra/`)
-- Textos y estructura en `muestra/index.html`, estilos en `muestra/estilo.css`, menú y movimiento en `muestra/app.js`.
-- Fotos en `muestra/fotos/` en `.webp`; platos destacados (PNG sin fondo) en `muestra/fotos/platos/`, fotos de la carta en `muestra/fotos/carta/`.
-- El scroll suave usa Lenis (`muestra/lenis/`, ya incluido, no hay que instalar nada).
+## La web (`web/`)
+- Textos y estructura en `web/index.html`, estilos en `web/estilo.css`, menú y movimiento en `web/app.js`.
+- Fotos en `web/fotos/` en `.webp`; platos destacados (PNG sin fondo) en `web/fotos/platos/`, fotos de la carta en `web/fotos/carta/`.
+- El scroll suave usa Lenis (`web/lenis/`, ya incluido, no hay que instalar nada).
 - Tiene `<meta name="robots" content="noindex,nofollow">`: **sacarlo antes de publicarla
   en el dominio final**, si no Google no la va a mostrar.
-- Para publicarla: subir el contenido de `muestra/` a un hosting que permita uso comercial.
+- Para publicarla: subir el contenido de `web/` a un hosting que permita uso comercial.
 
 ## Modificar la propuesta
 1. `git pull` antes de empezar.
@@ -51,5 +51,5 @@ encabezados `?vertical` (celular) y `?pdf` (computadora).
 - Precios y carta de vinos vigentes (los actuales salen de una carta publicada meses atrás).
 - Fotos de Ciro, Emilia Mernes y Graciela Borges, y permiso para la de Messi.
 - Historia del local y logo en buena calidad.
-- Publicar `muestra/` en un hosting que permita uso comercial (y sacarle el `noindex`).
+- Publicar `web/` en un hosting que permita uso comercial (y sacarle el `noindex`).
 - Bajar el enlace de la propuesta en Vercel cuando se cierre.
