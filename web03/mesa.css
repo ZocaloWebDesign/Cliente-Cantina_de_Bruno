@@ -1,0 +1,26 @@
+/* ===== fatto in casa: los platos llegan a la mesa de afuera hacia adentro, como recién servidos ===== */
+.js .p2-fatto .fm{opacity:0;translate:var(--dx) var(--dy);rotate:var(--giro);scale:1.1;
+  transition:translate 1.15s cubic-bezier(.18,.78,.24,1) var(--t),rotate 1.3s cubic-bezier(.18,.78,.24,1) var(--t),scale .5s cubic-bezier(.3,.6,.3,1) calc(var(--t) + .8s),opacity .35s linear var(--t)}
+.js .p2-fatto.servido .fm{opacity:1;translate:0 0;rotate:0deg;scale:1}
+.p2-fatto .fm.a{--dx:55vw;--dy:30px;--giro:28deg;--t:0s}
+.p2-fatto .fm.c{--dx:-42vw;--dy:-60px;--giro:-34deg;--t:.18s}
+.p2-fatto .fm.b{--dx:42vw;--dy:-60px;--giro:34deg;--t:.34s}
+.p2-fatto .fm.d{--dx:-42vw;--dy:80px;--giro:30deg;--t:.5s}
+.p2-fatto .fm.e{--dx:42vw;--dy:80px;--giro:-30deg;--t:.66s}
+@media(prefers-reduced-motion:reduce){.js .p2-fatto .fm{opacity:1;translate:none;rotate:none;scale:none;transition:none}}
+
+/* división entre secciones: un doblez del mantel (cresta con luz, pliegue y sombra) */
+.p2-historia::before,.p2-fam::before,.p2-cats::before,.p2-res::before,.p2-reservar::before,.p2-serv::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%2096%27%20preserveAspectRatio%3D%27none%27%3E%3Cfilter%20id%3D%27a%27%20x%3D%27-5%25%27%20y%3D%27-100%25%27%20width%3D%27110%25%27%20height%3D%27300%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%279%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-5%25%27%20y%3D%27-100%25%27%20width%3D%27110%25%27%20height%3D%27300%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%273.5%27/%3E%3C/filter%3E%3Cpath%20d%3D%27M0%2059C180%2055%20300%2067%20480%2061S800%2052%20980%2061S1300%2067%201440%2057%27%20fill%3D%27none%27%20stroke%3D%27%23230002%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%2724%27%20filter%3D%27url%28%23a%29%27/%3E%3Cpath%20d%3D%27M0%2035C180%2031%20300%2043%20480%2037S800%2028%20980%2037S1300%2043%201440%2033%27%20fill%3D%27none%27%20stroke%3D%27%23ffd6c8%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%2713%27%20filter%3D%27url%28%23b%29%27/%3E%3Cpath%20d%3D%27M0%2046C180%2042%20300%2054%20480%2048S800%2039%20980%2048S1300%2054%201440%2044%27%20fill%3D%27none%27%20stroke%3D%27%23210002%27%20stroke-opacity%3D%27.85%27%20stroke-width%3D%273.5%27/%3E%3Cpath%20d%3D%27M0%2042.4C180%2038.4%20300%2050.4%20480%2044.4S800%2035.4%20980%2044.4S1300%2050.4%201440%2040.4%27%20fill%3D%27none%27%20stroke%3D%27%23ffe4d9%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* cosas servidas sobre la mesa */
+.p2-fatto .fm.cosa{filter:drop-shadow(0 4px 4px rgba(45,0,4,.45)) drop-shadow(0 16px 18px rgba(45,0,4,.45))}
+.p2-fatto .fm.pan{width:clamp(140px,16.5vw,230px);left:31%;top:5%;--dx:-10vw;--dy:-240px;--giro:-40deg;--t:.25s}
+.p2-fatto .fm.copa{width:clamp(96px,10.5vw,150px);left:62%;top:17%;--dx:45vw;--dy:-120px;--giro:20deg;--t:.45s}
+.p2-fatto .fm.servilleta{width:clamp(96px,10.5vw,150px);left:84%;top:36%;rotate:none;--dx:24vw;--dy:0px;--giro:18deg;--t:.75s}
+.p2-fatto .fm.queso{width:clamp(110px,12.5vw,180px);left:47%;top:77%;--dx:4vw;--dy:260px;--giro:45deg;--t:.85s}
+.p2-fatto .fm.copa2{width:clamp(90px,9.5vw,140px);left:33%;top:72%;--dx:-45vw;--dy:120px;--giro:-20deg;--t:1s}
+@media(max-width:760px){
+  .p2-fatto .fm.pan,.p2-fatto .fm.queso,.p2-fatto .fm.copa2{display:none}
+  .p2-fatto .fm.copa{width:78px;left:4%;top:34px}
+  .p2-fatto .fm.servilleta{width:70px;left:6%;top:272px;--dx:-30vw}
+}
