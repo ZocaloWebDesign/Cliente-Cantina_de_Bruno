@@ -235,3 +235,14 @@ html.cargando{overflow:hidden}
 .hero-acc a:hover,.hero-acc a:focus-visible{opacity:.75;letter-spacing:.24em}
 .hero-acc span{width:1px;height:22px;background:#f6f0e6b3}
 @media(max-width:560px){.hero-acc{bottom:24px}.hero-acc a{padding:10px 18px;font-size:14px;letter-spacing:.16em}}
+
+/* Lenis: scroll suave */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* Hero: la imagen se aleja al bajar y se acerca al subir */
+.hero{overflow:hidden}
+.hero>img{transform:scale(var(--z,1.22));transform-origin:50% 50%;will-change:transform}

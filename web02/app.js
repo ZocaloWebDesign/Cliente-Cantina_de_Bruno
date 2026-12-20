@@ -111,3 +111,43 @@ document.querySelectorAll('.plato-b, .plato-b2').forEach(b => b.addEventListener
 ficha.addEventListener('close', () => { document.body.style.overflow = ''; origen?.focus(); });
 ficha.addEventListener('click', e => { if (e.target === ficha || e.target.closest('.cerrar')) ficha.close(); });
 ficha.querySelectorAll('.f-acc a').forEach(a => a.addEventListener('click', () => { origen = null; ficha.close(); }));
+
+
+/* Scroll suave con Lenis */
+(function(){
+  if(typeof Lenis==='undefined')return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var de=document.documentElement;
+  var lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});
+  window.lenis=lenis;
+  if(de.classList.contains('cargando'))lenis.stop();
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+  /* enlaces internos: bajan suave y quedan debajo del header fijo */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+    var h=a.getAttribute('href');
+    if(h==='#'||h==='#inicio'){e.preventDefault();lenis.scrollTo(0);return}
+    var t;try{t=document.querySelector(h)}catch(_){return}
+    if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-84});
+    if(history.replaceState)history.replaceState(null,'',h);
+  });
+  /* la ventana de detalle de cada plato frena el scroll de la página */
+  var f=document.getElementById('ficha');
+  if(f){f.setAttribute('data-lenis-prevent','');
+    new MutationObserver(function(){if(f.hasAttribute('open'))lenis.stop();else if(!de.classList.contains('cargando'))lenis.start()}).observe(f,{attributes:true,attributeFilter:['open']});}
+})();
+
+
+/* Hero: zoom out al bajar el scroll, zoom in al subir */
+(function(){
+  var hero=document.querySelector('.hero');if(!hero)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){hero.style.setProperty('--z',1);return}
+  var MAX=1.22,MIN=1,esperando=false;
+  function pintar(){
+    esperando=false;
+    var h=hero.offsetHeight||1,p=Math.min(Math.max((window.scrollY||0)/h,0),1);
+    hero.style.setProperty('--z',(MAX-(MAX-MIN)*p).toFixed(4));
+  }
+  function pedir(){if(!esperando){esperando=true;requestAnimationFrame(pintar)}}
+  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pintar();
+})();
