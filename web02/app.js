@@ -1,34 +1,6 @@
-// Cuando la cantina confirme su WhatsApp, ponerlo acá con código de país (ej.: '549341...').
+// Cuando la cantina confirme su WhatsApp, ponerlo en WHATSAPP con código de país (ej.: '549341...').
 const WHATSAPP = '';
 const $ = s => document.querySelector(s);
-
-// apertura: la imagen se abre al bajar y la barra pasa a papel al salir de ella
-const apertura = $('.apertura'), barra = $('.barra');
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function alBajar() {
-  const r = apertura.getBoundingClientRect();
-  if (!quieto) apertura.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (innerHeight * .9))).toFixed(3));
-  barra.classList.toggle('papel', r.bottom < 80);
-}
-addEventListener('scroll', alBajar, { passive: true });
-addEventListener('resize', alBajar);
-alBajar();
-
-// las fotos de la apertura se van pasando (hasta que haya video)
-const cuadros = [...document.querySelectorAll('.pelicula img')];
-let cual = 0;
-if (!quieto) setInterval(() => {
-  cuadros[cual].classList.remove('activa');
-  cual = (cual + 1) % cuadros.length;
-  cuadros[cual].classList.add('activa');
-}, 4500);
-
-// las secciones aparecen al entrar en pantalla
-const ojo = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); }
-}));
-document.querySelectorAll('.sube').forEach(el => ojo.observe(el));
-
 // horarios en minutos, por día (0 = domingo). Más de 1440 = pasada la medianoche.
 const HORAS = { 0: [[720, 930], [1200, 1440]], 1: [] };
 for (let d = 2; d <= 6; d++) HORAS[d] = [[1200, 1470]];
@@ -98,3 +70,44 @@ form.addEventListener('submit', e => {
   $('#aviso-wsp').hidden = !!WHATSAPP;
   $('#enviar').focus();
 });
+
+
+// flechas de las filas
+document.querySelectorAll('.carrusel').forEach(c=>{const f=c.querySelector('.fila,.resenas'),a=c.querySelector('.antes'),d=c.querySelector('.despues');
+const estado=()=>{a.disabled=f.scrollLeft<5;d.disabled=f.scrollLeft+f.clientWidth>f.scrollWidth-5};
+a.onclick=()=>f.scrollBy({left:-f.clientWidth*.8});d.onclick=()=>f.scrollBy({left:f.clientWidth*.8});
+f.addEventListener('scroll',estado,{passive:true});addEventListener('resize',estado);addEventListener('load',estado);estado()})
+
+// carta: el fondo cambia según el tipo de plato y cada plato abre su ficha
+const FICHAS = {"tallarines-con-tuco": {"cat": "Pastas", "nombre": "Tallarines con tuco", "bajada": "", "datos": [["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$17.500 · precio de referencia de la carta."]], "foto": ""}, "tallarines-bolognesa": {"cat": "Pastas", "nombre": "Tallarines bolognesa", "bajada": "Tallarines al huevo, hechos en casa.", "datos": [["La pasta", "Al huevo."], ["Salsa", "Bolognesa."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$20.000 · precio de referencia de la carta."]], "foto": "fotos/platos/tallarines-bolognesa-grande.webp"}, "noquis-4-formaggi": {"cat": "Pastas", "nombre": "Ñoquis 4 formaggi", "bajada": "", "datos": [["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$19.000 · precio de referencia de la carta."]], "foto": "fotos/noquis.webp"}, "lasana-con-tuco": {"cat": "Pastas", "nombre": "Lasaña con tuco", "bajada": "Una de las que nos hicieron conocidos.", "datos": [["Lleva", "Jamón, queso, huevo, carne y verdura."], ["Salsa", "Tuco."], ["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$22.500 · precio de referencia de la carta."]], "foto": "fotos/platos/lasana-grande.webp"}, "canelones-con-tuco": {"cat": "Pastas", "nombre": "Canelones con tuco", "bajada": "", "datos": [["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$22.500 · precio de referencia de la carta."]], "foto": ""}, "salsa-bruno-2-personas": {"cat": "Pastas", "nombre": "Salsa “Bruno” (2 personas)", "bajada": "", "datos": [["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "$44.000 · precio de referencia de la carta."]], "foto": ""}, "sorrentinos": {"cat": "Pastas", "nombre": "Sorrentinos", "bajada": "Rellenos de jamón y queso.", "datos": [["Relleno", "Jamón y queso."], ["Salsa", "La que elijas: hay 22."], ["La pasta", "Amasada acá, todos los días."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "Consultá el valor vigente al reservar."]], "foto": "fotos/platos/sorrentinos-grande.webp"}, "tallarines-al-filetto": {"cat": "Pastas", "nombre": "Tallarines al filetto", "bajada": "Tallarines al huevo con salsa filetto.", "datos": [["La pasta", "Al huevo."], ["Salsa", "Filetto."], ["Otras salsas", "Hay 22 para elegir."], ["Categoría", "Pastas"], ["Precio", "Consultá el valor vigente al reservar."]], "foto": "fotos/platos/filetto-grande.webp"}, "sopresata-bruno": {"cat": "Entradas", "nombre": "Sopresata “Bruno”", "bajada": "", "datos": [["Categoría", "Entradas"], ["Precio", "$35.000 · precio de referencia de la carta."]], "foto": ""}, "antipasto-bruno": {"cat": "Entradas", "nombre": "Antipasto “Bruno”", "bajada": "", "datos": [["Categoría", "Entradas"], ["Precio", "$72.000 · precio de referencia de la carta."]], "foto": ""}, "vitel-tone": {"cat": "Entradas", "nombre": "Vitel toné", "bajada": "", "datos": [["Categoría", "Entradas"], ["Precio", "$28.000 · precio de referencia de la carta."]], "foto": ""}, "rabas": {"cat": "Entradas", "nombre": "Rabas", "bajada": "", "datos": [["Categoría", "Entradas"], ["Precio", "$24.000 · precio de referencia de la carta."]], "foto": ""}, "berenjenas-en-escabeche": {"cat": "Entradas", "nombre": "Berenjenas en escabeche", "bajada": "", "datos": [["Categoría", "Entradas"], ["Precio", "$10.000 · precio de referencia de la carta."]], "foto": ""}, "bife-de-lomo": {"cat": "Carnes", "nombre": "Bife de lomo", "bajada": "", "datos": [["Categoría", "Carnes"], ["Precio", "$23.000 · precio de referencia de la carta."]], "foto": ""}, "lomo-al-champignon": {"cat": "Carnes", "nombre": "Lomo al champignon", "bajada": "Bruno no es solo pasta.", "datos": [["Lleva", "Lomo con salsa y papas."], ["Categoría", "Carnes"], ["Precio", "$29.000 · precio de referencia de la carta."]], "foto": "fotos/platos/lomo-champignon-grande.webp"}, "entrecot": {"cat": "Carnes", "nombre": "Entrecot", "bajada": "", "datos": [["Categoría", "Carnes"], ["Precio", "$26.000 · precio de referencia de la carta."]], "foto": ""}, "milanesa-napolitana": {"cat": "Carnes", "nombre": "Milanesa napolitana", "bajada": "", "datos": [["Categoría", "Carnes"], ["Precio", "$28.000 · precio de referencia de la carta."]], "foto": ""}, "escalope-al-marsala": {"cat": "Carnes", "nombre": "Escalope al Marsala", "bajada": "", "datos": [["Categoría", "Carnes"], ["Precio", "$27.000 · precio de referencia de la carta."]], "foto": ""}, "pollo-a-la-plancha": {"cat": "Aves", "nombre": "½ pollo a la plancha", "bajada": "", "datos": [["Categoría", "Aves"], ["Precio", "$19.000 · precio de referencia de la carta."]], "foto": ""}, "pollo-al-marsala": {"cat": "Aves", "nombre": "½ pollo al Marsala", "bajada": "", "datos": [["Categoría", "Aves"], ["Precio", "$23.000 · precio de referencia de la carta."]], "foto": ""}, "suprema-napolitana": {"cat": "Aves", "nombre": "Suprema napolitana", "bajada": "", "datos": [["Categoría", "Aves"], ["Precio", "$25.000 · precio de referencia de la carta."]], "foto": ""}, "suprema-maryland": {"cat": "Aves", "nombre": "Suprema Maryland", "bajada": "", "datos": [["Categoría", "Aves"], ["Precio", "$33.000 · precio de referencia de la carta."]], "foto": ""}, "rabas-fritas": {"cat": "Pescados", "nombre": "Rabas fritas", "bajada": "", "datos": [["Categoría", "Pescados"], ["Precio", "$24.000 · precio de referencia de la carta."]], "foto": ""}, "filete-de-merluza": {"cat": "Pescados", "nombre": "Filete de merluza", "bajada": "", "datos": [["Categoría", "Pescados"], ["Precio", "$26.000 · precio de referencia de la carta."]], "foto": ""}, "filete-de-abadejo": {"cat": "Pescados", "nombre": "Filete de abadejo", "bajada": "", "datos": [["Categoría", "Pescados"], ["Precio", "$42.000 · precio de referencia de la carta."]], "foto": ""}, "cazuela-de-mariscos": {"cat": "Pescados", "nombre": "Cazuela de mariscos", "bajada": "Bruno también es mar.", "datos": [["Lleva", "Langostinos, papas y tomate."], ["Categoría", "Pescados"], ["Precio", "Consultá el valor vigente al reservar."]], "foto": "fotos/platos/cazuela-grande.webp"}, "costeleta-a-la-riojana": {"cat": "Cerdo y varios", "nombre": "Costeleta a la riojana", "bajada": "Con morrones y papas.", "datos": [["Lleva", "Costeleta con morrones, papas y salsa."], ["Categoría", "Cerdo y varios"], ["Precio", "$29.000 · precio de referencia de la carta."]], "foto": "fotos/platos/guiso-grande.webp"}, "arroz-con-mariscos": {"cat": "Cerdo y varios", "nombre": "Arroz con mariscos", "bajada": "", "datos": [["Categoría", "Cerdo y varios"], ["Precio", "$34.000 · precio de referencia de la carta."]], "foto": ""}, "polenta-con-albondigas": {"cat": "Cerdo y varios", "nombre": "Polenta con albóndigas", "bajada": "", "datos": [["Categoría", "Cerdo y varios"], ["Precio", "$29.000 · precio de referencia de la carta."]], "foto": ""}, "mixta": {"cat": "Ensaladas", "nombre": "Mixta", "bajada": "", "datos": [["Categoría", "Ensaladas"], ["Precio", "$8.000 · precio de referencia de la carta."]], "foto": ""}, "waldorf": {"cat": "Ensaladas", "nombre": "Waldorf", "bajada": "", "datos": [["Categoría", "Ensaladas"], ["Precio", "$19.000 · precio de referencia de la carta."]], "foto": ""}, "capresse": {"cat": "Ensaladas", "nombre": "Capresse", "bajada": "", "datos": [["Categoría", "Ensaladas"], ["Precio", "$20.000 · precio de referencia de la carta."]], "foto": ""}, "flan-casero": {"cat": "Postres", "nombre": "Flan casero", "bajada": "", "datos": [["Categoría", "Postres"], ["Precio", "$7.500 · precio de referencia de la carta."]], "foto": ""}, "tiramisu": {"cat": "Postres", "nombre": "Tiramisú", "bajada": "", "datos": [["Categoría", "Postres"], ["Precio", "$14.500 · precio de referencia de la carta."]], "foto": ""}, "don-pedro": {"cat": "Postres", "nombre": "Don Pedro", "bajada": "", "datos": [["Categoría", "Postres"], ["Precio", "$15.000 · precio de referencia de la carta."]], "foto": ""}, "copa-bruno": {"cat": "Postres", "nombre": "Copa “Bruno”", "bajada": "", "datos": [["Categoría", "Postres"], ["Precio", "$15.000 · precio de referencia de la carta."]], "foto": ""}};
+const fondos = [...document.querySelectorAll('.fondo img')];
+const verFondo = k => fondos.forEach(i => i.classList.toggle('on', i.dataset.f === k));
+document.querySelectorAll('.plato-b').forEach(b => {
+  b.addEventListener('mouseenter', () => verFondo(b.dataset.f));
+  b.addEventListener('focus', () => verFondo(b.dataset.f));
+});
+const ficha = $('#ficha');
+let origen = null;
+function abrir(id, btn) {
+  const d = FICHAS[id]; if (!d) return;
+  origen = btn;
+  const foto = $('#f-foto'), img = $('#f-img');
+  foto.classList.toggle('sinfoto', !d.foto);
+  foto.classList.toggle('recorte', d.foto.includes('platos/'));
+  img.src = d.foto || 'fotos/escudo-carta.webp';
+  img.alt = d.foto ? d.nombre : '';
+  $('#f-cat').textContent = d.cat;
+  $('#f-nombre').textContent = d.nombre;
+  $('#f-baj').textContent = d.bajada; $('#f-baj').hidden = !d.bajada;
+  $('#f-datos').replaceChildren(...d.datos.filter(([k]) => k !== 'Categoría').map(([k, v]) => {
+    const f = document.createElement('div');
+    f.append(Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v }));
+    return f;
+  }));
+  ficha.showModal();
+  document.body.style.overflow = 'hidden';
+}
+document.querySelectorAll('.plato-b, .plato-b2').forEach(b => b.addEventListener('click', () => abrir(b.dataset.id, b)));
+ficha.addEventListener('close', () => { document.body.style.overflow = ''; origen?.focus(); });
+ficha.addEventListener('click', e => { if (e.target === ficha || e.target.closest('.cerrar')) ficha.close(); });
+ficha.querySelectorAll('.f-acc a').forEach(a => a.addEventListener('click', () => { origen = null; ficha.close(); }));
