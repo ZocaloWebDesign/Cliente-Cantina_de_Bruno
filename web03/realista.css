@@ -1,0 +1,53 @@
+/* ===================== REALISTA: la carta en papel y el cartel de reservas =====================
+   Va al final de todo: pisa los estilos oscuros solo en estas dos partes. */
+
+/* ---------- 1. LA CARTA: una hoja de papel sobre la mesa ---------- */
+#carta-dlg.p2-carta{width:min(960px,94vw);border-radius:0;background:none;box-shadow:none;overflow:auto;overscroll-behavior:contain}
+#carta-dlg.p2-carta::backdrop{background:linear-gradient(rgba(14,8,4,.86),rgba(14,8,4,.9)),url(fotos/texturas/parquet.webp) 0 0/360px;-webkit-backdrop-filter:none;backdrop-filter:none}
+#carta-dlg .carta{--tx:#2B2117;--tx-2:#6B5B45;--negro:#2B2117;--negro-2:#6B5B45;--verde-t:#1F4A2A;--rojo-2:#9C1C1C;--acento-tx:#9C1C1C;--acento:#9C1C1C;--linea:rgba(31,74,42,.28);--fondo-2:#F3E8CF;--fondo-3:#EADDBE;
+  --papel-c:#F3E8CF;--tinta-c:#2B2117;--blanco:#FFFDF6}
+#carta-dlg .carta .caja{--papel-c:#F4E9D0;--tinta-c:#2B2117;position:relative;max-width:none;margin:6px 0 0;padding:clamp(2.6rem,5vw,4.2rem) clamp(26px,6vw,88px) clamp(1.6rem,3vw,2.4rem);border-radius:2px;color:var(--tinta-c);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(130% 100% at 50% 50%,transparent 52%,rgba(122,84,36,.30) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='1500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .16 0 0 0 .45 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    #F4E9D0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat;background-size:auto,auto,1500px 1500px,260px 260px,auto;background-position:0 0,0 0,50% 0,0 0,0 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(110,80,40,.25),0 2px 3px rgba(0,0,0,.45),0 34px 60px -18px rgba(0,0,0,.9)}
+/* el doblez del medio, como una carta de dos hojas */
+#carta-dlg .carta .caja::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(90deg,transparent calc(50% - 70px),rgba(90,60,22,.14) calc(50% - 14px),rgba(90,60,22,.34) calc(50% - 1px),rgba(255,255,255,.5) calc(50% + 1px),rgba(90,60,22,.14) calc(50% + 12px),transparent calc(50% + 70px))}
+#carta-dlg .carta .caja::before{inset:14px;border:1.5px solid rgba(31,74,42,.6);box-shadow:inset 0 0 0 4px #F4E9D0,inset 0 0 0 5px rgba(31,74,42,.38);border-radius:2px;background:none}
+#carta-dlg .carta .caja>*{position:relative;z-index:1}
+#carta-dlg .carta .escudo{display:block}
+/* tipografía de imprenta, con la tinta apenas corrida */
+#carta-dlg.p2-carta .carta .caja *:not(svg):not(svg *){font-family:var(--serif);font-style:normal;text-shadow:0 0 .6px rgba(43,33,23,.35)}
+#carta-dlg .carta .carta-cab h2{font:italic 600 clamp(2.8rem,5vw,4rem)/1 var(--serif);color:#1F4A2A;letter-spacing:.01em}
+#carta-dlg .carta .carta-cab p{font:italic 500 1.2rem var(--serif);color:#6B5B45}
+#carta-dlg .carta .carta-cab p::before,#carta-dlg .carta .carta-cab p::after{color:#9C1C1C}
+#carta-dlg .carta .tabs{background:transparent;border-block:1px solid rgba(31,74,42,.3);position:static}
+#carta-dlg.p2-carta .carta .tabs button{font:700 13px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#6B5B45;text-shadow:none}
+#carta-dlg .carta .tabs button::before{color:rgba(31,74,42,.45)}
+#carta-dlg .carta .tabs button:hover{color:#1F4A2A;background:none}
+#carta-dlg .carta .tabs button[aria-pressed=true]{color:#9C1C1C;background:none}
+#carta-dlg .carta .cat h3{font:italic 600 clamp(2.2rem,3.4vw,2.9rem)/1 var(--serif);color:#9C1C1C}
+#carta-dlg .carta .precios li{color:#2B2117;border-bottom:0;font:600 clamp(1.18rem,1.5vw,1.32rem)/1.3 var(--serif)}
+#carta-dlg .carta .precios li::after{border-bottom:2px dotted rgba(43,33,23,.4)}
+#carta-dlg .carta .precios b{color:#2B2117;font:700 1.12em var(--serif)}
+#carta-dlg .carta .aclara{color:#6B5B45;font:italic 500 1.02rem var(--serif);border-top:1px solid rgba(31,74,42,.25)}
+#carta-dlg .carta .carta-pie{position:static;background:none;border-top:0;padding:18px 0 0;margin:0 auto;width:min(940px,100%)}
+#carta-dlg .carta .carta-pie a{color:#1F4A2A;text-shadow:none}
+#carta-dlg .carta .carta-pie .carta-ir{background:#9C1C1C;color:#FFFDF6;font-family:var(--texto)}
+#carta-dlg .carta .carta-pie .carta-tel{font:700 1.15rem var(--serif)}
+@media(max-width:620px){#carta-dlg .carta .caja::after{background:none}}
+
+/* arreglos de la carta */
+#carta-dlg.p2-carta .carta .caja h2,#carta-dlg.p2-carta .carta .caja h3{font-family:var(--serif)!important;font-style:italic!important;font-weight:600}
+#carta-dlg.p2-carta .carta .tabs{flex-wrap:wrap!important;justify-content:center!important;overflow:visible;gap:2px 0}
+#carta-dlg.p2-carta .carta .tabs button{padding-inline:11px;letter-spacing:.1em;font-size:12.5px}
+#carta-dlg .carta .caja::before{inset:12px}
+
+#carta-dlg.p2-carta .carta .tabs button{padding-inline:8px;letter-spacing:.06em;font-size:12px}
+#carta-dlg .carta .tabs button::before{left:-3px}
+#carta-dlg .carta .escudo .cinta-txt{font-size:11px;letter-spacing:0}
