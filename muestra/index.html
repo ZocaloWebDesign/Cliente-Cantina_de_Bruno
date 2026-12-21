@@ -16,10 +16,10 @@
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Nunito:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Pinyon+Script&amp;display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="lenis/lenis.css">
-<link rel="stylesheet" href="estilo.css?v=34"><link rel="stylesheet" href="realista.css?v=3"><link rel="stylesheet" href="diseno.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=34"><link rel="stylesheet" href="realista.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"La Cantina de Bruno","servesCuisine":["Italiana","Pastas caseras"],
 "address":{"@type":"PostalAddress","streetAddress":"Montevideo 2798","addressLocality":"Rosario","addressRegion":"Santa Fe","postalCode":"2000","addressCountry":"AR"},
@@ -34,7 +34,7 @@
 <!-- ENCABEZADO: píldoras flotantes -->
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="La Cantina de Bruno, inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno</span></a>
-  <a class="pill btn-reservar reservar-top" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a>
+  <a class="pill reservar-top" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a>
 </header>
 
 <main id="contenido">
@@ -48,7 +48,7 @@
       <h1 style="--i:1">La Cantina de Bruno</h1>
       <p class="bajada" style="--i:2">Pastas caseras, la mesa italiana de siempre</p>
       <div class="acciones" style="--i:3">
-        <a class="btn btn-reservar" href="#reservar">Reservar mesa</a>
+        <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
         <a class="btn btn-linea" href="#carta">Ver la carta</a>
       </div>
     </div>
@@ -56,7 +56,8 @@
 
 <!-- PLATOS DE LA CASA: banda verde claro, texto que corre y platos vistos desde arriba -->
 <section class="platos-casa" id="platos" aria-labelledby="platos-titulo">
-  <h2 class="platos-titulo" id="platos-titulo">Platos de la casa</h2>
+  <h2 class="sr" id="platos-titulo">Platos de la casa</h2>
+  <div class="corre marquesina" aria-hidden="true"><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span><span><i>•</i>Pastas caseras<i>•</i>Fatto in casa</span></div>
   <div class="fila">
     <button class="fila-flecha antes" type="button" aria-label="Ver platos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
     <button class="fila-flecha despues" type="button" aria-label="Ver más platos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
@@ -80,7 +81,7 @@
     <h3 id="ficha-nombre"></h3>
     <p class="bajada" id="ficha-bajada"></p>
     <dl id="ficha-datos"></dl>
-    <div class="acciones"><a class="btn btn-reservar" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
+    <div class="acciones"><a class="btn btn-verde" href="#reservar">Reservar mesa</a><a class="btn btn-punteado" href="#carta">Ver la carta</a></div>
   </div>
 </dialog>
 
@@ -160,10 +161,11 @@
 <!-- FATTO IN CASA: mesa vista desde arriba con platos y una tarjeta translúcida -->
 <section class="fatto" id="fatto">
   <div class="fatto-mesa" aria-hidden="true">
-    <img class="fm a" data-vel="-.06" src="fotos/salon.webp" width="439" height="439" alt="" loading="lazy" decoding="async">
-    <img class="fm b" data-vel=".22" src="fotos/amasado.webp" width="903" height="691" alt="" loading="lazy" decoding="async">
-    <img class="fm c" data-vel="-.18" src="fotos/equipo-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
-    <img class="fm d" data-vel=".16" src="fotos/mesa-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
+    <img class="fm a" data-vel="-.06" src="fotos/platos/tallarines-bolognesa-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+    <img class="fm b" data-vel=".22" src="fotos/platos/cazuela-grande.webp" width="1100" height="1031" alt="" loading="lazy" decoding="async">
+    <img class="fm c" data-vel="-.18" src="fotos/platos/filetto-grande.webp" width="1100" height="1095" alt="" loading="lazy" decoding="async">
+    <img class="fm d" data-vel=".16" src="fotos/platos/guiso-grande.webp" width="1100" height="1038" alt="" loading="lazy" decoding="async">
+    <img class="fm e" data-vel="-.14" src="fotos/platos/lomo-champignon-grande.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
   </div>
   <div class="fatto-tarjeta sube">
     <h2>Fatto in casa</h2>
@@ -179,7 +181,7 @@
     <figure class="historia-foto sube"><img src="fotos/equipo.webp" srcset="fotos/equipo-640.webp 640w, fotos/equipo.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1333" alt="Seis cocineras de la casa sonriendo en la cocina" loading="lazy" decoding="async"><figcaption>El equipo de la cocina</figcaption></figure>
     <div class="historia-txt sube">
       <h2>Una cantina italiana de las de siempre, donde se come <span class="resalte">como en familia</span>, con platos caseros y abundantes.</h2>
-      <a class="btn btn-reservar" href="#reservar">Reservar mesa</a>
+      <a class="btn btn-verde" href="#reservar">Reservar mesa</a>
     </div>
   </div>
 </section>
@@ -213,7 +215,6 @@ FIN NOSOTROS -->
 
 <!-- RESEÑAS: fragmentos de reseñas reales de Google (5 estrellas), tomadas el 11/12 y el 14/12/2026 -->
 <section class="resenas" id="resenas" aria-label="Reseñas de Google">
-  <div class="resenas-cab sube"><p class="nota"><b>4,5</b><span class="nota-est" aria-hidden="true">★★★★★</span><span>3.580 opiniones en Google</span></p></div>
   <ul class="tarjetas">
     <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Mi lugar favorito para comer pastas. (…) Además de que son platos abundantes.”</blockquote><p class="quien">Malena A. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lasana.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Pastas de la casa</b><span>Amasadas acá</span></p></div></li>
     <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“La lasagna es de otro mundo, las mejores pastas de Rosario!”</blockquote><p class="quien">Juan Cruz D. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/lasana-640.webp" width="640" height="853" alt="" loading="lazy" decoding="async"><p><b>Lasaña con tuco</b><span>$22.500</span></p></div></li>
@@ -235,6 +236,7 @@ FIN NOSOTROS -->
     <li class="sube"><p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Excelente lugar, muy linda estética y la atención es impecable.”</blockquote><p class="quien">Oriana O. <span>· Reseña en Google</span></p><div class="sobre"><img src="fotos/platos/lomo-champignon.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><p><b>Lomo al champignon</b><span>$29.000</span></p></div></li>
   </ul>
   <div class="resenas-pie sube">
+    <p class="nota"><b>4,5</b><span class="nota-est" aria-hidden="true">★★★★★</span><span>3.580 opiniones en Google</span></p>
     <p class="otras">Tripadvisor: 4,2 con 855 opiniones · puesto 11 de 597 en Rosario <span class="fecha">· Datos de diciembre de 2026</span></p>
     <a class="btn btn-punteado" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bruno+Montevideo+2798+Rosario">Leer todas las reseñas <i class="flecha" aria-hidden="true"></i></a>
   </div>
@@ -283,7 +285,7 @@ FIN NOSOTROS -->
         <label for="personas">Personas</label>
         <div class="contador"><button type="button" data-paso="-1" aria-label="Una persona menos">−</button><input id="personas" aria-describedby="e-personas" type="number" inputmode="numeric" min="1" max="40" value="2" required><button type="button" data-paso="1" aria-label="Una persona más">+</button></div><p class="error-campo" id="e-personas" hidden></p>
         <p id="error" class="error" role="alert"></p>
-        <button class="btn btn-reservar" type="submit">Ver cómo confirmar <i class="flecha" aria-hidden="true"></i></button>
+        <button class="btn btn-verde" type="submit">Ver cómo confirmar <i class="flecha" aria-hidden="true"></i></button>
       </form>
       <div id="listo" class="listo" tabindex="-1" hidden><h3>Tu reserva, lista para confirmar</h3><p id="resumen"></p><div id="acciones" class="botones"></div></div>
         </div>
@@ -303,12 +305,12 @@ FIN NOSOTROS -->
     <a class="marca" href="#inicio"><img src="fotos/logo.png" width="314" height="314" alt=""><span>La Cantina de Bruno<small>Pastas caseras en Rosario</small></span></a>
     <div><h3>Cómo llegar</h3><p>Montevideo 2798, esquina Av. Ovidio Lagos<br>Rosario, Santa Fe</p><p>Salón accesible en silla de ruedas. Aceptamos tarjetas.</p><p><a href="tel:+543414212396">0341 421-2396</a><br><a href="tel:+543414476547">0341 447-6547</a></p></div>
     <div><h3>Horarios</h3><p>Martes a sábado<br>20:00 a 00:30</p><p>Domingo<br>12:00 a 15:30 · 20:00 a 00:00</p><p>Pastas amasadas acá todos los días. Y el 29, ñoquis.</p></div>
-    <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill btn-reservar" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a></div>
+    <div><h3>A presto!</h3><p><a href="https://www.instagram.com/lacantinadebruno/" target="_blank" rel="noopener">@lacantinadebruno</a></p><a class="pill crema" href="#reservar">Reservar <i class="flecha" aria-hidden="true"></i></a></div>
   </div>
   <p class="firma"><span>Web by</span> <a href="https://zocalo.digital" target="_blank" rel="noopener"><img src="fotos/zocalo-blanco.svg" width="18" height="18" alt="">Zócalo</a></p>
 </footer>
-<nav class="dock" aria-label="Accesos rápidos"><a class="fuerte btn-reservar" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
+<nav class="dock" aria-label="Accesos rápidos"><a class="fuerte" href="#reservar">Reservar</a><a href="#carta">Carta</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cantina+de+Bruno+Montevideo+2798+Rosario">Llegar</a></nav>
 <script src="lenis/lenis.min.js"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
