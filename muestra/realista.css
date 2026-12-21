@@ -1,0 +1,85 @@
+/* ===================== REALISTA: la carta en papel y la esquina + reservas grabada en la pared ===================== */
+
+/* ---------- 1. LA CARTA: una hoja de papel apoyada sobre una mesa de madera ---------- */
+.carta{background:linear-gradient(rgba(16,9,4,.8),rgba(16,9,4,.86)),url(fotos/texturas/parquet.webp) 0 0/360px,#1d1109;padding-block:clamp(3rem,6vw,5.5rem)}
+.carta .caja{--papel-c:#F4E9D0;--tinta-c:#2B2117;max-width:1060px;border-radius:2px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(130% 100% at 50% 50%,transparent 52%,rgba(122,84,36,.30) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='1500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .16 0 0 0 .45 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    #F4E9D0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat;background-size:auto,auto,1500px 1500px,260px 260px,auto;background-position:0 0,0 0,50% 0,0 0,0 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(110,80,40,.25),9px 11px 0 -3px #E6DABC,9px 11px 0 -2px rgba(110,80,40,.3),0 2px 3px rgba(0,0,0,.45),0 36px 60px -16px rgba(0,0,0,.9)}
+/* el doblez del medio, como una carta de dos hojas */
+.carta .caja::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(90deg,transparent calc(50% - 70px),rgba(90,60,22,.14) calc(50% - 14px),rgba(90,60,22,.34) calc(50% - 1px),rgba(255,255,255,.5) calc(50% + 1px),rgba(90,60,22,.14) calc(50% + 12px),transparent calc(50% + 70px))}
+.carta .caja::before{inset:12px;border:1.5px solid rgba(31,74,42,.6);box-shadow:inset 0 0 0 4px #F4E9D0,inset 0 0 0 5px rgba(31,74,42,.38);border-radius:2px}
+.carta .caja *{text-shadow:0 0 .6px rgba(43,33,23,.35)}
+.carta .carta-cab h2{color:#1F4A2A}
+.carta .carta-cab p,.carta .aclara{color:#6B5B45}
+.carta .tabs{background:transparent}
+.carta .tabs button{color:#6B5B45;text-shadow:none}
+.carta .tabs button[aria-pressed=true]{color:#9C1C1C}
+.carta .cat h3{color:#9C1C1C}
+.carta .precios li,.carta .precios b{color:#2B2117}
+@media(max-width:620px){.carta .caja::after{background:none}}
+
+/* ---------- 2. RESERVAR + LA ESQUINA: una sola sección ---------- */
+.esquina{position:relative;padding:0;background:#E6DDC8;overflow:hidden}
+.esquina .esq-foto{margin:0;position:relative}
+.esquina .esq-foto img{display:block;width:100%;height:clamp(300px,46vw,620px);max-height:none;border-radius:0;box-shadow:none;object-fit:cover;object-position:30% 55%}
+.js .esquina:not(.encendida) .casa-foto img{filter:brightness(.38) saturate(.45) contrast(1.05)}
+.esquina .esq-foto::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(10,7,4,.7))}
+/* cornisa de piedra: el borde entre la casona y la pared */
+.cornisa-p{position:relative;z-index:2;height:clamp(26px,3vw,40px);margin-top:-1px;background:linear-gradient(#F7F2E6,#E3DAC4 55%,#C9BFA6);box-shadow:0 -2px 0 #B8AD92,0 3px 0 #A99E84,0 16px 26px -6px rgba(0,0,0,.5)}
+.pared{position:relative;padding:clamp(3rem,6vw,5.5rem) clamp(16px,4vw,48px) clamp(3.5rem,6vw,5.5rem);
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0,rgba(255,236,190,.55),transparent 70%),
+    radial-gradient(130% 90% at 50% 40%,transparent 55%,rgba(90,64,28,.32)),
+    repeating-linear-gradient(180deg,transparent 0 118px,rgba(70,52,26,.22) 118px 119px,rgba(255,255,255,.55) 119px 121px),
+    linear-gradient(rgba(233,225,208,.5),rgba(233,225,208,.5)),url(fotos/texturas/revoque.webp) 0 0/420px,#E6DDC8}
+.pared-in{position:relative;max-width:1180px;margin:0 auto;display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.pared-in{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+
+/* lo grabado: letras talladas en la pared, con luz desde arriba */
+.grabado{--tallado:#5A4D37;--luz:rgba(255,255,255,.9);--hondo:rgba(48,34,14,.5)}
+.grabado .g-sobre{margin:0 0 8px;font:700 13px/1 var(--texto);letter-spacing:.26em;text-transform:uppercase;color:var(--tallado);text-shadow:0 1px 0 var(--luz),0 -1px 0 var(--hondo)}
+.grabado h2{margin:0 0 22px;font:italic 600 clamp(3rem,6.2vw,5.6rem)/.98 var(--serif);letter-spacing:.005em;color:#4B3F2B;text-shadow:0 2px 1px var(--luz),0 -2px 1px rgba(40,28,10,.55),0 0 2px rgba(40,28,10,.4)}
+/* nicho tallado con el estado: abierto o cerrado */
+.grabado .estado{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:11px 20px 11px 16px;border-radius:3px;font:700 15px/1.3 var(--texto);color:#8F1A12;
+  background:linear-gradient(rgba(60,42,16,.22),rgba(60,42,16,.1));box-shadow:inset 0 4px 8px rgba(40,28,10,.55),inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 var(--luz);text-shadow:0 1px 0 var(--luz)}
+.grabado .estado::before{margin:0;flex:none;width:12px;height:12px;border-radius:50%;background:#C8281C;box-shadow:0 0 0 2px rgba(40,28,10,.4),0 0 9px 2px rgba(200,40,28,.55)}
+.grabado .estado.si{color:#0F5A26}
+.grabado .estado.si::before{background:#2FBF5C;box-shadow:0 0 0 2px rgba(40,28,10,.4),0 0 11px 3px rgba(47,191,92,.65)}
+@media(prefers-reduced-motion:no-preference){.grabado .estado.si::before{animation:luz-ab 2.4s ease-in-out infinite}@keyframes luz-ab{50%{opacity:.55}}}
+.g-dias{list-style:none;margin:0 0 20px;padding:0;max-width:32rem}
+.g-dias li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:10px 0 10px 22px;font:600 1.2rem/1.3 var(--serif);color:var(--tallado);text-shadow:0 1px 0 var(--luz),0 -1px 0 var(--hondo);border-bottom:2px groove rgba(120,100,70,.28)}
+.g-dias li:first-child{border-top:2px groove rgba(120,100,70,.28)}
+.g-dias b{margin-left:auto;font:700 1.12rem var(--serif);color:#43372A}
+.g-dias .cerrado,.g-dias .cerrado b{color:#8F1A12}
+.g-dias li.hoy::before{content:"";position:absolute;left:3px;top:50%;width:9px;height:9px;margin-top:-4.5px;transform:rotate(45deg);background:#9C1C1C;box-shadow:0 1px 0 var(--luz),inset 0 1px 2px rgba(0,0,0,.5)}
+.g-dias li.hoy span{color:#2B2117}
+.g-dir{margin:0 0 14px;font:italic 500 1.08rem var(--serif);color:#5F533E;text-shadow:0 1px 0 var(--luz)}
+.g-pedidos{margin:0 0 20px;font:600 1.1rem/1.5 var(--serif);color:var(--tallado);text-shadow:0 1px 0 var(--luz),0 -1px 0 var(--hondo)}
+.g-pedidos p{font:700 13px/1.4 var(--texto);letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.g-pedidos a{display:inline-block;margin-right:16px;font:700 1.35rem/1.4 var(--serif);color:#43372A;text-decoration:none}
+.g-pedidos a:hover{text-decoration:underline;text-underline-offset:5px}
+.grabado .casa-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:4px}
+.grabado .mapa-mini{box-shadow:0 0 0 3px #EFE7D3,0 0 0 4px rgba(70,52,26,.4),0 10px 18px -8px rgba(40,28,10,.6)}
+.grabado .btn-punteado{color:#43372A;border-color:rgba(70,52,26,.55);background:rgba(255,255,255,.25)}
+
+/* la hoja del formulario, sujeta a la pared con un chinche */
+.comanda{--tx:#2B2117;position:relative;padding:clamp(24px,2.8vw,36px) clamp(20px,2.6vw,34px) clamp(20px,2.4vw,30px);border-radius:2px;color:#2B2117;transform:rotate(.6deg);
+  background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(122,84,36,.22)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .45 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),#F8EFD9;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 3px rgba(0,0,0,.35),0 24px 34px -14px rgba(40,28,10,.7)}
+.chinche{position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#ff8a7e,#c8102e 55%,#6d0714);box-shadow:0 5px 6px rgba(0,0,0,.5),inset 0 -2px 2px rgba(0,0,0,.3)}
+.comanda .form-caja{flex:none;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none}
+.comanda .form-aviso{margin:0 0 10px;font:italic 500 1.12rem/1.4 var(--serif);color:#6B5B45}
+.comanda .btn-verde{background:#9C1C1C;border-color:#9C1C1C;color:#FFFDF6}
+.comanda .btn-verde:hover{background:#7E1414}
+.comanda .horas-f .chips label:has(input:checked){background:var(--verde-t);border-color:var(--verde-t);color:var(--blanco)}
+@media(max-width:899px){.comanda{transform:none}.g-dias b{margin-left:0;flex-basis:100%}}
+@media(max-width:620px){.esquina .esq-foto img{height:300px}}
+.carta .tabs{flex-wrap:nowrap;justify-content:center}
+.carta .tabs button{padding-inline:9px;letter-spacing:.1em;font-size:13px}
+.comanda{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(110,80,40,.22),0 2px 3px rgba(0,0,0,.35),0 24px 34px -14px rgba(40,28,10,.7)}

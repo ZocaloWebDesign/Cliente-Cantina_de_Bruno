@@ -141,6 +141,7 @@ function status() {
     }
   }
   el.textContent = txt;
+  document.querySelectorAll('.g-dias li').forEach(li => li.classList.toggle('hoy', li.dataset.d.split(',').includes(String(day))));
 }
 status();
 setInterval(status, 60000);
@@ -486,7 +487,7 @@ cuadros.forEach(c => {
 
 // la esquina: la casona enciende las luces al entrar en pantalla (una sola vez)
 (() => {
-  const sec = document.getElementById('casa');
+  const sec = document.getElementById('reservar');
   if (!sec || !('IntersectionObserver' in window)) { sec && sec.classList.add('encendida'); return; }
   const ojo = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
