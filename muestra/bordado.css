@@ -1,0 +1,17 @@
+/* Bordado real: fotos del hilo recortadas, cosidas sobre el mantel. El texto sigue en la página para lectores de pantalla y buscadores. */
+.p2-cats .p2-cats-lista{--h:min(.42px,max(.22px,.031vw));gap:4px}
+.p2-cats .p2-cats-lista li button{display:block;padding:0;border:0;border-radius:12px;min-height:0;line-height:1;font-size:12px;color:transparent;text-shadow:none;overflow:hidden;white-space:nowrap;
+  transition:filter .3s,scale .3s var(--ease)}
+.p2-cats .p2-cats-lista li button:hover,.p2-cats .p2-cats-lista li button:focus-visible,.p2-cats .p2-cats-lista li button:active,.p2-cats .p2-cats-lista li button.activa{
+  color:transparent;filter:brightness(1.1) drop-shadow(0 0 9px rgba(255,234,208,.55))}
+.p2-cats .p2-cats-lista li button:active{scale:.98}
+.p2-cats .p2-cats-lista li button[data-cat="0"],.p2-cats .p2-cats-lista li button[data-cat="0"].activa,.p2-cats .p2-cats-lista li button[data-cat="0"]:hover{width:calc(var(--h)*620);height:calc(var(--h)*240);background:url(fotos/bordado/c0.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="1"],.p2-cats .p2-cats-lista li button[data-cat="1"].activa,.p2-cats .p2-cats-lista li button[data-cat="1"]:hover{width:calc(var(--h)*844);height:calc(var(--h)*241);background:url(fotos/bordado/c1.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="2"],.p2-cats .p2-cats-lista li button[data-cat="2"].activa,.p2-cats .p2-cats-lista li button[data-cat="2"]:hover{width:calc(var(--h)*630);height:calc(var(--h)*234);background:url(fotos/bordado/c2.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="3"],.p2-cats .p2-cats-lista li button[data-cat="3"].activa,.p2-cats .p2-cats-lista li button[data-cat="3"]:hover{width:calc(var(--h)*502);height:calc(var(--h)*231);background:url(fotos/bordado/c3.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="4"],.p2-cats .p2-cats-lista li button[data-cat="4"].activa,.p2-cats .p2-cats-lista li button[data-cat="4"]:hover{width:calc(var(--h)*813);height:calc(var(--h)*234);background:url(fotos/bordado/c4.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="5"],.p2-cats .p2-cats-lista li button[data-cat="5"].activa,.p2-cats .p2-cats-lista li button[data-cat="5"]:hover{width:calc(var(--h)*1281);height:calc(var(--h)*309);background:url(fotos/bordado/c5.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="6"],.p2-cats .p2-cats-lista li button[data-cat="6"].activa,.p2-cats .p2-cats-lista li button[data-cat="6"]:hover{width:calc(var(--h)*940);height:calc(var(--h)*238);background:url(fotos/bordado/c6.png) center/100% 100% no-repeat}
+.p2-cats .p2-cats-lista li button[data-cat="7"],.p2-cats .p2-cats-lista li button[data-cat="7"].activa,.p2-cats .p2-cats-lista li button[data-cat="7"]:hover{width:calc(var(--h)*661);height:calc(var(--h)*236);background:url(fotos/bordado/c7.png) center/100% 100% no-repeat}
+.p2-fam .p2-fam-cab h2{width:min(720px,92vw);aspect-ratio:2139/579;margin:0 auto 6px;background:url(fotos/bordado/titulo.png) center/contain no-repeat;color:transparent;text-shadow:none;font-size:14px;overflow:hidden}
+.p2-fam .p2-fam-cab h2 *{color:transparent;text-shadow:none}

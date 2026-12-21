@@ -1,0 +1,102 @@
+/* ===== cuadros reales: fotos de marcos de madera, apoyados sobre el mantel ===== */
+.p2-fam .cuadro figure,.p2-fam .cuadro figure:hover{position:relative;aspect-ratio:1;display:flex;flex-direction:column;margin:0;padding:var(--hueco);border:0;border-image:none;background:none;box-shadow:none;
+  filter:drop-shadow(0 3px 3px rgba(45,0,4,.55)) drop-shadow(0 14px 16px rgba(45,0,4,.5))}
+.p2-fam .cuadro figure::before{content:"";position:absolute;inset:calc(var(--hueco) - 1%);background:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.p2-fam .cuadro figure::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:none;background:var(--marco) center/100% 100% no-repeat}
+.p2-fam .cuadro img{position:relative;flex:1;min-height:0;width:88%;margin:6% 6% 0;aspect-ratio:auto;border:0;object-fit:cover}
+.p2-fam .cuadro figcaption{position:relative;min-height:0;height:21%;flex:none;justify-content:center;padding:0 4px;background:none}
+.p2-fam .cuadro figcaption b{font-size:clamp(.95rem,1.35vw,1.28rem)}
+.c1 figure{--marco:url(fotos/cuadros/marco-1.png);--hueco:14.6%}
+.c2 figure{--marco:url(fotos/cuadros/marco-2.png);--hueco:13.8%}
+.c3 figure{--marco:url(fotos/cuadros/marco-3.png);--hueco:13.1%}
+.c4 figure{--marco:url(fotos/cuadros/marco-4.png);--hueco:12.8%}
+@media(hover:hover){.p2-fam .cuadro figure{transition:translate .35s var(--ease)}.p2-fam .cuadro figure:hover{translate:0 -4px}}
+
+/* ===== ¿dónde estamos? y pie, sobre la misma foto de la esquina ===== */
+.esquina{position:relative;z-index:1;background:#140d0b;color:var(--tx)}
+/* la foto queda quieta en pantalla y sigue detrás del plato; arriba corta derecho contra el mantel */
+.esquina-fondo{position:sticky;top:0;z-index:0;height:100vh;height:100lvh;margin:0 0 -100vh;margin-bottom:-100lvh;overflow:hidden}
+.esquina-fondo img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 60%;opacity:.48}
+/* penumbra a la izquierda para leer: va en la foto, así no se corta donde termina la sección */
+.esquina-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,7,.62),rgba(12,8,7,0) 55%)}
+.esquina .p2-donde{display:grid;grid-template-columns:minmax(0,430px) minmax(0,600px);justify-content:space-between;align-items:center;gap:40px;position:relative;z-index:1;padding:clamp(90px,10vw,140px) clamp(18px,4vw,64px) 40px;font-family:var(--texto);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.esquina .p2-donde .donde-txt{width:auto;margin:0;padding:0}
+.esquina .donde-txt .donde-acc{margin-top:22px}
+.donde-hoy,.donde-ir{min-height:52px;padding:0 34px;font-size:16px;text-shadow:none}
+.esquina .donde-hoy,.esquina .donde-ir{background:#fdf3e6;color:#7a0f17;border-color:transparent}
+.donde-lado{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.donde-lado iframe{display:block;width:100%;height:clamp(320px,36vw,480px);border:0;border-radius:18px;background:#1b1512;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95) contrast(.9)}
+@media(max-width:860px){
+  .esquina .p2-donde{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== pie: plato grande, con la información en la base ===== */
+.pie-marco{position:relative;z-index:1;padding-top:clamp(30px,5vw,80px);overflow:hidden}
+footer.pie-plato{background:none;border:0;border-radius:0;box-shadow:none;margin-block:0}
+/* medio plato entero en una pantalla. La base del plato (donde apoyan los bordes) es un círculo de radio .35·D:
+   la información va adentro, así que su ancho y su altura salen de D */
+.pie-plato{--D:min(1540px,calc(100vw - 24px),calc(200vh - 260px));position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;width:var(--D);min-height:calc(var(--D)*.5);margin-left:calc(50% - var(--D)/2);padding:calc(var(--D)*.15 + 22px) 0 10px;color:#2b211d;text-shadow:none;text-align:center;font:14px/1.45 var(--texto);
+  filter:drop-shadow(0 -3px 5px rgba(0,0,0,.45)) drop-shadow(0 -18px 34px rgba(0,0,0,.5))}
+/* medio plato entero; si el contenido pide más alto (celular), el borde sigue derecho hacia abajo */
+.pie-plato::before,.pie-plato::after{content:"";position:absolute;left:0;right:0;z-index:-1}
+.pie-plato::before{top:0;height:calc(var(--D)*.5);clip-path:circle(calc(var(--D)*.5) at 50% calc(var(--D)*.5));background:url(fotos/plato-pie-hd.jpg?v=2) center/100% 100% no-repeat}
+.pie-plato::after{top:calc(var(--D)*.5 - 1px);bottom:0;background:url(fotos/plato-pie-hd-base.png) center/100% 100% no-repeat}
+.plato-in{width:calc(var(--D)*.52);margin:0 auto}
+.pie-plato a{color:inherit;text-decoration:none}
+.pie-plato a:hover{text-decoration:underline;text-underline-offset:4px}
+.plato-frase{margin:0 0 8px}
+.plato-frase a{display:inline-block;max-width:13ch;font:400 clamp(1.8rem,min(3.6vw,5.6vh),3.3rem)/1.05 "Instrument Serif",var(--titulos);color:#1f4632}
+.plato-frase em{color:#8f121d}
+.plato-tel{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin:0 0 min(1.6vh,16px);font:600 19px var(--home,var(--texto));font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.pie-plato a[href^="tel"],.pie-plato a[href*="instagram"],.plato-base a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.plato-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:min(1.8vh,18px) 0 8px;border-block:1px solid rgba(43,33,29,.18)}
+.plato-cols h3{margin:0 0 8px;font:500 12px var(--home,var(--texto));letter-spacing:.2em;text-transform:uppercase;color:#8f121d}
+.plato-cols p{margin:0 0 4px;text-wrap:balance}
+.plato-base{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 24px;margin-top:6px;font-size:12.5px;color:#5d524c}
+.pie-plato .plato-base p{margin:0;padding:0;border:0;line-height:44px}
+.plato-base img{filter:brightness(0);opacity:.7}
+.pie-plato :focus-visible{outline-color:#8f121d}
+@media(max-width:1100px){
+  .pie-plato{--D:140vw}
+  .plato-in{width:min(640px,82vw)}
+}
+@media(max-width:620px){
+  .plato-cols{grid-template-columns:1fr;gap:8px;padding:10px 0 4px}
+  .plato-cols h3{margin-bottom:2px}
+  .plato-cols p{margin-bottom:1px}
+  .pie-plato{--D:156vw;padding-top:calc(var(--D)*.15 + 6px);padding-bottom:calc(var(--dock) + 6px);line-height:1.35}
+  .plato-in{width:86vw}
+  .plato-frase a{font-size:1.9rem}
+  .plato-tel{margin-bottom:6px;font-size:16px}
+  .plato-base{margin-top:0;gap:0 16px}
+  .pie-plato .plato-base p{line-height:30px}
+  .plato-base a{min-height:30px}
+  .pie-marco{padding-top:16px}
+}
+
+/* compu: el pie ocupa una pantalla (así se ve dónde empieza) y el plato es más ancho que la pantalla.
+   --D y --H los calcula app-2.js */
+@media(min-width:1101px){
+  .pie-marco{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 87px);padding-top:0}
+  .pie-plato{--D:114vw;--H:calc(100vh - 123px);flex:none;min-height:var(--H);justify-content:flex-end;padding:0 0 12px;font-size:15px}
+  .pie-plato::before{height:auto;bottom:-1px;background-position:top center;background-size:var(--D) calc(var(--D)*.5)}
+  .pie-plato::after{content:none}
+  .plato-in{width:min(calc(var(--D)*.5),86vw)}
+  .plato-frase a{font-size:clamp(2.2rem,min(3.8vw,6.4vh),3.8rem)}
+  .plato-tel{font-size:21px;margin-bottom:min(2vh,18px)}
+  .plato-cols{padding:min(2.2vh,22px) 0 10px}
+}
+@media(min-width:1101px) and (max-height:760px){
+  .pie-plato{font-size:14px}
+  .plato-tel{margin-bottom:6px;font-size:19px}
+  .plato-cols{padding:8px 0 2px}
+  .plato-cols p{margin-bottom:2px;line-height:1.35}
+  .pie-plato .plato-base p{line-height:32px}
+  .plato-base a{min-height:32px}
+  .plato-base{margin-top:2px}
+}
+
+/* la frase usa la misma letra que el nombre grabado en el plato (Baskerville SemiBold; fuera de Apple, Libre Baskerville) */
+.pie-plato .plato-frase a{max-width:none;font-family:Baskerville,"Libre Baskerville",serif;font-weight:600;font-size:clamp(1.8rem,min(3vw,5.2vh),3rem);line-height:1.12}
+.plato-frase em{display:block;font-style:normal}
+@media(max-width:620px){.pie-plato .plato-frase a{font-size:1.65rem}}

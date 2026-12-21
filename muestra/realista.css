@@ -1,0 +1,143 @@
+/* ===================== REALISTA: la carta en papel y el cartel de reservas =====================
+   Va al final de todo: pisa los estilos oscuros solo en estas dos partes. */
+
+/* ---------- 1. LA CARTA: una hoja de papel sobre la mesa ---------- */
+#carta-dlg.p2-carta{width:min(960px,94vw);border-radius:0;background:none;box-shadow:none;overflow:auto;overscroll-behavior:contain}
+#carta-dlg.p2-carta::backdrop{background:linear-gradient(rgba(14,8,4,.86),rgba(14,8,4,.9)),url(fotos/texturas/parquet.webp) 0 0/360px;-webkit-backdrop-filter:none;backdrop-filter:none}
+#carta-dlg .carta{--tx:#2B2117;--tx-2:#6B5B45;--negro:#2B2117;--negro-2:#6B5B45;--verde-t:#1F4A2A;--rojo-2:#9C1C1C;--acento-tx:#9C1C1C;--acento:#9C1C1C;--linea:rgba(31,74,42,.28);--fondo-2:#F3E8CF;--fondo-3:#EADDBE;
+  --papel-c:#F3E8CF;--tinta-c:#2B2117;--blanco:#FFFDF6}
+#carta-dlg .carta .caja{--papel-c:#F4E9D0;--tinta-c:#2B2117;position:relative;max-width:none;margin:6px 0 0;padding:clamp(2.6rem,5vw,4.2rem) clamp(26px,6vw,88px) clamp(1.6rem,3vw,2.4rem);border-radius:2px;color:var(--tinta-c);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(130% 100% at 50% 50%,transparent 52%,rgba(122,84,36,.30) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='1500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .16 0 0 0 .45 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    #F4E9D0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat;background-size:auto,auto,1500px 1500px,260px 260px,auto;background-position:0 0,0 0,50% 0,0 0,0 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(110,80,40,.25),0 2px 3px rgba(0,0,0,.45),0 34px 60px -18px rgba(0,0,0,.9)}
+/* el doblez del medio, como una carta de dos hojas */
+#carta-dlg .carta .caja::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(90deg,transparent calc(50% - 70px),rgba(90,60,22,.14) calc(50% - 14px),rgba(90,60,22,.34) calc(50% - 1px),rgba(255,255,255,.5) calc(50% + 1px),rgba(90,60,22,.14) calc(50% + 12px),transparent calc(50% + 70px))}
+#carta-dlg .carta .caja::before{inset:14px;border:1.5px solid rgba(31,74,42,.6);box-shadow:inset 0 0 0 4px #F4E9D0,inset 0 0 0 5px rgba(31,74,42,.38);border-radius:2px;background:none}
+#carta-dlg .carta .caja>*{position:relative;z-index:1}
+#carta-dlg .carta .escudo{display:block}
+/* tipografía de imprenta, con la tinta apenas corrida */
+#carta-dlg.p2-carta .carta .caja *:not(svg):not(svg *){font-family:var(--serif);font-style:normal;text-shadow:0 0 .6px rgba(43,33,23,.35)}
+#carta-dlg .carta .carta-cab h2{font:italic 600 clamp(2.8rem,5vw,4rem)/1 var(--serif);color:#1F4A2A;letter-spacing:.01em}
+#carta-dlg .carta .carta-cab p{font:italic 500 1.2rem var(--serif);color:#6B5B45}
+#carta-dlg .carta .carta-cab p::before,#carta-dlg .carta .carta-cab p::after{color:#9C1C1C}
+#carta-dlg .carta .tabs{background:transparent;border-block:1px solid rgba(31,74,42,.3);position:static}
+#carta-dlg.p2-carta .carta .tabs button{font:700 13px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#6B5B45;text-shadow:none}
+#carta-dlg .carta .tabs button::before{color:rgba(31,74,42,.45)}
+#carta-dlg .carta .tabs button:hover{color:#1F4A2A;background:none}
+#carta-dlg .carta .tabs button[aria-pressed=true]{color:#9C1C1C;background:none}
+#carta-dlg .carta .cat h3{font:italic 600 clamp(2.2rem,3.4vw,2.9rem)/1 var(--serif);color:#9C1C1C}
+#carta-dlg .carta .precios li{color:#2B2117;border-bottom:0;font:600 clamp(1.18rem,1.5vw,1.32rem)/1.3 var(--serif)}
+#carta-dlg .carta .precios li::after{border-bottom:2px dotted rgba(43,33,23,.4)}
+#carta-dlg .carta .precios b{color:#2B2117;font:700 1.12em var(--serif)}
+#carta-dlg .carta .aclara{color:#6B5B45;font:italic 500 1.02rem var(--serif);border-top:1px solid rgba(31,74,42,.25)}
+#carta-dlg .carta .carta-pie{position:static;background:none;border-top:0;padding:18px 0 0;margin:0 auto;width:min(940px,100%)}
+#carta-dlg .carta .carta-pie a{color:#1F4A2A;text-shadow:none}
+#carta-dlg .carta .carta-pie .carta-ir{background:#9C1C1C;color:#FFFDF6;font-family:var(--texto)}
+#carta-dlg .carta .carta-pie .carta-tel{font:700 1.15rem var(--serif)}
+@media(max-width:620px){#carta-dlg .carta .caja::after{background:none}}
+
+/* ---------- 2. RESERVAR: un cartel de madera que cuelga de una viga ---------- */
+main>section.p2-reservar{display:block;width:auto;margin:0;padding:clamp(3.5rem,7vw,6rem) 14px clamp(4rem,7vw,6rem);background:linear-gradient(rgba(10,6,3,.62),rgba(10,6,3,.78)),url(fotos/salon-noche.webp) center/cover;overflow:hidden}
+.cartel-escena{position:relative;width:min(1120px,100%);margin:0 auto;--madera:linear-gradient(rgba(24,11,3,.5),rgba(24,11,3,.62)),url(fotos/texturas/parquet.webp) 0 0/300px}
+.viga{position:relative;height:clamp(22px,2.6vw,32px);border-radius:3px;background:var(--madera);box-shadow:inset 0 2px 0 rgba(255,220,160,.14),inset 0 -3px 5px rgba(0,0,0,.5),0 12px 18px -6px rgba(0,0,0,.7)}
+.herraje{position:absolute;top:-4px;bottom:-4px;width:clamp(12px,1.4vw,18px);background:linear-gradient(90deg,#1a1815,#6c675d 45%,#1a1815);border-radius:2px;box-shadow:0 3px 5px rgba(0,0,0,.6)}
+.h-i{left:clamp(48px,8%,110px)}.h-d{right:clamp(48px,8%,110px)}
+.cartel{position:relative;transform-origin:50% 0;padding-top:clamp(34px,4.6vw,56px)}
+.varilla{position:absolute;top:0;height:clamp(40px,5.2vw,64px);width:6px;margin-left:calc(clamp(12px,1.4vw,18px)/2 - 3px);z-index:2;
+  background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(0,0,0,.55) 7px 9px),linear-gradient(90deg,#26231f,#c5bfb0 45%,#26231f);border-radius:3px;box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.v-i{left:clamp(48px,8%,110px)}.v-d{right:clamp(48px,8%,110px);margin-left:0;margin-right:calc(clamp(12px,1.4vw,18px)/2 - 3px)}
+.tablon{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3.4vw,48px);padding:clamp(26px,4vw,52px);border-radius:6px;color:#EADFC6;background:var(--madera);
+  box-shadow:inset 0 0 0 2px rgba(255,220,160,.12),inset 0 0 0 12px rgba(0,0,0,.2),inset 0 0 0 13px rgba(255,220,160,.12),inset 0 0 70px rgba(0,0,0,.5),0 3px 4px rgba(0,0,0,.5),0 46px 60px -22px rgba(0,0,0,.9)}
+.tablon::before,.tablon::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e3b0,#9a7b2c 55%,#4d3a10);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.tablon::before{left:20px;top:20px;box-shadow:0 1px 2px rgba(0,0,0,.7),calc(100% - 0px) 0 0 transparent}
+.tablon::after{right:20px;top:20px}
+.cartel-izq{align-self:center}
+.cartel-sobre{margin:0 0 6px;font:700 13px/1 var(--texto);letter-spacing:.24em;text-transform:uppercase;color:#C9B27A}
+.cartel-izq h2{margin:0 0 20px;font:italic 600 clamp(2.6rem,5vw,4.2rem)/1.02 var(--serif);color:#E9D7A6;letter-spacing:.005em;text-shadow:0 2px 0 rgba(0,0,0,.65),0 -1px 0 rgba(255,236,190,.18)}
+/* chapa esmaltada con la luz: abierto o cerrado */
+.cartel-estado{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 22px;padding:10px 18px 10px 14px;border-radius:5px;background:linear-gradient(#17592C,#0D3F1D);color:#FFFDF6;font:700 15px/1.3 var(--texto);
+  box-shadow:inset 0 0 0 2px #C9A85A,inset 0 0 0 4px #0D3F1D,0 4px 8px rgba(0,0,0,.5)}
+.cartel-estado .luz{flex:none;width:12px;height:12px;border-radius:50%;background:#E03A3A;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 10px 2px rgba(224,58,58,.65)}
+.cartel-estado.si .luz{background:#7BE08F;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 12px 3px rgba(123,224,143,.75)}
+@media(prefers-reduced-motion:no-preference){.cartel-estado.si .luz{animation:luz-abierto 2.4s ease-in-out infinite}@keyframes luz-abierto{50%{opacity:.55}}}
+.cartel-dias{list-style:none;margin:0 0 22px;padding:0;max-width:30rem}
+.cartel-dias li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:9px 0 9px 22px;position:relative;border-bottom:1px dashed rgba(233,215,166,.28);font:600 1.1rem/1.3 var(--serif);color:#D9CBA6}
+.cartel-dias li:first-child{border-top:1px dashed rgba(233,215,166,.28)}
+.cartel-dias b{margin-left:auto;font:700 1.05rem var(--serif);color:#F2E6C4}
+.cartel-dias .cerrado b{color:#E9A39A}
+.cartel-dias li.hoy{color:#fff}
+.cartel-dias li.hoy::before{content:"";position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#E9D7A6;box-shadow:0 0 8px rgba(233,215,166,.8)}
+.cartel-tel{margin:0;font:600 1rem/1.5 var(--serif);color:#C9B27A}
+.cartel-tel a{color:#F2E6C4;text-decoration:none;font-weight:700}
+.cartel-tel a:hover{text-decoration:underline;text-underline-offset:4px}
+.cartel-izq a:focus-visible{outline:2px solid #E9D7A6;outline-offset:3px}
+
+/* la hoja del formulario, sujeta con un chinche */
+.cartel-der{align-self:center}
+.comanda{--tx:#2B2117;--tx-2:#6B5B45;--negro:#2B2117;--negro-2:#6B5B45;--verde-t:#1F4A2A;--rojo-2:#9C1C1C;--acento-tx:#9C1C1C;--linea:rgba(43,33,23,.3);--blanco:#FFFDF6;--verde-claro:#E6DFC6;--verde-claro-2:#EFE8D2;--fondo-2:#F4E9D0;--fondo-3:#EADDBE;
+  position:relative;padding:clamp(22px,2.6vw,34px) clamp(18px,2.4vw,32px) clamp(18px,2.2vw,28px);border-radius:2px;color:#2B2117;transform:rotate(.7deg);
+  background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(122,84,36,.22)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .45 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),#F6ECD5;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 3px rgba(0,0,0,.4),0 22px 34px -12px rgba(0,0,0,.75)}
+.chinche{position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#ff8a7e,#c8102e 55%,#6d0714);box-shadow:0 5px 6px rgba(0,0,0,.55),inset 0 -2px 2px rgba(0,0,0,.3)}
+#reservar .comanda .form-caja{width:auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#2B2117}
+#reservar .comanda .form-caja:hover{border:0;box-shadow:none}
+.comanda .form-aviso{margin:0 0 12px;font:italic 500 1.08rem/1.4 var(--serif);color:#6B5B45}
+.comanda label,.comanda legend{font:700 13px/1.2 var(--texto);letter-spacing:.1em;text-transform:uppercase;color:#1F4A2A;margin-top:12px}
+.comanda input,.comanda .campo,.comanda .contador{background:#FFFDF6;color:#2B2117;border:1.5px solid rgba(43,33,23,.35);border-radius:4px;font-family:var(--texto)}
+.comanda input::placeholder{color:#8A7A63}
+.comanda input:focus,.comanda .campo:hover,.comanda .campo[aria-expanded=true],.comanda .contador:focus-within{border-color:#1F4A2A;outline:0;box-shadow:0 0 0 3px rgba(31,74,42,.15)}
+.comanda .campo svg{stroke:#1F4A2A}
+.comanda .campo{color:#6B5B45}.comanda .campo.lleno{color:#2B2117}
+.comanda .contador button{color:#1F4A2A;border-radius:3px}
+.comanda .contador button:hover{background:#EFE8D2}
+.comanda .contador input{border:0;background:none}
+.comanda .chips label{background:#FFFDF6;color:#1F4A2A;border:1.5px solid rgba(43,33,23,.3);border-radius:4px;text-transform:none;letter-spacing:0;font:700 14px/1 var(--texto);margin:0}
+.comanda .chips label:hover{background:#EFE8D2}
+.comanda .chips label:has(input:checked){background:#1F4A2A;border-color:#1F4A2A;color:#FFFDF6}
+.comanda .sin-hora,.comanda .form-nota,.comanda .nota-grupo{color:#6B5B45;font-family:var(--texto)}
+.comanda .nota-grupo a{color:#9C1C1C}
+.comanda .error,.comanda .error-campo{color:#9C1C1C}
+.comanda .btn-verde{background:#9C1C1C;color:#FFFDF6;border-radius:4px;box-shadow:0 2px 0 #5E0E0E,0 8px 14px -6px rgba(0,0,0,.5)}
+.comanda .btn-verde:active{transform:translateY(1px);box-shadow:0 1px 0 #5E0E0E}
+.comanda .calendario{background:#FFFDF6;color:#2B2117;border-radius:4px;box-shadow:0 0 0 1px rgba(43,33,23,.25),0 10px 20px -8px rgba(0,0,0,.4)}
+.comanda .cal-cab p{color:#1F4A2A}
+.comanda .cal-semana span{color:#6B5B45}.comanda .cal-semana span:first-child{color:#9C1C1C}
+.comanda .cal-dias button{color:#2B2117;border-radius:4px}
+.comanda .cal-dias button:hover:not(:disabled){background:#EFE8D2}
+.comanda .cal-dias button.elegido{background:#1F4A2A;color:#FFFDF6}
+.comanda .cal-dias button:disabled{color:#B8AD98}
+.comanda .cal-nota{color:#6B5B45}
+.comanda .listo{background:#FFFDF6;color:#2B2117;border:1px solid rgba(43,33,23,.2)}
+.comanda .listo h3{color:#1F4A2A}
+
+/* el cartel se balancea una vez al aparecer */
+@media(prefers-reduced-motion:no-preference){
+  .cartel.cuelga{animation:balanceo 3.2s cubic-bezier(.37,0,.63,1) both}
+  @keyframes balanceo{0%{transform:rotate(0)}16%{transform:rotate(1.6deg)}34%{transform:rotate(-1.1deg)}52%{transform:rotate(.6deg)}70%{transform:rotate(-.3deg)}100%{transform:rotate(0)}}
+}
+@media(max-width:899px){
+  .tablon{grid-template-columns:minmax(0,1fr);padding:30px 18px 22px}
+  .cartel-der{order:2}
+  .comanda{transform:none}
+  .h-i,.v-i{left:14%}.h-d,.v-d{right:14%}
+}
+main>section.p2-reservar::before,main>section.p2-reservar::after{content:none}
+.comanda .horas-f .chips label,.comanda .horas-f .chips label:not(:has(input:checked)){background:#FFFDF6;color:#1F4A2A;border:1.5px solid rgba(43,33,23,.3);border-radius:4px}
+.comanda .horas-f .chips label:has(input:checked){background:#1F4A2A;border-color:#1F4A2A;color:#FFFDF6}
+.comanda .horas-f .chips label:hover:not(:has(input:checked)){background:#EFE8D2}
+
+/* arreglos de la carta */
+#carta-dlg.p2-carta .carta .caja h2,#carta-dlg.p2-carta .carta .caja h3{font-family:var(--serif)!important;font-style:italic!important;font-weight:600}
+#carta-dlg.p2-carta .carta .tabs{flex-wrap:wrap!important;justify-content:center!important;overflow:visible;gap:2px 0}
+#carta-dlg.p2-carta .carta .tabs button{padding-inline:11px;letter-spacing:.1em;font-size:12.5px}
+#carta-dlg .carta .caja::before{inset:12px}
+
+#carta-dlg.p2-carta .carta .tabs button{padding-inline:8px;letter-spacing:.06em;font-size:12px}
+#carta-dlg .carta .tabs button::before{left:-3px}
+#carta-dlg .carta .escudo .cinta-txt{font-size:11px;letter-spacing:0}

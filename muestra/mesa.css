@@ -1,0 +1,78 @@
+/* ===== fatto in casa: los platos llegan a la mesa de afuera hacia adentro, como recién servidos ===== */
+.js .p2-fatto .fm{opacity:0;translate:var(--dx) var(--dy);rotate:var(--giro);scale:1.1;
+  transition:translate 1.15s cubic-bezier(.18,.78,.24,1) var(--t),rotate 1.3s cubic-bezier(.18,.78,.24,1) var(--t),scale .5s cubic-bezier(.3,.6,.3,1) calc(var(--t) + .8s),opacity .35s linear var(--t)}
+.js .p2-fatto.servido .fm{opacity:1;translate:0 0;rotate:0deg;scale:1}
+.p2-fatto .fm.a{--dx:55vw;--dy:30px;--giro:28deg;--t:0s}
+.p2-fatto .fm.c{--dx:-42vw;--dy:-60px;--giro:-34deg;--t:.18s}
+.p2-fatto .fm.b{--dx:42vw;--dy:-60px;--giro:34deg;--t:.34s}
+.p2-fatto .fm.d{--dx:-42vw;--dy:80px;--giro:30deg;--t:.5s}
+.p2-fatto .fm.e{--dx:42vw;--dy:80px;--giro:-30deg;--t:.66s}
+@media(prefers-reduced-motion:reduce){.js .p2-fatto .fm{opacity:1;translate:none;rotate:none;scale:none;transition:none}}
+
+/* división entre secciones: un doblez del mantel (cresta con luz, pliegue y sombra) */
+.p2-historia::before,.p2-fam::before,.p2-cats::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%2096%27%20preserveAspectRatio%3D%27none%27%3E%3Cfilter%20id%3D%27a%27%20x%3D%27-5%25%27%20y%3D%27-100%25%27%20width%3D%27110%25%27%20height%3D%27300%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%279%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-5%25%27%20y%3D%27-100%25%27%20width%3D%27110%25%27%20height%3D%27300%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%273.5%27/%3E%3C/filter%3E%3Cpath%20d%3D%27M0%2059C180%2055%20300%2067%20480%2061S800%2052%20980%2061S1300%2067%201440%2057%27%20fill%3D%27none%27%20stroke%3D%27%23230002%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%2724%27%20filter%3D%27url%28%23a%29%27/%3E%3Cpath%20d%3D%27M0%2035C180%2031%20300%2043%20480%2037S800%2028%20980%2037S1300%2043%201440%2033%27%20fill%3D%27none%27%20stroke%3D%27%23ffd6c8%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%2713%27%20filter%3D%27url%28%23b%29%27/%3E%3Cpath%20d%3D%27M0%2046C180%2042%20300%2054%20480%2048S800%2039%20980%2048S1300%2054%201440%2044%27%20fill%3D%27none%27%20stroke%3D%27%23210002%27%20stroke-opacity%3D%27.85%27%20stroke-width%3D%273.5%27/%3E%3Cpath%20d%3D%27M0%2042.4C180%2038.4%20300%2050.4%20480%2044.4S800%2035.4%20980%2044.4S1300%2050.4%201440%2040.4%27%20fill%3D%27none%27%20stroke%3D%27%23ffe4d9%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* cosas servidas sobre la mesa */
+.p2-fatto .fm.cosa{filter:drop-shadow(0 4px 4px rgba(45,0,4,.45)) drop-shadow(0 16px 18px rgba(45,0,4,.45))}
+.p2-fatto .fm.pan{width:clamp(140px,16.5vw,230px);left:31%;top:5%;--dx:-10vw;--dy:-240px;--giro:-40deg;--t:.25s}
+.p2-fatto .fm.copa{width:clamp(96px,10.5vw,150px);left:62%;top:17%;--dx:45vw;--dy:-120px;--giro:20deg;--t:.45s}
+.p2-fatto .fm.servilleta{width:clamp(96px,10.5vw,150px);left:84%;top:36%;rotate:none;--dx:24vw;--dy:0px;--giro:18deg;--t:.75s}
+.p2-fatto .fm.queso{width:clamp(110px,12.5vw,180px);left:47%;top:77%;--dx:4vw;--dy:260px;--giro:45deg;--t:.85s}
+.p2-fatto .fm.copa2{width:clamp(90px,9.5vw,140px);left:33%;top:72%;--dx:-45vw;--dy:120px;--giro:-20deg;--t:1s}
+@media(max-width:760px){
+  .p2-fatto .fm.pan,.p2-fatto .fm.queso,.p2-fatto .fm.copa2{display:none}
+  .p2-fatto .fm.copa{width:78px;left:4%;top:34px}
+  .p2-fatto .fm.servilleta{width:70px;left:6%;top:272px;--dx:-30vw}
+}
+
+/* portada: al pasar el mouse, reservar se pone rojo y la carta verde */
+.hero.hero-m .hero-acc .btn-r{--hv-bg:#b3131f;--hv-tx:#fff}
+.hero.hero-m .hero-acc .btn-c{--hv-bg:#1f6b3b;--hv-tx:#fff}
+.hero.hero-m .hero-acc .btn-r:hover,.hero.hero-m .hero-acc .btn-r:focus-visible{background-color:#b3131f;border-color:#b3131f;color:#fff}
+.hero.hero-m .hero-acc .btn-c:hover,.hero.hero-m .hero-acc .btn-c:focus-visible{background-color:#1f6b3b;border-color:#1f6b3b;color:#fff}
+
+/* los platos empiezan debajo del doblez */
+.p2-historia{padding-top:104px}
+
+/* todos los cuadros iguales al de Messi */
+.p2-fam .cuadro figure{--marco:url(fotos/cuadros/marco-1.png);--hueco:14.6%}
+
+/* desde las reseñas el mantel pasa de rojo a blanco */
+.p2-res,main>section.p2-reservar,main>section.p2-serv{position:relative}
+.p2-res::before,.p2-reservar::before,.p2-serv::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;background:url(fotos/texturas/mantel-blanco.jpg) 0 0/1100px 1100px}
+main>section.p2-reservar::before{content:""}
+.p2-res{isolation:isolate;padding-top:300px}
+.p2-res::before{-webkit-mask-image:linear-gradient(transparent 0,rgba(0,0,0,.35) 90px,rgba(0,0,0,.8) 180px,#000 260px);mask-image:linear-gradient(transparent 0,rgba(0,0,0,.35) 90px,rgba(0,0,0,.8) 180px,#000 260px)}
+.p2-res,main>section.p2-serv{text-shadow:none}
+.p2-res .p2-res-cab h2,.p2-res .p2-res-nota,.p2-serv h2,.p2-serv h3{color:#1c1210}
+.p2-res .p2-res-cab a,.p2-serv .pasos p{color:#4d403c}
+.p2-res .p2-res-nota span{color:#a5111c}
+.p2-res .quieto-btn{color:#1c1210;border-color:rgba(28,18,16,.4)}
+.p2-serv .pasos svg,main>section.p2-serv .pasos svg{stroke:#a5111c}
+.p2-serv .paso-link a,main>section.p2-serv .paso-link a{color:#a5111c}
+@media(max-width:620px){.p2-res{padding-top:260px}.p2-res::before{-webkit-mask-image:linear-gradient(transparent,#000 230px);mask-image:linear-gradient(transparent,#000 230px)}}
+
+/* carta: los platos apoyados sobre el mantel, sin tarjeta */
+.p2-cats .lado figure{width:min(100%,330px);aspect-ratio:auto;text-align:center}
+.p2-cats .lado figure img{display:block;width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(45,0,4,.45)) drop-shadow(0 18px 20px rgba(45,0,4,.45))}
+.p2-cats .lado figcaption{margin-top:14px;font:400 1.15rem/1.3 var(--titulos);color:#fff}
+@media(max-width:620px){.p2-cats .lado figcaption{margin-top:8px;font-size:1rem}}
+
+/* reservas: una tablet apoyada sobre el mantel, con la foto del salón de fondo */
+main>section.p2-reservar{display:block;width:auto;padding-block:clamp(3.5rem,7vw,6rem)}
+main>section.p2-reservar>.p2-caja.p2-reservar-in{position:relative;--bw:clamp(11px,1.7vw,20px);--bd:clamp(40px,5.6vw,72px);width:min(1240px,calc(100% - 28px));margin:0 auto;padding:clamp(30px,5vw,64px) clamp(14px,4vw,64px);box-sizing:border-box;
+  border:var(--bw) solid #17130f;border-right-width:var(--bd);border-radius:clamp(24px,3.4vw,40px);
+  background:linear-gradient(rgba(14,8,5,.3),rgba(14,8,5,.5)),url(fotos/salon-noche.webp) center/cover;
+  box-shadow:0 0 0 2px #4a433b,inset 0 0 0 2px #000,inset 0 0 60px rgba(0,0,0,.45),0 3px 2px rgba(60,50,45,.35),0 26px 36px -8px rgba(40,30,25,.5),0 60px 70px -30px rgba(40,30,25,.45);transform:rotate(-.6deg)}
+main>section.p2-reservar>.p2-caja.p2-reservar-in::before{content:"";position:absolute;top:calc(var(--bw)/-2 - 3px);left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a63,#0b0e14);box-shadow:0 0 0 1px #000}
+main>section.p2-reservar>.p2-caja.p2-reservar-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 32%)}
+.p2-reservar .p2-reservar-in .form-caja{position:relative;z-index:1;width:min(640px,100%);margin:0 auto;background:rgba(19,14,11,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.p2-reservar-in .tb{position:absolute;z-index:3;pointer-events:none}
+.p2-reservar-in .tb-home{top:50%;right:calc(var(--bd)/-2 - clamp(14px,1.7vw,20px));width:clamp(28px,3.4vw,40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2b2620,#0d0a07 70%);box-shadow:0 0 0 2px #4d453b,inset 0 1px 2px rgba(255,255,255,.12),0 1px 2px #000;transform:translateY(-50%)}
+.p2-reservar-in .tb-home::after{content:"";position:absolute;inset:32%;border:2px solid rgba(255,255,255,.2);border-radius:5px}
+.p2-reservar-in .tb-pot,.p2-reservar-in .tb-vol1,.p2-reservar-in .tb-vol2{top:calc(var(--bw)*-1 - 5px);height:5px;border-radius:3px 3px 0 0;background:linear-gradient(#5a5147,#2a251f);box-shadow:0 -1px 1px rgba(0,0,0,.25)}
+.p2-reservar-in .tb-pot{right:11%;width:clamp(36px,5vw,64px)}
+.p2-reservar-in .tb-vol1{right:21%;width:clamp(22px,3vw,38px)}
+.p2-reservar-in .tb-vol2{right:26%;width:clamp(22px,3vw,38px)}
+@media(max-width:620px){main>section.p2-reservar>.p2-caja.p2-reservar-in{--bw:10px;--bd:10px;transform:none;padding:14px 8px 14px;border-right-width:10px;border-bottom-width:46px}
+  .p2-reservar-in .tb-home{top:auto;right:auto;left:50%;bottom:-36px;width:30px;transform:translateX(-50%)}}
