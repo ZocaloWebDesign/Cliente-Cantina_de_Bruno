@@ -518,3 +518,15 @@ document.querySelectorAll('.quieto-btn').forEach(b => b.addEventListener('click'
     if (e.isIntersecting) { mesa.classList.add('servido'); o.disconnect(); }
   }), { rootMargin: '0px 0px -30% 0px' }).observe(mesa);
 })();
+
+/* la barra de accesos del celular se esconde al reservar o en el pie */
+(() => {
+  const zonas = [document.querySelector('#reservar'), document.querySelector('.pie-marco')].filter(Boolean);
+  if (!zonas.length || !('IntersectionObserver' in window)) return;
+  const vistas = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target));
+    document.body.classList.toggle('sin-dock', vistas.size > 0);
+  }, { threshold: 0.25 });
+  zonas.forEach(z => io.observe(z));
+})();
