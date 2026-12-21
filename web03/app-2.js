@@ -96,13 +96,6 @@ function status() {
     }
   }
   el.textContent = txt;
-  // el cartel de reservas muestra lo mismo y resalta el día de hoy
-  const ce = $('#cartel-estado-txt');
-  if (ce) {
-    ce.textContent = txt;
-    $('#cartel-estado').classList.toggle('si', open);
-    document.querySelectorAll('.cartel-dias li').forEach(li => li.classList.toggle('hoy', li.dataset.d.split(',').includes(String(day))));
-  }
 }
 status();
 setInterval(status, 60000);
@@ -536,11 +529,4 @@ document.querySelectorAll('.quieto-btn').forEach(b => b.addEventListener('click'
     document.body.classList.toggle('sin-dock', vistas.size > 0);
   }, { threshold: 0.25 });
   zonas.forEach(z => io.observe(z));
-})();
-
-// el cartel de reservas se balancea una vez al aparecer
-(() => {
-  const c = document.querySelector('.cartel');
-  if (!c || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { c.classList.add('cuelga'); o.disconnect(); } }), { threshold: .35 }).observe(c);
 })();
