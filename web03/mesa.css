@@ -57,3 +57,22 @@ main>section.p2-reservar::before{content:""}
 .p2-cats .lado figure img{display:block;width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(45,0,4,.45)) drop-shadow(0 18px 20px rgba(45,0,4,.45))}
 .p2-cats .lado figcaption{margin-top:14px;font:400 1.15rem/1.3 var(--titulos);color:#fff}
 @media(max-width:620px){.p2-cats .lado figcaption{margin-top:8px;font-size:1rem}}
+
+/* reservas: una tablet apoyada sobre el mantel, con la foto del salón de fondo */
+main>section.p2-reservar{display:block;width:auto;padding-block:clamp(3.5rem,7vw,6rem)}
+main>section.p2-reservar>.p2-caja.p2-reservar-in{position:relative;--bw:clamp(11px,1.7vw,20px);--bd:clamp(40px,5.6vw,72px);width:min(1240px,calc(100% - 28px));margin:0 auto;padding:clamp(30px,5vw,64px) clamp(14px,4vw,64px);box-sizing:border-box;
+  border:var(--bw) solid #17130f;border-right-width:var(--bd);border-radius:clamp(24px,3.4vw,40px);
+  background:linear-gradient(rgba(14,8,5,.3),rgba(14,8,5,.5)),url(fotos/salon-noche.webp) center/cover;
+  box-shadow:0 0 0 2px #4a433b,inset 0 0 0 2px #000,inset 0 0 60px rgba(0,0,0,.45),0 3px 2px rgba(60,50,45,.35),0 26px 36px -8px rgba(40,30,25,.5),0 60px 70px -30px rgba(40,30,25,.45);transform:rotate(-.6deg)}
+main>section.p2-reservar>.p2-caja.p2-reservar-in::before{content:"";position:absolute;top:calc(var(--bw)/-2 - 3px);left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a63,#0b0e14);box-shadow:0 0 0 1px #000}
+main>section.p2-reservar>.p2-caja.p2-reservar-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 32%)}
+.p2-reservar .p2-reservar-in .form-caja{position:relative;z-index:1;width:min(640px,100%);margin:0 auto;background:rgba(19,14,11,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.p2-reservar-in .tb{position:absolute;z-index:3;pointer-events:none}
+.p2-reservar-in .tb-home{top:50%;right:calc(var(--bd)/-2 - clamp(14px,1.7vw,20px));width:clamp(28px,3.4vw,40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2b2620,#0d0a07 70%);box-shadow:0 0 0 2px #4d453b,inset 0 1px 2px rgba(255,255,255,.12),0 1px 2px #000;transform:translateY(-50%)}
+.p2-reservar-in .tb-home::after{content:"";position:absolute;inset:32%;border:2px solid rgba(255,255,255,.2);border-radius:5px}
+.p2-reservar-in .tb-pot,.p2-reservar-in .tb-vol1,.p2-reservar-in .tb-vol2{top:calc(var(--bw)*-1 - 5px);height:5px;border-radius:3px 3px 0 0;background:linear-gradient(#5a5147,#2a251f);box-shadow:0 -1px 1px rgba(0,0,0,.25)}
+.p2-reservar-in .tb-pot{right:11%;width:clamp(36px,5vw,64px)}
+.p2-reservar-in .tb-vol1{right:21%;width:clamp(22px,3vw,38px)}
+.p2-reservar-in .tb-vol2{right:26%;width:clamp(22px,3vw,38px)}
+@media(max-width:620px){main>section.p2-reservar>.p2-caja.p2-reservar-in{--bw:10px;--bd:10px;transform:none;padding:14px 8px 14px;border-right-width:10px;border-bottom-width:46px}
+  .p2-reservar-in .tb-home{top:auto;right:auto;left:50%;bottom:-36px;width:30px;transform:translateX(-50%)}}
