@@ -101,3 +101,7 @@ main>section.p2-menu{background:#d6d4cd;text-shadow:none;color:#1c1715}
 .cinta-res ul{padding-block:18px 18px!important}
 .cinta-res-2 .p2-res-card{pointer-events:auto}
 
+
+/* reservá tu mesa: fondo negro, como el techo */
+main>section.p2-reservar{background:#18181b}
+main>section.p2-reservar::before{content:none!important}
