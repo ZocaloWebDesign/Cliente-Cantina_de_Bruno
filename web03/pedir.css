@@ -1,0 +1,27 @@
+/* cómo pedir: plato, bolsa y caja (fotos) */
+.p2-serv .tr{display:grid;grid-template-columns:1.15fr .8fr 1.05fr;gap:clamp(18px,3vw,48px);width:min(1180px,94%);margin:0 auto;align-items:center}
+.p2-serv .it{display:flex;justify-content:center}
+.p2-serv .foto{position:relative;width:100%}
+.p2-serv .foto img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(60,40,30,.35)) drop-shadow(0 22px 22px rgba(60,40,30,.3))}
+.p2-serv .txt{position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center}
+.p2-serv .txt h3{margin:0 0 2px;font:400 clamp(1.5rem,2.4vw,2.1rem)/1.1 var(--titulos);text-transform:none;letter-spacing:0;color:#1c1210}
+.p2-serv .txt p{margin:0 0 6px;font-size:clamp(.82rem,1.15vw,1rem);line-height:1.3;color:#4a3d38}
+.p2-serv .lk{display:grid;gap:0}
+.p2-serv .lk a{color:#a5111c;font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(165,17,28,.4);justify-self:center;padding:2px 0;font-size:clamp(.82rem,1.1vw,.98rem);min-height:32px;display:inline-flex;align-items:center}
+/* plato: el texto va en el centro */
+.p2-serv .it-plato .txt{left:25%;right:23%;top:28%;bottom:30%;justify-content:center}
+/* bolsa y caja: tarjeta de papel apoyada al pie, sin tapar el logo */
+.p2-serv .it-bolsa,.p2-serv .it-caja{flex-direction:column;align-items:center}
+.p2-serv .it-bolsa .foto,.p2-serv .it-caja .foto{display:flex;flex-direction:column;align-items:center}
+.p2-serv .it-bolsa .txt,.p2-serv .it-caja .txt{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:88%;margin-top:-9%;padding:14px 12px 10px;background:#fffaf0;
+ box-shadow:0 2px 3px rgba(60,35,10,.3),0 12px 16px -6px rgba(60,35,10,.4);transform:rotate(-1.2deg);z-index:2}
+.p2-serv .it-caja .txt{transform:rotate(1deg);margin-top:-4%}
+.p2-serv .it-bolsa .txt::before,.p2-serv .it-caja .txt::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:rgba(200,170,110,.55);transform:rotate(-2deg)}
+.p2-serv .it-bolsa .txt h3,.p2-serv .it-caja .txt h3{font-size:clamp(1.3rem,1.9vw,1.7rem)}
+.p2-serv .it-bolsa .txt p,.p2-serv .it-caja .txt p{font-size:clamp(.8rem,1vw,.92rem)}
+.p2-serv .it-bolsa .lk a,.p2-serv .it-caja .lk a{font-size:clamp(.82rem,1.05vw,.95rem);min-height:30px}
+@media(max-width:900px){.p2-serv .tr{grid-template-columns:1fr;gap:48px;justify-items:center}
+ .p2-serv .it{width:min(440px,94%)}.p2-serv .it-bolsa{width:min(320px,84%)}
+ .p2-serv .txt h3{font-size:1.6rem}.p2-serv .txt p{font-size:.95rem}.p2-serv .lk a{font-size:1rem;min-height:40px}
+ .p2-serv .it-bolsa .txt,.p2-serv .it-caja .txt{width:96%}.p2-serv .it-bolsa .lk a,.p2-serv .it-caja .lk a{font-size:.95rem;min-height:40px}}
+@media(max-width:400px){.p2-serv .it-plato .txt p{font-size:.78rem}.p2-serv .it-plato .txt h3{font-size:1.25rem}.p2-serv .it-plato .lk a{min-height:30px;font-size:.85rem}}

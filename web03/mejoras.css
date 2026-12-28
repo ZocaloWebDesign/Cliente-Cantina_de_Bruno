@@ -57,3 +57,47 @@ body.sin-dock .dock{transform:translateY(110%)!important}
   .carta-pista-arriba{font-size:15px}
 }
 .semana li{align-items:center}
+
+/* ===== colores por sección ===== */
+/* 1. destacados: gris pastel, como las paredes de la fachada */
+main>section.p2-menu{background:#d6d4cd;text-shadow:none;color:#1c1715}
+.p2-menu .corre{color:#2a2420}
+.p2-menu .corre i{color:#a5111c}
+.p2-menu .p2-platos h3{color:#1c1715}
+.p2-menu .p2-platos .desc{color:#4a433d}
+.p2-menu .precio{color:#8f121d;font-weight:700}
+.p2-menu .p2-platos .plato-png::before{background:none}
+.p2-menu .p2-platos .plato-png img{filter:drop-shadow(0 3px 3px rgba(40,34,28,.35)) drop-shadow(0 14px 14px rgba(40,34,28,.28))}
+/* 3. pasaron por Bruno: negro, como el techo */
+.p2-fam{background:#18181b}
+.p2-fam::before{content:none!important}
+.p2-fam .cuadro figure{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 22px 26px -10px rgba(0,0,0,.9)}
+
+/* ===== rendimiento ===== */
+/* sin desenfoques mientras se scrollea (cuestan mucho al pintar) */
+.barra.solida{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(52,7,11,.97)}
+.fatto-tarjeta,.ojo-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fatto-tarjeta{background:rgba(24,16,14,.94)}
+.p2-reservar .p2-reservar-in .form-caja{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,12,9,.95)}
+/* los platos que se sirven se preparan solo mientras se mueven */
+.js .p2-fatto:not(.servido) .fm{will-change:translate,rotate,opacity}
+/* lo que se mueve solo se frena cuando no se ve */
+.marquesina.fuera>span,.cinta-res-mueve.fuera{animation-play-state:paused!important}
+
+/* ===== sin dobleces entre secciones ===== */
+.p2-historia::before,.p2-cats::before{content:none!important}
+
+/* ===== pasaron por Bruno: el título va enmarcado, como los cuadros ===== */
+.p2-fam .p2-fam-cab h2{display:inline-block;width:auto;aspect-ratio:auto;margin:0 auto 14px;padding:.35em 1.3em .4em;overflow:visible;
+  font:italic 500 clamp(2rem,4.6vw,3.6rem)/1.1 var(--titulos);letter-spacing:0;color:#1a1715;text-shadow:none;background:#fff;background-clip:padding-box;
+  border:clamp(26px,3.4vw,42px) solid transparent;border-image:url(fotos/cuadros/marco-1.png) 85 / clamp(26px,3.4vw,42px) stretch;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.6)) drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.p2-fam .p2-fam-cab h2 *{color:#1a1715;text-shadow:none}
+
+/* ===== reseñas: dos carruseles, arriba de derecha a izquierda y abajo de izquierda a derecha ===== */
+.cinta-res-mueve.ida{animation-direction:normal}
+.cinta-res-mueve.vuelta{animation-direction:reverse}
+.cinta-res-2{margin-top:0}
+.cinta-res ul{padding-block:18px 18px!important}
+.cinta-res-2 .p2-res-card{pointer-events:auto}
+

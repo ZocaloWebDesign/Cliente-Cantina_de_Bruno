@@ -412,8 +412,8 @@ document.querySelectorAll('.plato-png[data-plato]').forEach(b => b.addEventListe
 // hoy, marcado en la lista de horarios
 document.querySelector(`.semana [data-d="${now().day}"]`)?.classList.add('es-hoy');
 // reseñas: tocar para pausar o seguir
-const cinta = $('.cinta-res');
-cinta?.addEventListener('click', () => cinta.classList.toggle('quieta'));
+const cintas = document.querySelectorAll('.cinta-res');
+cintas.forEach(c => c.addEventListener('click', () => { const q = !c.classList.contains('quieta'); cintas.forEach(x => x.classList.toggle('quieta', q)); }));
 
 // entradas al hacer scroll: los títulos por palabras, el resto en cascada
 document.querySelectorAll('.pasos svg *').forEach(x => x.setAttribute('pathLength', '1'));
@@ -444,7 +444,7 @@ if (!calm) {
     else obs.observe(t);
   });
   ['.p2-cats .p2-chip', '.p2-cats-lista li', '.lado figure', '.p2-cats > .toda', '.fatto-tarjeta', '.p2-cats > .p2-btn-linea', '.pasos li', '.p2-reservar .p2-caja',
-   '.p2-fam-cab p', '.pared li', '.sala-foto', '.p2-ig', '.p2-res-nota', '.cinta-res', '.donde-lado', '.donde-dir', '.semana li', '.donde-acc']
+   '.p2-fam-cab p', '.pared li', '.sala-foto', '.p2-ig', '.p2-res-nota', '.cinta-res:not(.cinta-res-2)', '.donde-lado', '.donde-dir', '.semana li', '.donde-acc']
     .forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('rev');
       el.style.setProperty('--d', Math.min(i, 8) * .08 + 's');
@@ -543,4 +543,28 @@ document.querySelectorAll('.quieto-btn').forEach(b => b.addEventListener('click'
   const c = document.querySelector('.cartel');
   if (!c || !('IntersectionObserver' in window)) return;
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { c.classList.add('cuelga'); o.disconnect(); } }), { threshold: .35 }).observe(c);
+})();
+
+/* rendimiento: frena las cintas fuera de pantalla y deja listas las imágenes antes de llegar */
+(() => {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fuera', !e.isIntersecting)), { rootMargin: '120px' });
+    document.querySelectorAll('.marquesina, .cinta-res-mueve').forEach(el => io.observe(el));
+  }
+  if (navigator.connection && navigator.connection.saveData) return;
+  const urls = new Set();
+  document.querySelectorAll('img[loading="lazy"]').forEach(i => i.currentSrc || i.src ? urls.add(i.currentSrc || i.src) : 0);
+  ['fotos/texturas/mantel-blanco.jpg','fotos/plato-pie-hd.jpg?v=2','fotos/plato-pie-hd-base.png','fotos/esquina-noche.webp','fotos/salon-noche.webp',
+   'fotos/bordado/titulo.png','fotos/cuadros/marco-1.png','fotos/cuadros/marco-2.png','fotos/cuadros/marco-3.png','fotos/cuadros/marco-4.png'].forEach(u => urls.add(u));
+  const cola = [...urls];
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+  const sig = () => {
+    const u = cola.shift();
+    if (!u) return;
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = u;
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => idle(sig, { timeout: 2500 }));
+  };
+  addEventListener('load', () => setTimeout(() => idle(sig, { timeout: 2500 }), 1200), { once: true });
 })();
